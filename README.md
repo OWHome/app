@@ -1,6 +1,6 @@
 # OWHome
 
-[Скачать для Mac](https://github.com/PerchikKirill/openwrt-home/releases/download/v0.3.4/OpenWrt-Home-0.3.4-arm64.dmg) · [Сборка из исходников](#ru-mac) · [Расширения](https://github.com/PerchikKirill/openwrt-home-modules) · [Совместимость](#ru-support)
+[Скачать для Mac](https://github.com/PerchikKirill/openwrt-home/releases/download/v0.3.5/OpenWrt-Home-0.3.5-arm64.dmg) · [Сборка из исходников](#ru-mac) · [Расширения](https://github.com/PerchikKirill/openwrt-home-modules) · [Совместимость](#ru-support)
 
 [🇷🇺 Русский](#ru) · [🇬🇧 English](#en)
 
@@ -10,7 +10,7 @@
 
 **OWHome** — бета-приложение для наблюдения за домашней сетью на **OpenWrt**. Mac подключается к роутеру по SSH и показывает устройства, скорость, трафик и состояние Wi-Fi. Для базового мониторинга достаточно приложения. [Демо](https://perchikkirill.github.io/openwrt-home-site/#overview) работает без роутера.
 
-[OWHome 0.3.4](https://github.com/PerchikKirill/openwrt-home/releases/tag/v0.3.4) работает на Mac с Apple Silicon и macOS 14 или новее. Приложение подписано локально и не проходило нотариализацию Apple.
+[OWHome 0.3.5](https://github.com/PerchikKirill/openwrt-home/releases/tag/v0.3.5) работает на Mac с Apple Silicon и macOS 14 или новее. Приложение подписано локально и не проходило нотариализацию Apple.
 
 ### Официальные расширения
 
@@ -46,7 +46,7 @@
 
 ### Быстрый старт
 
-**На Mac** [скачай OWHome 0.3.4](https://github.com/PerchikKirill/openwrt-home/releases/download/v0.3.4/OpenWrt-Home-0.3.4-arm64.dmg), открой образ и перенеси OWHome в «Программы». Запусти его оттуда. Клиент SSH встроен.
+**На Mac** [скачай OWHome 0.3.5](https://github.com/PerchikKirill/openwrt-home/releases/download/v0.3.5/OpenWrt-Home-0.3.5-arm64.dmg), открой образ и перенеси OWHome в «Программы». Запусти его оттуда. Клиент SSH встроен.
 
 1. В домашней сети укажи адрес или имя роутера без схемы URL. Пользователь и порт меняются в «Параметрах SSH».
 2. Сравни SHA-256 отпечаток ключа с независимым доверенным источником. При сомнении отмени вход. При смене ключа приложение остановит подключение.
@@ -255,7 +255,7 @@ pnpm preview
 
 **OWHome** is a beta app for monitoring home networks on **OpenWrt**. It connects over SSH to show devices, traffic and Wi-Fi status. Try the [interactive demo](https://perchikkirill.github.io/openwrt-home-site/#overview) without a router.
 
-[Download OWHome 0.3.4](https://github.com/PerchikKirill/openwrt-home/releases/download/v0.3.4/OpenWrt-Home-0.3.4-arm64.dmg) for Apple Silicon and macOS 14 or later. The app is ad hoc signed and has not been notarized by Apple. [Build from source](#en-mac).
+[Download OWHome 0.3.5](https://github.com/PerchikKirill/openwrt-home/releases/download/v0.3.5/OpenWrt-Home-0.3.5-arm64.dmg) for Apple Silicon and macOS 14 or later. The app is ad hoc signed and has not been notarized by Apple. [Build from source](#en-mac).
 
 Monitoring works without extensions. [Download signed modules](https://github.com/PerchikKirill/openwrt-home-modules/releases/latest) for DNS filtering, SQM, Telegram alerts and the mobile panel. In **0.3.3**, install and update packages from files. The GitHub buttons in that build still use the old repository paths.
 
