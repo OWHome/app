@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#5140c6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>OWHome</title>
+    <link rel="manifest" href="/app.webmanifest" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/app.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="/mark.svg" width="38" height="38" alt="" />
+        <h1>OW<b>Home</b></h1>
+        <button id="refresh" type="button">Обновить</button>
+      </header>
+      <p id="notice" role="status">Проверяем подключение…</p>
+      <section id="pairing" hidden>
+        <h2>Привязать телефон</h2>
+        <p>
+          Открой панель в домашней сети. В Safari нажми «Поделиться» → «На экран Домой». Запусти её с
+          новой иконки и только после этого введи код.
+        </p>
+        <form id="pair">
+          <label for="code">Код из приложения на Mac</label>
+          <input
+            id="code"
+            maxlength="14"
+            autocomplete="one-time-code"
+            autocorrect="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            placeholder="XXXX XXXX XXXX"
+            required
+          />
+          <button type="submit" class="primary">Привязать</button>
+        </form>
+        <p>Код действует пять минут. После привязки предыдущий телефон потеряет доступ.</p>
+      </section>
+      <div id="home" hidden>
+        <section class="summary">
+          <h2 id="wan"></h2>
+          <div class="facts">
+            <div>Время работы<strong id="uptime"></strong></div>
+            <div>Доступно памяти<strong id="memory"></strong></div>
+          </div>
+          <small id="updated"></small>
+        </section>
+        <section id="provider" hidden>
+          <h2 id="service"></h2>
+          <div id="actions" hidden>
+            <label for="servers">Общий сервер</label>
+            <select id="servers"></select>
+            <button type="button" id="toggle"></button>
+          </div>
+          <p id="rights"></p>
+        </section>
+        <section>
+          <h2>Устройства</h2>
+          <p>По данным LAN и DHCP. Часть устройств может быть офлайн.</p>
+          <div id="devices"></div>
+        </section>
+        <button id="logout" type="button">Завершить сеанс</button>
+      </div>
+      <noscript>Для работы панели включи JavaScript.</noscript>
+    </main>
+  </body>
+</html>

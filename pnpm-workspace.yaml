@@ -1,0 +1,7 @@
+packages:
+  - site
+  - 'packages/*'
+  - 'examples/resources'
+allowBuilds:
+  esbuild: true
+  vue-demi: true

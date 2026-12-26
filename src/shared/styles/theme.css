@@ -1,0 +1,103 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+@import './palette.css';
+
+.changing-theme * {
+  transition: none !important;
+}
+@layer base {
+  body {
+    @apply bg-stage font-sans text-default antialiased;
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+  button:not(:disabled) {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-brand;
+  }
+  summary {
+    @apply min-h-7 w-full cursor-pointer rounded-lg transition-colors hover:bg-brand/5;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    summary svg {
+      transition: transform 140ms ease;
+    }
+  }
+  summary:not(:has(svg)) {
+    @apply flex items-center gap-2;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:not(:has(svg))::before {
+    content: '';
+    @apply ml-1 size-1.5 shrink-0 -rotate-45 border-r border-b border-current motion-safe:transition-transform;
+  }
+  details[open] > summary:not(:has(svg))::before {
+    @apply rotate-45;
+  }
+  svg.lucide {
+    stroke-width: 1.8;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-extrabold tracking-tight text-highlighted;
+  }
+}
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-default bg-default p-4 sm:p-[18px];
+  }
+  .sub {
+    @apply text-[13px] font-medium text-muted;
+  }
+  .headline {
+    @apply text-[15px] leading-5;
+  }
+  .icon-button {
+    @apply grid size-9 shrink-0 place-items-center rounded-xl text-muted transition hover:bg-muted hover:text-highlighted;
+  }
+  .panel-switch {
+    @apply relative h-5 w-9 shrink-0 cursor-pointer appearance-none rounded-full bg-accented transition-colors checked:bg-brand disabled:opacity-50;
+  }
+  .panel-switch::after {
+    content: '';
+    @apply absolute top-0.5 left-0.5 size-4 rounded-full bg-default shadow-sm transition-transform;
+  }
+  .panel-switch:checked::after {
+    @apply translate-x-4;
+  }
+  .segments {
+    @apply inline-flex gap-1 rounded-xl bg-muted p-1 text-[13px] font-bold text-muted;
+  }
+  .segment {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-1.5 transition hover:text-highlighted;
+  }
+  .segment[aria-pressed='true'] {
+    @apply bg-default text-brand shadow-sm;
+  }
+}
+
+@layer components {
+  .control {
+    @apply min-w-0 w-full rounded-xl border border-default bg-default px-3 py-2.5 text-sm font-medium text-highlighted;
+  }
+  .hero {
+    @apply relative isolate overflow-hidden rounded-2xl bg-linear-to-br from-illustration via-canopy to-moss p-5 text-white;
+  }
+  .hero::after {
+    content: '';
+    @apply pointer-events-none absolute -right-10 -bottom-64 -z-10 size-96 rounded-full border border-white/10;
+    box-shadow:
+      0 0 0 16px #ffffff08,
+      0 0 0 34px #ffffff08,
+      0 0 0 54px #ffffff08,
+      0 0 0 76px #ffffff08,
+      0 0 0 100px #ffffff08;
+  }
+}
+
+/* Utilities supported by the panel renderer, also when no module is checked out. */
+@source inline("bg-brand/10 place-items-center size-10 py-2.5 panel-switch absolute accent-brand basis-32 basis-40 basis-44 bg-elevated bg-muted bg-upload/10 bg-warning/10 bg-white bg-white/15 block border border-default border-t border-warning/40 break-all col-span-2 control cursor-pointer disabled:opacity-50 divide-default divide-y flex flex-1 flex-wrap font-bold font-mono font-semibold gap-1 gap-2 gap-3 gap-4 gap-5 grid grid-cols-2 h-24 h-7 headline hero hidden hover:bg-white/25 hover:text-error icon-button inline-flex items-center items-start justify-between justify-center justify-self-start leading-5 left-3 list-decimal max-h-40 max-h-80 mb-1 mb-3 mb-4 min-w-0 ml-1 mt-1 mt-2 mt-3 my-3 my-4 overflow-auto overflow-x-auto p-1 p-3 p-4 panel pb-2 pl-4 pl-9 pr-3 pt-4 px-2 py-1 py-2 py-2.5 py-3 relative resize-y ring-1 ring-white/20 rounded-full rounded-lg rounded-xl select-text shadow-sm shrink-0 size-5 sm:grid-cols-2 sm:text-sm sm:w-52 space-y-1 space-y-2 space-y-3 space-y-4 space-y-5 sub text-brand text-error text-highlighted text-left text-muted text-sm text-success text-upload text-warning text-white text-white/85 text-xl text-xs top-3 transition-colors transition-transform truncate w-12 w-auto w-full whitespace-nowrap whitespace-pre-line wrap-anywhere xl:grid-cols-[minmax(0,1.35fr)_minmax(300px,1fr)] xl:grid-cols-[minmax(0,1.35fr)_minmax(320px,1fr)] xl:grid-cols-[minmax(0,1.3fr)_minmax(300px,1fr)] xl:sticky xl:top-5 animate-spin translate-x-5 bg-upload bg-muted ring-default");

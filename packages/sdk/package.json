@@ -1,0 +1,13 @@
+{
+  "name": "@openwrt-home/sdk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "zod": "^4.3.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --ignoreConfig --noEmit --target es2023 --module esnext --moduleResolution bundler --strict --skipLibCheck src/index.ts"
+  }
+}

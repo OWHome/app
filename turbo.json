@@ -1,0 +1,10 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "typecheck": { "dependsOn": ["^typecheck"] },
+    "test": { "dependsOn": ["typecheck"] },
+    "//#typecheck": { "dependsOn": ["@openwrt-home/sdk#typecheck"] },
+    "//#test": { "dependsOn": ["//#typecheck", "@openwrt-home/resources-example#test"], "cache": false },
+    "//#build": { "dependsOn": ["//#test"], "outputs": ["dist/**"] }
+  }
+}

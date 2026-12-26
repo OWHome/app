@@ -1,0 +1,12 @@
+{
+  "api": 1,
+  "id": "example.health",
+  "publisher": "example",
+  "version": "1.0.0",
+  "name": "Память роутера",
+  "description": "Показывает доступную память и предупреждает, если осталось менее 10%.",
+  "router": { "minimum": "24.10.0", "services": [] },
+  "dependencies": [],
+  "permissions": ["metrics.read", "storage.private"],
+  "contributes": ["card.memory", "check.memory", "settings.threshold"]
+}

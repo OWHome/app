@@ -1,0 +1,12 @@
+{
+  "api": 1,
+  "id": "sample.resources",
+  "publisher": "sample",
+  "version": "1.0.0",
+  "name": "Ресурсы роутера",
+  "description": "Показывает нагрузку CPU, свободную память и время работы. Порог предупреждения о памяти можно изменить.",
+  "router": { "minimum": "24.10.0", "services": [] },
+  "dependencies": [],
+  "permissions": ["metrics.read", "storage.private"],
+  "contributes": ["card.cpu", "card.memory", "card.uptime", "check.memory", "settings.threshold"]
+}
