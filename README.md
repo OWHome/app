@@ -1,6 +1,6 @@
 # OWHome
 
-[Сборка для Mac](#ru-mac) · [Расширения](https://github.com/PerchikKirill/openwrt-home-modules) · [Совместимость](#ru-support)
+[Скачать для Mac](https://github.com/PerchikKirill/openwrt-home/releases/download/v0.3.4/OpenWrt-Home-0.3.4-arm64.dmg) · [Сборка из исходников](#ru-mac) · [Расширения](https://github.com/PerchikKirill/openwrt-home-modules) · [Совместимость](#ru-support)
 
 [🇷🇺 Русский](#ru) · [🇬🇧 English](#en)
 
@@ -10,7 +10,7 @@
 
 **OWHome** — бета-приложение для наблюдения за домашней сетью на **OpenWrt**. Mac подключается к роутеру по SSH и показывает устройства, скорость, трафик и состояние Wi-Fi. Для базового мониторинга достаточно приложения. [Демо](https://perchikkirill.github.io/openwrt-home-site/#overview) работает без роутера.
 
-В репозитории опубликованы исходники для Apple Silicon и macOS 14+. [Инструкция по сборке](#ru-mac).
+[OWHome 0.3.4](https://github.com/PerchikKirill/openwrt-home/releases/tag/v0.3.4) работает на Mac с Apple Silicon и macOS 14 или новее. Приложение подписано локально и не проходило нотариализацию Apple.
 
 ### Официальные расширения
 
@@ -46,7 +46,7 @@
 
 ### Быстрый старт
 
-**На Mac** [собери приложение](#ru-mac), открой локальный образ и перенеси OWHome в «Программы». Запусти его оттуда. Клиент SSH встроен.
+**На Mac** [скачай OWHome 0.3.4](https://github.com/PerchikKirill/openwrt-home/releases/download/v0.3.4/OpenWrt-Home-0.3.4-arm64.dmg), открой образ и перенеси OWHome в «Программы». Запусти его оттуда. Клиент SSH встроен.
 
 1. В домашней сети укажи адрес или имя роутера без схемы URL. Пользователь и порт меняются в «Параметрах SSH».
 2. Сравни SHA-256 отпечаток ключа с независимым доверенным источником. При сомнении отмени вход. При смене ключа приложение остановит подключение.
@@ -208,7 +208,7 @@ pnpm dev
 
 **Релиз 0.3.3.** В меню **OpenWrt Home** можно проверить обновления вручную или отключить ежедневную проверку. По умолчанию она включена. При появлении новой стабильной версии приложение может загрузить DMG до подтверждения установки.
 
-**Ветка `main`.** В разделе **О приложении** и в меню **OWHome** доступны ручная проверка и переключатель ежедневной проверки. По умолчанию она выключена. Приложение проверяет стабильные [выпуски на GitHub](https://github.com/PerchikKirill/openwrt-home/releases). Загрузка DMG начинается после подтверждения в [Sparkle](https://sparkle-project.org/). Обычный коммит в `main` не запускает обновление.
+**Начиная с 0.3.4.** В разделе **О приложении** и в меню **OWHome** доступны ручная проверка и переключатель ежедневной проверки. По умолчанию она выключена. Приложение проверяет стабильные [выпуски на GitHub](https://github.com/PerchikKirill/openwrt-home/releases). Загрузка DMG начинается после подтверждения в [Sparkle](https://sparkle-project.org/). Обычный коммит в `main` не запускает обновление.
 
 Для сборки из исходников нужны Xcode и версия Go из `go.mod`. Команда `LOCAL_PREVIEW=1 pnpm dmg` создаёт отдельный образ без подписи обновления. Скрипт загружает фиксированную версию Sparkle с проверкой SHA-256 и сохраняет образ в `release/`. Приложение подписано локально и не проходило нотариализацию Apple. Подпись Sparkle в релизе служит для проверки обновлений.
 
@@ -253,7 +253,7 @@ pnpm preview
 
 **OWHome** is a beta app for monitoring home networks on **OpenWrt**. It connects over SSH to show devices, traffic and Wi-Fi status. Try the [interactive demo](https://perchikkirill.github.io/openwrt-home-site/#overview) without a router.
 
-Source code for Apple Silicon and macOS 14+ is available here. [Build OWHome for Mac](#en-mac).
+[Download OWHome 0.3.4](https://github.com/PerchikKirill/openwrt-home/releases/download/v0.3.4/OpenWrt-Home-0.3.4-arm64.dmg) for Apple Silicon and macOS 14 or later. The app is ad hoc signed and has not been notarized by Apple. [Build from source](#en-mac).
 
 Monitoring works without extensions. [Download signed modules](https://github.com/PerchikKirill/openwrt-home-modules/releases/latest) for DNS filtering, SQM, Telegram alerts and the mobile panel. In **0.3.3**, install and update packages from files. The GitHub buttons in that build still use the old repository paths.
 
@@ -280,7 +280,7 @@ Monitoring works without extensions. [Download signed modules](https://github.co
 
 ### Quick start
 
-**On a Mac**, [build the app](#en-mac), open the local disk image, drag OWHome to Applications and start it there. The SSH client is included.
+**On a Mac**, open the downloaded disk image, drag OWHome to Applications and start it there. The SSH client is included.
 
 1. Enter the router address or hostname on your LAN. Expand «Параметры SSH» for port and username.
 2. Verify the SHA-256 fingerprint using an independent trusted source. Cancel if uncertain. A changed key stops login.
@@ -442,7 +442,7 @@ Encrypted files in `Application Support/OpenWrt Home/Recovery` are bound to the 
 
 **Release 0.3.3.** Use the **OpenWrt Home** menu to check manually or disable daily checks. By default, daily checks are enabled and may download a DMG before you confirm installation.
 
-**Current `main` branch.** Use **О приложении** (About) or the **OWHome** menu to check manually or enable daily checks. Daily checks are off by default. OWHome checks stable [GitHub Releases](https://github.com/PerchikKirill/openwrt-home/releases) and downloads the DMG only after you confirm installation in [Sparkle](https://sparkle-project.org/). A push to `main` does not trigger an update.
+**Starting with 0.3.4.** Use **О приложении** (About) or the **OWHome** menu to check manually or enable daily checks. Daily checks are off by default. OWHome checks stable [GitHub Releases](https://github.com/PerchikKirill/openwrt-home/releases) and downloads the DMG only after you confirm installation in [Sparkle](https://sparkle-project.org/). A push to `main` does not trigger an update.
 
 To build a separate preview without release signing, install dependencies and run `LOCAL_PREVIEW=1 pnpm dmg` on a Mac with Xcode and the Go version in `go.mod`. The script downloads a pinned Sparkle release, verifies its SHA-256 digest and writes the image to `release/`. The app is ad hoc signed and has not been notarized by Apple. The Sparkle signature in the release verifies the update.
 
