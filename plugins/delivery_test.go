@@ -19,11 +19,11 @@ func TestReleaseDelivery(t *testing.T) {
 	updated := signed(t, m, []byte("var OWH={version:2}"))
 	source := OfficialSource(id)
 	get := func(url string, limit int64, asset bool) ([]byte, error) {
-		if asset && url == source+"/releases/download/v1.2.3/home.adblock.owh" && limit == MaxArchive {
+		if asset && url == source+"/releases/download/v1.2.3/home.adfilter.owh" && limit == MaxArchive {
 			return updated.Archive, nil
 		}
 		if !asset && url == "https://api.github.com/repos/PerchikKirill/openwrt-home-modules/releases/latest" {
-			return []byte(fmt.Sprintf(`{"tag_name":"v1.2.3","assets":[{"name":"home.sqm.owh","size":23},{"name":"home.adblock.owh","size":%d,"digest":"sha256:%s","browser_download_url":"https://unused.invalid/path"}]}`, len(updated.Archive), digest(updated.Archive))), nil
+			return []byte(fmt.Sprintf(`{"tag_name":"v1.2.3","assets":[{"name":"home.sqm.owh","size":23},{"name":"home.adfilter.owh","size":%d,"digest":"sha256:%s","browser_download_url":"https://unused.invalid/path"}]}`, len(updated.Archive), digest(updated.Archive))), nil
 		}
 		t.Fatalf("unexpected request %s", url)
 		return nil, ErrSource
@@ -97,9 +97,9 @@ func TestOfficialCollectionRequiresOneMatchingAsset(t *testing.T) {
 	}
 	for _, tc := range []struct{ id, assets string }{
 		{"home.adblock", `{"name":"home.sqm.owh","size":3}`},
-		{"home.adblock", `{"name":"home.adblock.owh","size":3},{"name":"home.adblock.owh","size":3}`},
+		{"home.adblock", `{"name":"home.adfilter.owh","size":3},{"name":"home.adfilter.owh","size":3}`},
 		{"home.unknown", `{"name":"home.unknown.owh","size":3}`},
-		{"", `{"name":"home.adblock.owh","size":3}`},
+		{"", `{"name":"home.adfilter.owh","size":3}`},
 	} {
 		_, err := fetchRelease(source, tc.id, func(_ string, _ int64, asset bool) ([]byte, error) {
 			if asset {

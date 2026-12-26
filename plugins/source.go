@@ -76,6 +76,10 @@ func fetchRelease(source, id string, get func(string, int64, bool) ([]byte, erro
 			return nil, ErrSource
 		}
 		expected = id + ".owh"
+		// Keep the signed package ID stable across the filter's rename.
+		if id == "home.adblock" {
+			expected = "home.adfilter.owh"
+		}
 	}
 	data, err := get("https://api.github.com/repos/"+repo+"/releases/latest", 512<<10, false)
 	if err != nil {

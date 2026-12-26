@@ -113,9 +113,9 @@ pnpm dev
 
 ### Фильтр рекламы, копия и откат
 
-[Фильтр рекламы 1.1.3](https://github.com/PerchikKirill/openwrt-home-modules/releases/latest/download/home.adblock.owh) сохраняет прежний идентификатор `home.adblock`. В каталоге OWHome 0.3.3 может отображаться старое название. Для обновления выбери новый файл без удаления модуля.
+[Фильтр рекламы 1.1.3](https://github.com/PerchikKirill/openwrt-home-modules/releases/latest/download/home.adfilter.owh) можно установить поверх прежней версии. В каталоге OWHome 0.3.3 может отображаться старое название. Для обновления выбери новый файл без удаления модуля.
 
-1. Сначала [сохрани резервную копию OpenWrt](https://openwrt.org/docs/guide-user/troubleshooting/backup_restore). В приложении выбери **Расширения → Выбрать архивы** и открой `home.adblock.owh`. Подтверждение прав устанавливает модуль на Mac. На этом шаге DNS не меняется.
+1. Сначала [сохрани резервную копию OpenWrt](https://openwrt.org/docs/guide-user/troubleshooting/backup_restore). В приложении выбери **Расширения → Выбрать архивы** и открой `home.adfilter.owh`. Подтверждение прав устанавливает модуль на Mac. На этом шаге DNS не меняется.
 2. Открой **Фильтры**. Выбери небольшую базу из пакета «Фильтр рекламы» или замени её локальным текстовым файлом с одним доменом в строке. Добавь свои блокировки. Отключение автофильтра оставляет личные правила активными. Клиенты с собственным DNS могут обойти фильтрацию.
 3. Нажми **Проверить план**. Перед кнопкой «Настроить» проверь адрес, число правил и запас памяти. На время перезапуска dnsmasq возможна пауза DNS и DHCP во всей сети. Приложение не заменяет конфигурацию провайдера.
 4. Сначала правила применяются в оперативной памяти. После повторного входа по SSH проверяются LAN, WAN, локальный DNS и доступный до изменения шлюз. Пробные правила отменяются через 40 секунд без подтверждения. При неопределённом результате дождись этого срока и нажми **Проверить состояние**. Запись сама не повторяется.
@@ -347,9 +347,9 @@ The dashboard displays the time collection finished. Collect a new snapshot to r
 
 ### Ad filtering, backup and rollback
 
-[Фильтр рекламы 1.1.3](https://github.com/PerchikKirill/openwrt-home-modules/releases/latest/download/home.adblock.owh) retains the `home.adblock` ID. The 0.3.3 catalog may show the former name. Select the new file without removing the installed module.
+[Фильтр рекламы 1.1.3](https://github.com/PerchikKirill/openwrt-home-modules/releases/latest/download/home.adfilter.owh) can be installed over the previous version. The 0.3.3 catalog may show the former name. Select the new file without removing the installed module.
 
-1. [Back up OpenWrt](https://openwrt.org/docs/guide-user/troubleshooting/backup_restore) first. Choose **Расширения → Выбрать архивы** and select `home.adblock.owh`. Approving permissions installs the Mac extension only.
+1. [Back up OpenWrt](https://openwrt.org/docs/guide-user/troubleshooting/backup_restore) first. Choose **Расширения → Выбрать архивы** and select `home.adfilter.owh`. Approving permissions installs the Mac extension only.
 2. Open **Фильтры**. Choose the list from the ad filter package or import a local text file with one domain per line. Personal rules remain active when the automatic filter is off. Clients using another DNS resolver may bypass the filter.
 3. Select **Проверить план**. Check the target, rule count and free space before confirming. Restarting dnsmasq can briefly interrupt DNS and DHCP across the LAN. ISP configuration is preserved.
 4. The trial runs in RAM. A second SSH session checks LAN, WAN, local DNS and the gateway if it responded before the change. Unconfirmed trials revert after 40 seconds. On an uncertain result, wait for that interval and use **Проверить состояние**. No write retries occur automatically.
