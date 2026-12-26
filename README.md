@@ -214,6 +214,8 @@ pnpm dev
 
 Чтобы выпустить версию, обнови `version` в `package.json`, отправь коммит в `main`, затем создай на этом коммите тег `vX.Y.Z` и отправь его в `origin`. [GitHub Actions](.github/workflows/macos-release.yml) сверяет тег с версией и историей `main`, собирает DMG и публикует его с подписью Sparkle и контрольной суммой SHA-256. Для подписи нужен секрет `SPARKLE_PRIVATE_KEY` окружения `macos-release`. Если подпись не проходит проверку, публикация останавливается.
 
+Для проверки подписи и загрузки без публикации отправь тег `vX.Y.Z-check` с той же версией, что и в `package.json`. GitHub Actions создаст черновик с DMG, подписью и контрольной суммой. После проверки удали черновик и тестовый тег.
+
 Для проверки сборки без публикации выбери **Actions → macOS release → Run workflow**. Образ без подписи обновления хранится в артефактах семь дней. Локальная команда `pnpm dmg` не публикует релиз и использует ключ Sparkle из Связки ключей, если он доступен.
 
 <a id="ru-mvp"></a>
@@ -447,6 +449,8 @@ Encrypted files in `Application Support/OpenWrt Home/Recovery` are bound to the 
 To build a separate preview without release signing, install dependencies and run `LOCAL_PREVIEW=1 pnpm dmg` on a Mac with Xcode and the Go version in `go.mod`. The script downloads a pinned Sparkle release, verifies its SHA-256 digest and writes the image to `release/`. The app is ad hoc signed and has not been notarized by Apple. The Sparkle signature in the release verifies the update.
 
 To release, update `version` in `package.json`, push the commit to `main`, then tag that commit `vX.Y.Z` and push the tag to `origin`. [GitHub Actions](.github/workflows/macos-release.yml) checks the version and ancestry on `main`, builds the DMG and publishes it with a Sparkle signature and SHA-256 checksum. Signing requires the `SPARKLE_PRIVATE_KEY` secret in the `macos-release` environment. A failed signature check stops publication.
+
+To test signing and uploads without publishing, push a `vX.Y.Z-check` tag matching the version in `package.json`. GitHub Actions creates a draft containing the DMG, signature and checksum. Remove the draft and test tag after verification.
 
 For a build without publication, select **Actions → macOS release → Run workflow**. The build artifact is retained for seven days without an update signature. Local `pnpm dmg` builds use the Sparkle key from Keychain when available and never publish a release.
 
