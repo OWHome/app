@@ -41,6 +41,7 @@
 12. [SQM и задержка под нагрузкой](#ru-sqm)
 13. [Уведомления Telegram](#ru-telegram)
 14. [Панель для iPhone](#ru-mobile)
+15. [Лицензия](#ru-license)
 
 <a id="ru-start"></a>
 
@@ -245,6 +246,14 @@ pnpm preview
 
 Монорепозиторий использует pnpm workspaces и Turborepo. В него входят приложение, SDK и пример. Слои FSD в `src/` идут от `app` к `pages`, `features`, `entities` и `shared`. Для импорта из другого слоя используй публичный `index.ts` слайса. Границы проверяет `pnpm check`. [Сборка официальных модулей](docs/extensions.md#official) выполняется в [общем репозитории](https://github.com/PerchikKirill/openwrt-home-modules).
 
+<a id="ru-license"></a>
+
+### Лицензия
+
+Код и документация проекта доступны по [лицензии MIT](LICENSE). Сторонние компоненты распространяются на условиях своих лицензий.
+
+Права на [название и логотип OWHome](BRANDING.md) остаются у Кирилла (PerchikKirill).
+
 [↑ К оглавлению](#ru) · [English ↓](#en)
 
 ---
@@ -277,6 +286,7 @@ Monitoring works without extensions. [Download signed modules](https://github.co
 12. [SQM and latency under load](#en-sqm)
 13. [Telegram notifications](#en-telegram)
 14. [iPhone panel](#en-mobile)
+15. [License](#en-license)
 
 <a id="en-start"></a>
 
@@ -480,5 +490,13 @@ pnpm preview
 ```
 
 The pnpm workspace uses Turborepo for the host, SDK and example. The FSD layers in `src/` are `app`, `pages`, `features`, `entities` and `shared`. Import lower slices via their public `index.ts`. Run `pnpm check` to verify boundaries. [Official panels](docs/extensions.md#en) share [one repository](https://github.com/PerchikKirill/openwrt-home-modules).
+
+<a id="en-license"></a>
+
+### License
+
+The project’s code and documentation are available under the [MIT License](LICENSE). Third-party components retain their own licenses.
+
+Kirill (PerchikKirill) reserves all rights to the [OWHome name and logo](BRANDING.md).
 
 [↑ Contents](#en) · [Русский ↑](#ru)

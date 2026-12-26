@@ -1,6 +1,7 @@
 {
   "name": "@openwrt-home/site",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "preview:app": "node ../tools/build-showcase.mjs",
