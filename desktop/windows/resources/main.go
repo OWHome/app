@@ -28,7 +28,8 @@ func main() {
 	icon, err := winres.NewIconFromResizedImage(img, []int{256, 64, 48, 32, 24, 16})
 	check(err)
 	var resources winres.ResourceSet
-	check(resources.SetIcon(winres.ID(1), icon))
+	// Wails loads the title bar icon by winc.AppIconID (3).
+	check(resources.SetIcon(winres.ID(3), icon))
 	resources.SetManifest(winres.AppManifest{
 		Compatibility: winres.Win10AndAbove, ExecutionLevel: winres.AsInvoker,
 		DPIAwareness: winres.DPIPerMonitorV2, UseCommonControlsV6: true, LongPathAware: true,
