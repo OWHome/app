@@ -21,4 +21,4 @@ node -e 'process.stdout.write(JSON.stringify({Replace:{[process.argv[1]]:process
 GOOS=linux go build -overlay "$stage/overlay.json" -mod=readonly -trimpath -buildvcs=false -ldflags="-s -w" -o "$stage/panel" ./cmd/mobile
 gzip -nc "$stage/panel" > "$res/panel.gz"
 panel=$(shasum -a 256 "$stage/panel" | cut -d' ' -f1)
-GOOS=darwin go build -mod=readonly -trimpath -buildvcs=false -ldflags="-s -w -X openwrt.home/native.notifierHash=$hash -X openwrt.home/native.panelHash=$panel" -o "$out" ./cmd/routerhost
+GOOS=darwin GOARCH="${HOST_GOARCH:-arm64}" go build -mod=readonly -trimpath -buildvcs=false -ldflags="-s -w -X openwrt.home/native.notifierHash=$hash -X openwrt.home/native.panelHash=$panel" -o "$out" ./cmd/routerhost

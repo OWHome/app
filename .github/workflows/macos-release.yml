@@ -4,6 +4,12 @@ on:
   push:
     tags: ['v*.*.*']
   workflow_dispatch:
+    inputs:
+      architecture:
+        description: Mac architecture for the test build
+        type: choice
+        options: [arm64, x86_64]
+        default: arm64
 
 permissions:
   contents: read
@@ -16,6 +22,8 @@ jobs:
   build:
     name: Build and verify DMG
     runs-on: macos-15
+    env:
+      MAC_ARCH: ${{ inputs.architecture || 'arm64' }}
     timeout-minutes: 20
     outputs:
       image: ${{ steps.version.outputs.image }}
@@ -45,7 +53,7 @@ jobs:
             esac
             git merge-base --is-ancestor HEAD origin/main
           fi
-          echo "image=OpenWrt-Home-$version-arm64.dmg" >> "$GITHUB_OUTPUT"
+          echo "image=OpenWrt-Home-$version-$MAC_ARCH.dmg" >> "$GITHUB_OUTPUT"
       - name: Install dependencies
         run: |
           npm install --global "$(node -p 'require("./package.json").packageManager')"
@@ -55,8 +63,8 @@ jobs:
           go mod download
           go mod verify
           TURBO_TELEMETRY_DISABLED=1 pnpm check
-      - name: Typecheck and package Apple Silicon app
-        run: pnpm dmg
+      - name: Typecheck and package Mac app
+        run: pnpm dmg "$MAC_ARCH"
       - name: Verify image checksum
         working-directory: release
         env:
@@ -64,7 +72,7 @@ jobs:
         run: shasum -a 256 -c "$IMAGE.sha256"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: macos-arm64
+          name: macos-${{ env.MAC_ARCH }}
           path: |
             release/*.dmg
             release/*.dmg.sha256

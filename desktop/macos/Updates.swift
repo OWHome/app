@@ -36,7 +36,7 @@ private enum UpdateError: LocalizedError {
     case .unavailable:
       return
         "Проверь подключение к GitHub. Для закрытого репозитория нужен вход в GitHub CLI (gh auth login) с доступом к проекту."
-    case .incomplete: return "В релизе нет полного комплекта файлов для Apple Silicon."
+    case .incomplete: return "В релизе нет полного комплекта файлов для этого Mac."
     case .invalid: return "Не удалось проверить файлы обновления. Установка отменена."
     }
   }
@@ -102,7 +102,14 @@ private enum GitHub {
         $0.version.compare($1.version, options: .numeric) == .orderedAscending
       }), next.version.compare(installed, options: .numeric) == .orderedDescending
     else { return nil }
-    let name = "OpenWrt-Home-" + next.version + "-arm64.dmg"
+    #if arch(x86_64)
+      let architecture = "x86_64"
+    #elseif arch(arm64)
+      let architecture = "arm64"
+    #else
+      #error("Unsupported Mac architecture")
+    #endif
+    let name = "OpenWrt-Home-\(next.version)-\(architecture).dmg"
     let dmg = try next.asset(name, limit: 128 * 1024 * 1024)
     let sig = try next.asset(name + ".sig", limit: 256)
     let raw = try await fetch("/releases/assets/\(sig.id)", binary: true, limit: sig.size)

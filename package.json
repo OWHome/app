@@ -16,6 +16,7 @@
     "extension": "go run ./cmd/extension",
     "snapshot": "node tools/snapshot.mts",
     "windows": "vite build --base ./ --outDir desktop/windows/dist/web && node desktop/windows/package.mjs",
+    "dmg:intel": "bash desktop/macos/package.sh x86_64",
     "dmg": "bash desktop/macos/package.sh",
     "preview": "vite preview --host 127.0.0.1",
     "check": "turbo run typecheck test",
