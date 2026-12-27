@@ -1,6 +1,6 @@
 # OWHome
 
-[Скачать для Mac](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg) · [Сборка из исходников](#ru-mac) · [Расширения](https://github.com/OWHome/modules) · [Совместимость](#ru-support)
+[Скачать для Mac](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg) · [Windows x64](https://github.com/OWHome/app/releases/download/v0.3.6/OWHome-0.3.6-windows-x64.exe) · [Сборка из исходников](#ru-mac) · [Расширения](https://github.com/OWHome/modules) · [Совместимость](#ru-support)
 
 [🇷🇺 Русский](#ru) · [🇬🇧 English](#en)
 
@@ -12,7 +12,7 @@
 
 [OWHome 0.3.6](https://github.com/OWHome/app/releases/tag/v0.3.6) работает на Mac с Apple Silicon и macOS 14 или новее. Приложение подписано локально и не проходило нотариализацию Apple.
 
-**Windows x64 · предварительная сборка.** Для Windows 10 и 11 нужен Microsoft Edge WebView2 Runtime. В корне репозитория выполни `pnpm install --frozen-lockfile` и `pnpm windows` с установленными Node.js, pnpm и Go указанных в проекте версий. Сборка доступна также через [Windows x64 в GitHub Actions](https://github.com/OWHome/app/actions/workflows/windows.yml). Запускай `release/OWHome-0.3.6-windows-x64.exe` без установки. Рядом сохраняется SHA-256. Файл без цифровой подписи, обновление вручную. Релиз 0.3.6 для Mac остаётся отдельным.
+**[Windows x64](https://github.com/OWHome/app/releases/download/v0.3.6/OWHome-0.3.6-windows-x64.exe) · предварительная сборка.** Для Windows 10 и 11 нужен Microsoft Edge WebView2 Runtime. В корне репозитория выполни `pnpm install --frozen-lockfile` и `pnpm windows` с установленными Node.js, pnpm и Go указанных в проекте версий. Сборка доступна также через [Windows x64 в GitHub Actions](https://github.com/OWHome/app/actions/workflows/windows.yml). Запускай `release/OWHome-0.3.6-windows-x64.exe` без установки. Рядом сохраняется SHA-256. Файл без цифровой подписи, обновление вручную.
 
 Пароль SSH вводится в системном окне. Сохранённые пароли и резервные копии защищены Windows DPAPI в профиле пользователя и привязаны к ключу роутера. Данные приложения остаются в `%LOCALAPPDATA%\OWHome`, расширения — в `%APPDATA%\OpenWrt Home\Extensions`. Удаление EXE их не стирает.
 
@@ -270,7 +270,7 @@ pnpm preview
 
 [Download OWHome 0.3.6](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg) for Apple Silicon and macOS 14 or later. The app is ad hoc signed and has not been notarized by Apple. [Build from source](#en-mac).
 
-**Windows x64 preview.** Windows 10 or 11 with Microsoft Edge WebView2 Runtime is required. With the project versions of Node.js, pnpm and Go installed, run `pnpm install --frozen-lockfile` and `pnpm windows` from the repository root or use [Windows x64 in GitHub Actions](https://github.com/OWHome/app/actions/workflows/windows.yml). Run `release/OWHome-0.3.6-windows-x64.exe` directly. A SHA-256 checksum is included. This preview is unsigned and updates are manual.
+**[Windows x64 preview](https://github.com/OWHome/app/releases/download/v0.3.6/OWHome-0.3.6-windows-x64.exe).** Windows 10 or 11 with Microsoft Edge WebView2 Runtime is required. With the project versions of Node.js, pnpm and Go installed, run `pnpm install --frozen-lockfile` and `pnpm windows` from the repository root or use [Windows x64 in GitHub Actions](https://github.com/OWHome/app/actions/workflows/windows.yml). Run `release/OWHome-0.3.6-windows-x64.exe` directly. A SHA-256 checksum is included. This preview is unsigned and updates are manual.
 
 The native prompt keeps the SSH password outside WebView2. Saved credentials and backups use Windows DPAPI bound to the user profile and router key. Removing the executable leaves app data in `%LOCALAPPDATA%\OWHome` and extensions in `%APPDATA%\OpenWrt Home\Extensions`.
 
