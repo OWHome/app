@@ -1,14 +1,14 @@
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { gzipSync } from 'node:zlib'
+import { webviewModule } from './webview.mjs'
 
 const root = resolve(import.meta.dirname, '../..')
 const desktop = import.meta.dirname
 const dist = join(desktop, 'dist')
-const scratch = mkdtempSync(join(tmpdir(), 'owhome-'))
+const scratch = mkdtempSync(join(dist, '.build-'))
 const version = JSON.parse(readFileSync(join(root, 'package.json'))).version
 if (!/^\d+\.\d+\.\d+$/.test(version)) throw Error('Invalid version')
 const name = `OWHome-${version}-windows-x64.exe`
@@ -64,11 +64,25 @@ try {
   const panel = agent('mobile', 'panel', ['-overlay', overlay])
   run('go', ['run', '-mod=readonly', './resources', version], desktop)
   const flags = `-s -w -H=windowsgui -X openwrt.home/native.notifierHash=${notify} -X openwrt.home/native.panelHash=${panel}`
-  run('go', [...common, '-tags=desktop,production', '-ldflags', flags, '-o', output, '.'], desktop, {
-    GOOS: 'windows',
-    GOARCH: 'amd64',
-    CGO_ENABLED: '0',
-  })
+  run(
+    'go',
+    [
+      ...common,
+      webviewModule(scratch),
+      '-tags=desktop,production',
+      '-ldflags',
+      flags,
+      '-o',
+      output,
+      '.',
+    ],
+    desktop,
+    {
+      GOOS: 'windows',
+      GOARCH: 'amd64',
+      CGO_ENABLED: '0',
+    },
+  )
   writeFileSync(output + '.sha256', `${digest(readFileSync(output))}  ${name}\n`)
   console.log(output)
 } finally {
