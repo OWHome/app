@@ -8,9 +8,9 @@
 
 ## Русский
 
-**OWHome** — бета-приложение для наблюдения за домашней сетью на **OpenWrt**. Mac подключается к роутеру по SSH и показывает устройства, скорость, трафик и состояние Wi-Fi. Для базового мониторинга достаточно приложения. [Демо](https://owhome.github.io/website/#overview) работает без роутера.
+**OWHome** — бета-приложение для наблюдения за домашней сетью на **OpenWrt**. Приложение подключается к роутеру по SSH и показывает устройства, скорость, трафик и состояние Wi-Fi. Для базового мониторинга расширения не нужны. [Демо](https://owhome.github.io/#overview) работает без роутера.
 
-[OWHome 0.3.6](https://github.com/OWHome/app/releases/tag/v0.3.6) работает на Mac с Apple Silicon и macOS 14 или новее. Приложение подписано локально и не проходило нотариализацию Apple.
+[OWHome 0.3.6](https://github.com/OWHome/app/releases/tag/v0.3.6) работает на Mac с Apple Silicon и macOS 14 или новее. Приложение подписано локально и не проходило нотариализацию Apple. В планах — версии для Windows и Linux.
 
 ### Официальные расширения
 
@@ -227,7 +227,7 @@ pnpm dev
 
 - [x] Подключение из приложения, проверка ключа, чтение базовых возможностей и обновление показателей на стенде.
 - [x] Предварительный просмотр изменений, резервная копия и автоматический откат при потере связи.
-- [ ] Проверка на нескольких моделях и версиях OpenWrt, автоматические проверки, подписанные установщики и проверка обновления между версиями на macOS и Windows.
+- [ ] Проверка на нескольких моделях и версиях OpenWrt, автоматические проверки, подписанные установщики и проверка обновления между версиями на macOS, Windows и Linux.
 
 Привязка Telegram проверена с локальной имитацией API. Для проверки с реальным ботом потребуется отдельное согласие владельца.
 
@@ -262,9 +262,9 @@ pnpm preview
 
 ## English
 
-**OWHome** is a beta app for monitoring home networks on **OpenWrt**. It connects over SSH to show devices, traffic and Wi-Fi status. Try the [interactive demo](https://owhome.github.io/website/#overview) without a router.
+**OWHome** is a beta app for monitoring home networks on **OpenWrt**. It connects over SSH to show devices, traffic and Wi-Fi status. Try the [interactive demo](https://owhome.github.io/#overview) without a router.
 
-[Download OWHome 0.3.6](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg) for Apple Silicon and macOS 14 or later. The app is ad hoc signed and has not been notarized by Apple. [Build from source](#en-mac).
+[Download OWHome 0.3.6](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg) for Apple Silicon and macOS 14 or later. The app is ad hoc signed and has not been notarized by Apple. [Build from source](#en-mac). Windows and Linux versions are planned.
 
 Monitoring works without extensions. [Download signed modules](https://github.com/OWHome/modules/releases/latest) for DNS filtering, SQM, Telegram alerts and the mobile panel. In **0.3.5 and earlier**, install and update packages from files. The GitHub buttons in those versions use the previous repository paths.
 
@@ -472,7 +472,7 @@ Checked items refer to the virtual test bench.
 
 - [x] Connect from the app, verify the host key, detect basic capabilities and refresh readings on a virtual router.
 - [x] Preview changes, back up configuration and automatically roll back on loss of connectivity.
-- [ ] Verify several router models and OpenWrt versions, automate checks, sign installers and test upgrades on macOS and Windows.
+- [ ] Verify several router models and OpenWrt versions, automate checks, sign installers and test upgrades on macOS, Windows and Linux.
 
 Telegram pairing has been tested with a local API fixture. Testing with a real bot requires separate consent from the owner.
 

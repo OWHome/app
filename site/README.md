@@ -20,7 +20,7 @@
 
 Для статического сайта используйте `pnpm --dir site generate`. Файлы появятся в `site/.output/public`. Для серверного рендеринга используйте `pnpm --dir site build` и `node site/.output/server/index.mjs`.
 
-В разделе «О приложении» ссылка «Сайт OWHome» ведёт на [опубликованный сайт](https://owhome.github.io/website/). Адрес задан в [links.json](../src/pages/about/links.json).
+В разделе «О приложении» ссылка «Сайт OWHome» ведёт на [опубликованный сайт](https://owhome.github.io/). Адрес задан в [links.json](../src/pages/about/links.json).
 
 Переменные окружения можно задать в `site/.env`. Для статической версии задайте их до генерации.
 
