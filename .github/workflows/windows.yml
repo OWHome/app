@@ -33,7 +33,7 @@ jobs:
         id: build
         run: pnpm windows
       - name: Check DPAPI, extension storage and WebView boundary
-        working-directory: desktop/windows
+        working-directory: desktop/wails
         run: go test -mod=readonly -tags desktop,production .
       - name: Launch OWHome and check the connection form
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}

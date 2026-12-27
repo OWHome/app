@@ -131,7 +131,7 @@ func (o *operation) backups(c command) reply {
 		if auto {
 			return fail("denied")
 		}
-		if !o.approve("Сохранить зашифрованную копию " + label + " в профиле Windows? Предыдущая ручная копия будет заменена.") {
+		if !o.approve("Сохранить зашифрованную копию " + label + " в профиле пользователя? Предыдущая ручная копия будет заменена.") {
 			return fail("cancelled")
 		}
 		r := o.req

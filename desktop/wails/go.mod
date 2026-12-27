@@ -1,4 +1,4 @@
-module openwrt.home/desktop/windows
+module openwrt.home/desktop/wails
 
 go 1.26.5
 

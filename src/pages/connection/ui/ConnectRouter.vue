@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { windowsHost } from '@/shared/lib/windows'
+import { wailsHost } from '@/shared/lib/wails'
 import { onMounted, reactive, ref } from 'vue'
 import { ArrowRight, EyeOff, FileUp, Play, ShieldCheck } from '@lucide/vue'
 import FieldHelp from './FieldHelp.vue'
@@ -17,7 +17,8 @@ const emit = defineEmits<{
   hide: []
 }>()
 const bridge = nativeBridge()
-const windows = !!windowsHost()
+const wails = !!wailsHost()
+const linux = wails && navigator.userAgent.includes('Linux')
 const target = reactive<Target>({ host: '', port: 22, user: 'root' })
 const replace = ref(false)
 const remembered = ref(false)
@@ -78,7 +79,10 @@ onMounted(async () => {
               <label for="router-host">Адрес или имя роутера</label>
               <FieldHelp label="Где найти адрес роутера?">
                 Подключись к Wi-Fi или кабелем к нужному роутеру.
-                <template v-if="windows">
+                <template v-if="linux">
+                  В Linux открой настройки активного подключения и найди шлюз IPv4.
+                </template>
+                <template v-else-if="wails">
                   В Windows открой «Параметры → Сеть и Интернет», выбери свойства подключения и найди
                   основной шлюз IPv4.
                 </template>
@@ -173,8 +177,8 @@ onMounted(async () => {
           <p v-if="warning" role="status" class="sub">{{ warning }}</p>
         </form>
         <p v-else class="sub leading-6">
-          Подключение по SSH доступно в приложении для Mac и Windows. В браузере можно открыть снимок или
-          изучить панель в деморежиме.
+          Подключение по SSH доступно в приложении для Mac, Windows и Linux. В браузере можно открыть
+          снимок или изучить панель в деморежиме.
         </p>
         <div class="mt-6 flex flex-wrap gap-2 border-t border-default pt-5">
           <UButton

@@ -5,43 +5,35 @@ import (
 	"embed"
 	"io/fs"
 	"net/http"
-	"os"
 	"path/filepath"
 
 	"github.com/wailsapp/wails/v2"
 	"github.com/wailsapp/wails/v2/pkg/options"
 	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
-	win "github.com/wailsapp/wails/v2/pkg/options/windows"
 )
 
 //go:embed dist/web dist/agents dist/guide
 var bundle embed.FS
 
-const windowClass = "OWHome.Router"
-
 func main() {
-	dir, err := os.UserCacheDir()
+	dir, err := profileDir()
 	if err != nil {
-		notice("Не удалось открыть профиль Windows.")
+		startupError("Не удалось открыть профиль пользователя.")
 		return
 	}
 	dir = filepath.Join(dir, "OWHome")
 	web, _ := fs.Sub(bundle, "dist/web")
 	agents, _ := fs.Sub(bundle, "dist/agents")
 	bridge := &Bridge{dir: filepath.Join(dir, "Data"), agents: agents}
-	err = wails.Run(&options.App{
+	app := &options.App{
 		Title: "OWHome", Width: 1190, Height: 790, MinWidth: 750, MinHeight: 540,
 		AssetServer: &assetserver.Options{Assets: web, Middleware: restrict},
 		OnStartup:   func(ctx context.Context) { bridge.ctx = ctx },
 		Bind:        []interface{}{bridge},
-		Windows: &win.Options{
-			WindowClassName:     windowClass,
-			WebviewUserDataPath: filepath.Join(dir, "WebView2"),
-			DLLSearchPaths:      win.DLLSearchSystem32,
-		},
-	})
-	if err != nil {
-		notice("Не удалось открыть OWHome. Проверь установку Microsoft Edge WebView2 Runtime.")
+	}
+	configure(app, dir)
+	if err := wails.Run(app); err != nil {
+		startupError(launchError)
 	}
 }
 

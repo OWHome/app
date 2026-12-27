@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { windowsHost } from '@/shared/lib/windows'
+import { wailsHost } from '@/shared/lib/wails'
 import { ref } from 'vue'
 import { BookOpen, Download, X, FileJson, Terminal, FileText } from '@lucide/vue'
 import UButton from '@nuxt/ui/components/Button.vue'
@@ -35,7 +35,7 @@ async function save(kind: keyof typeof files) {
         }
       }
     ).webkit?.messageHandlers?.router
-    const host = windowsHost()
+    const host = wailsHost()
     if (host || bridge) {
       const command = { op: 'guide', kind }
       const response = host

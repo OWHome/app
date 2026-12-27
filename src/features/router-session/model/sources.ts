@@ -1,4 +1,4 @@
-import { windowsHost } from '../../../shared/lib/windows.ts'
+import { wailsHost } from '../../../shared/lib/wails.ts'
 import { createArchiveImport } from './archiveImport.ts'
 import type { MeterAction } from '../../../entities/router/index.ts'
 import { ref, shallowRef } from 'vue'
@@ -98,7 +98,7 @@ const describe = (code: string) =>
   messages[code] ?? 'Не удалось проверить ответ роутера. Повтори подключение.'
 
 export function nativeBridge(): Bridge | undefined {
-  const host = windowsHost()
+  const host = wailsHost()
   if (host) return (command) => host.Send(JSON.stringify(command))
   const handler = (
     window as Window & { webkit?: { messageHandlers?: { router?: { postMessage: Bridge } } } }

@@ -11,7 +11,7 @@ import (
 	"openwrt.home/plugins"
 )
 
-func TestWindowsStore(t *testing.T) {
+func TestDesktopStore(t *testing.T) {
 	b := &Bridge{dir: t.TempDir()}
 	req := native.Request{Target: native.Target{Host: "openwrt.lan", User: "root", Port: 22}, Pin: "key1"}
 	v := b.vault(req, "login", "")
@@ -21,7 +21,7 @@ func TestWindowsStore(t *testing.T) {
 	}
 	got, err := v.read()
 	if err != nil || !bytes.Equal(plain, got) {
-		t.Fatal("DPAPI round trip", err)
+		t.Fatal("vault round trip", err)
 	}
 	req.Pin = "key2"
 	if _, err := b.vault(req, "login", "").read(); err == nil {

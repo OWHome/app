@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OWHome
+Comment=Monitor an OpenWrt home network over SSH
+Comment[ru]=Мониторинг домашней сети OpenWrt по SSH
+Exec=owhome
+Icon=owhome
+Terminal=false
+Categories=Network;Monitor;

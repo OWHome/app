@@ -4,14 +4,20 @@ import { mkdirSync, readFileSync, writeFileSync, mkdtempSync, rmSync } from 'nod
 import { join, resolve } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { webviewModule } from './webview.mjs'
+import { debianPackage } from './debian.mjs'
 
 const root = resolve(import.meta.dirname, '../..')
 const desktop = import.meta.dirname
 const dist = join(desktop, 'dist')
-const scratch = mkdtempSync(join(dist, '.build-'))
+const platform = process.argv[2]
+if (!['windows', 'linux'].includes(platform)) throw Error('Expected windows or linux')
+const linux = platform === 'linux'
+if (linux && (process.platform !== 'linux' || process.arch !== 'x64'))
+  throw Error('Build the Debian package on Linux x64 with GTK 3 and WebKitGTK 4.1')
 const version = JSON.parse(readFileSync(join(root, 'package.json'))).version
 if (!/^\d+\.\d+\.\d+$/.test(version)) throw Error('Invalid version')
-const name = `OWHome-${version}-windows-x64.exe`
+const scratch = mkdtempSync(join(dist, '.build-'))
+const name = linux ? `owhome_${version}_amd64.deb` : `OWHome-${version}-windows-x64.exe`
 const output = join(root, 'release', name)
 const common = ['build', '-mod=readonly', '-trimpath', '-buildvcs=false']
 const digest = (data) => createHash('sha256').update(data).digest('hex')
@@ -62,27 +68,38 @@ try {
     JSON.stringify({ Replace: { [join(root, 'cmd/mobile/embedded.go')]: embedded } }),
   )
   const panel = agent('mobile', 'panel', ['-overlay', overlay])
-  run('go', ['run', '-mod=readonly', './resources', version], desktop)
-  const flags = `-s -w -H=windowsgui -X openwrt.home/native.notifierHash=${notify} -X openwrt.home/native.panelHash=${panel}`
-  run(
-    'go',
-    [
-      ...common,
-      webviewModule(scratch),
-      '-tags=desktop,production',
-      '-ldflags',
-      flags,
-      '-o',
-      output,
-      '.',
-    ],
-    desktop,
-    {
-      GOOS: 'windows',
-      GOARCH: 'amd64',
-      CGO_ENABLED: '0',
-    },
-  )
+  const flags = `-s -w -X openwrt.home/native.notifierHash=${notify} -X openwrt.home/native.panelHash=${panel}`
+  if (linux) {
+    const binary = join(scratch, 'owhome')
+    run(
+      'go',
+      [...common, '-tags=desktop,production,webkit2_41', '-ldflags', flags, '-o', binary, '.'],
+      desktop,
+      {
+        GOOS: 'linux',
+        GOARCH: 'amd64',
+        CGO_ENABLED: '1',
+      },
+    )
+    debianPackage({ scratch, binary, root, output, version })
+  } else {
+    run('go', ['run', '-mod=readonly', './resources', version], desktop)
+    run(
+      'go',
+      [
+        ...common,
+        webviewModule(scratch),
+        '-tags=desktop,production',
+        '-ldflags',
+        '-H=windowsgui ' + flags,
+        '-o',
+        output,
+        '.',
+      ],
+      desktop,
+      { GOOS: 'windows', GOARCH: 'amd64', CGO_ENABLED: '0' },
+    )
+  }
   writeFileSync(output + '.sha256', `${digest(readFileSync(output))}  ${name}\n`)
   console.log(output)
 } finally {

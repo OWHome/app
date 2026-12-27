@@ -218,7 +218,7 @@ func (o *operation) connect(t native.Target, replace bool) reply {
 	}
 	remember := false
 	if o.req.Password == "" {
-		o.req.Password, remember = secret(fmt.Sprintf("Пароль SSH для %s@%s · порт %d\n\nОтпечаток ключа проверен. Пароль не передаётся странице.", t.User, t.Host, t.Port), "Сохранить пароль в профиле Windows")
+		o.req.Password, remember = secret(fmt.Sprintf("Пароль SSH для %s@%s · порт %d\n\nОтпечаток ключа проверен. Пароль не передаётся странице.", t.User, t.Host, t.Port), "Сохранить пароль в профиле пользователя")
 		if o.req.Password == "" {
 			return fail("cancelled")
 		}

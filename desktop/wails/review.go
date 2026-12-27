@@ -13,7 +13,7 @@ func review(r native.Request, result native.Reply, action string, preserve bool)
 	const trial = "\n\nСвязь может прерваться. Роутер отменит пробное изменение, если повторная проверка не пройдёт."
 	backup := ""
 	if len(result.SecureCopy) > 0 && !preserve {
-		backup = "\n\nТекущие настройки заменят предыдущую автоматическую копию в профиле Windows."
+		backup = "\n\nТекущие настройки заменят предыдущую автоматическую копию в профиле пользователя."
 	}
 	switch {
 	case result.Plan != nil && r.DNS != nil:
