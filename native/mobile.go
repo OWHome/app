@@ -160,7 +160,7 @@ func mobileOperation(r Request) Reply {
 		s.Manage = req.Manage
 		s.Full = req.Full
 		command.Config = &mobile.Config{Provider: delegated, Status: s, Leaf: leaf, Pin: r.Pin}
-		body := agentResource("panel", panelHash)
+		body := r.agentResource("panel", panelHash)
 		if len(body) == 0 {
 			return fail("agent")
 		}

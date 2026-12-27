@@ -10,7 +10,11 @@
 
 **OWHome** — бета-приложение для наблюдения за домашней сетью на **OpenWrt**. Приложение подключается к роутеру по SSH и показывает устройства, скорость, трафик и состояние Wi-Fi. Для базового мониторинга расширения не нужны. [Демо](https://owhome.github.io/#overview) работает без роутера.
 
-[OWHome 0.3.6](https://github.com/OWHome/app/releases/tag/v0.3.6) работает на Mac с Apple Silicon и macOS 14 или новее. Приложение подписано локально и не проходило нотариализацию Apple. В планах — версии для Windows и Linux.
+[OWHome 0.3.6](https://github.com/OWHome/app/releases/tag/v0.3.6) работает на Mac с Apple Silicon и macOS 14 или новее. Приложение подписано локально и не проходило нотариализацию Apple.
+
+**Windows x64 · предварительная сборка.** Для Windows 10 и 11 нужен Microsoft Edge WebView2 Runtime. В корне репозитория выполни `pnpm install --frozen-lockfile` и `pnpm windows` с установленными Node.js, pnpm и Go указанных в проекте версий. Сборка доступна также через [Windows x64 в GitHub Actions](https://github.com/OWHome/app/actions/workflows/windows.yml). Запускай `release/OWHome-0.3.6-windows-x64.exe` без установки. Рядом сохраняется SHA-256. Файл без цифровой подписи, обновление вручную. Релиз 0.3.6 для Mac остаётся отдельным.
+
+Пароль SSH вводится в системном окне. Сохранённые пароли и резервные копии защищены Windows DPAPI в профиле пользователя и привязаны к ключу роутера. Данные приложения остаются в `%LOCALAPPDATA%\OWHome`, расширения — в `%APPDATA%\OpenWrt Home\Extensions`. Удаление EXE их не стирает.
 
 ### Официальные расширения
 
@@ -264,7 +268,11 @@ pnpm preview
 
 **OWHome** is a beta app for monitoring home networks on **OpenWrt**. It connects over SSH to show devices, traffic and Wi-Fi status. Try the [interactive demo](https://owhome.github.io/#overview) without a router.
 
-[Download OWHome 0.3.6](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg) for Apple Silicon and macOS 14 or later. The app is ad hoc signed and has not been notarized by Apple. [Build from source](#en-mac). Windows and Linux versions are planned.
+[Download OWHome 0.3.6](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg) for Apple Silicon and macOS 14 or later. The app is ad hoc signed and has not been notarized by Apple. [Build from source](#en-mac).
+
+**Windows x64 preview.** Windows 10 or 11 with Microsoft Edge WebView2 Runtime is required. With the project versions of Node.js, pnpm and Go installed, run `pnpm install --frozen-lockfile` and `pnpm windows` from the repository root or use [Windows x64 in GitHub Actions](https://github.com/OWHome/app/actions/workflows/windows.yml). Run `release/OWHome-0.3.6-windows-x64.exe` directly. A SHA-256 checksum is included. This preview is unsigned and updates are manual.
+
+The native prompt keeps the SSH password outside WebView2. Saved credentials and backups use Windows DPAPI bound to the user profile and router key. Removing the executable leaves app data in `%LOCALAPPDATA%\OWHome` and extensions in `%APPDATA%\OpenWrt Home\Extensions`.
 
 Monitoring works without extensions. [Download signed modules](https://github.com/OWHome/modules/releases/latest) for DNS filtering, SQM, Telegram alerts and the mobile panel. In **0.3.5 and earlier**, install and update packages from files. The GitHub buttons in those versions use the previous repository paths.
 

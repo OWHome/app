@@ -9,7 +9,6 @@ import (
 	"reflect"
 	"slices"
 	"sort"
-	"syscall"
 )
 
 var (
@@ -112,7 +111,7 @@ func (s Store) read() (*state, error) {
 	if errors.Is(err, os.ErrNotExist) {
 		return st, nil
 	}
-	if err != nil || !fi.Mode().IsRegular() || fi.Mode().Perm() != 0600 || fi.Size() > 16<<20 {
+	if err != nil || !fi.Mode().IsRegular() || !privateState(path, fi) || fi.Size() > 16<<20 {
 		return nil, ErrState
 	}
 	data, err := os.ReadFile(path)
@@ -331,18 +330,11 @@ func (s Store) Manage(c Change) (Result, error) {
 	if err := os.MkdirAll(s.Directory, 0700); err != nil {
 		return Result{}, ErrState
 	}
-	info, err := os.Lstat(s.Directory)
-	if err != nil || !info.IsDir() || info.Mode().Perm()&0077 != 0 {
-		return Result{}, ErrState
-	}
-	dir, err := os.Open(s.Directory)
+	lock, err := lockStore(s.Directory)
 	if err != nil {
 		return Result{}, ErrState
 	}
-	defer dir.Close()
-	if syscall.Flock(int(dir.Fd()), syscall.LOCK_EX|syscall.LOCK_NB) != nil {
-		return Result{}, ErrState
-	}
+	defer lock.Close()
 	st, err := s.read()
 	if err != nil {
 		return Result{}, err

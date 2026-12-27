@@ -1,0 +1,68 @@
+name: Windows x64
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - name: Preserve LF in embedded router scripts
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Install dependencies
+        shell: bash
+        run: |
+          npm install --global "$(node -p 'require("./package.json").packageManager')"
+          pnpm install --frozen-lockfile
+      - name: Build portable app
+        run: pnpm windows
+      - name: Check DPAPI, extension storage and WebView boundary
+        working-directory: desktop/windows
+        run: go test -mod=readonly -tags desktop,production .
+      - name: Launch OWHome and check the connection form
+        shell: powershell
+        run: |
+          Add-Type -AssemblyName UIAutomationClient
+          $exe = Get-Item release/*-windows-x64.exe
+          $process = Start-Process $exe.FullName -PassThru
+          try {
+            $field = [System.Windows.Automation.PropertyCondition]::new(
+              [System.Windows.Automation.AutomationElement]::AutomationIdProperty, 'router-host')
+            for ($i = 0; $i -lt 45; $i++) {
+              Start-Sleep -Seconds 1
+              $process.Refresh()
+              if ($process.HasExited) { throw 'OWHome exited during startup' }
+              if ($process.MainWindowHandle -eq [IntPtr]::Zero) { continue }
+              $root = [System.Windows.Automation.AutomationElement]::FromHandle($process.MainWindowHandle)
+              if ($root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $field)) {
+                Write-Host 'WebView2 loaded the native connection form'
+                return
+              }
+            }
+            throw 'Connection form was not found'
+          } finally {
+            if (!$process.HasExited) { $process.Kill() }
+          }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: OWHome-windows-x64
+          path: |
+            release/*-windows-x64.exe
+            release/*-windows-x64.exe.sha256
+          if-no-files-found: error
+          retention-days: 7

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { windowsHost } from '@/shared/lib/windows'
 import { onMounted, reactive, ref } from 'vue'
 import { ArrowRight, EyeOff, FileUp, Play, ShieldCheck } from '@lucide/vue'
 import FieldHelp from './FieldHelp.vue'
@@ -16,6 +17,7 @@ const emit = defineEmits<{
   hide: []
 }>()
 const bridge = nativeBridge()
+const windows = !!windowsHost()
 const target = reactive<Target>({ host: '', port: 22, user: 'root' })
 const replace = ref(false)
 const remembered = ref(false)
@@ -75,9 +77,16 @@ onMounted(async () => {
             <div class="flex items-center gap-1 text-sm font-bold">
               <label for="router-host">Адрес или имя роутера</label>
               <FieldHelp label="Где найти адрес роутера?">
-                Подключись к Wi-Fi или кабелем к нужному роутеру. На Mac открой «Системные настройки →
-                Wi-Fi → Подробнее → TCP/IP» и скопируй значение «Маршрутизатор». Если в сети несколько
-                роутеров, возьми LAN-адрес нужного OpenWrt в его веб-панели.
+                Подключись к Wi-Fi или кабелем к нужному роутеру.
+                <template v-if="windows">
+                  В Windows открой «Параметры → Сеть и Интернет», выбери свойства подключения и найди
+                  основной шлюз IPv4.
+                </template>
+                <template v-else>
+                  На Mac открой «Системные настройки → Wi-Fi → Подробнее → TCP/IP» и скопируй значение
+                  «Маршрутизатор».
+                </template>
+                Если в сети несколько роутеров, возьми LAN-адрес нужного OpenWrt в его веб-панели.
               </FieldHelp>
             </div>
             <input
@@ -148,7 +157,7 @@ onMounted(async () => {
             </div>
           </details>
           <p class="sub leading-5">
-            При первом подключении сверь отпечаток ключа. Пароль вводится в отдельном окне macOS.
+            При первом подключении сверь отпечаток ключа. Пароль вводится в отдельном системном окне.
           </p>
           <UButton
             type="submit"
@@ -164,8 +173,8 @@ onMounted(async () => {
           <p v-if="warning" role="status" class="sub">{{ warning }}</p>
         </form>
         <p v-else class="sub leading-6">
-          Подключение по SSH доступно в приложении для Mac. В браузере можно открыть снимок или изучить
-          панель в деморежиме.
+          Подключение по SSH доступно в приложении для Mac и Windows. В браузере можно открыть снимок или
+          изучить панель в деморежиме.
         </p>
         <div class="mt-6 flex flex-wrap gap-2 border-t border-default pt-5">
           <UButton
@@ -188,7 +197,7 @@ onMounted(async () => {
     </div>
     <div class="text-center"><ExtensionGuide /></div>
     <dialog ref="confirm" class="panel m-auto w-[min(94vw,400px)] text-default backdrop:bg-slate-950/45">
-      <h2 class="headline">Забыть пароль на этом Mac?</h2>
+      <h2 class="headline">Забыть пароль на этом компьютере?</h2>
       <p class="sub my-4 break-all">
         {{ target.user }}@{{ target.host }} · {{ target.port }}. Доверенный ключ останется сохранённым.
       </p>

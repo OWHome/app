@@ -140,7 +140,7 @@ func telegramOperation(r Request) Reply {
 				data = r.local.host.Notifier()
 			}
 		} else {
-			data = agentResource("notify", hash)
+			data = r.agentResource("notify", hash)
 		}
 		if len(data) == 0 {
 			return fail("agent")

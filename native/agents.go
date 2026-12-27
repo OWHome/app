@@ -10,19 +10,23 @@ import (
 	"path/filepath"
 )
 
-func agentResource(name, expected string) []byte {
+func (req Request) agentResource(name, expected string) []byte {
 	if name != "notify" && name != "panel" {
 		return nil
 	}
-	exe, err := os.Executable()
-	if err != nil {
-		return nil
+	agents := req.agents
+	if agents == nil {
+		exe, err := os.Executable()
+		if err != nil {
+			return nil
+		}
+		exe, err = filepath.EvalSymlinks(exe)
+		if err != nil {
+			return nil
+		}
+		agents = os.DirFS(filepath.Join(filepath.Dir(exe), "..", "Resources", "Agents"))
 	}
-	exe, err = filepath.EvalSymlinks(exe)
-	if err != nil {
-		return nil
-	}
-	f, err := os.Open(filepath.Join(filepath.Dir(exe), "..", "Resources", "Agents", name+".gz"))
+	f, err := agents.Open(name + ".gz")
 	if err != nil {
 		return nil
 	}

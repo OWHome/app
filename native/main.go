@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"io"
+	"io/fs"
 	"openwrt.home/native/dns"
 	"openwrt.home/native/meter"
 	"openwrt.home/native/service"
@@ -17,6 +18,7 @@ import (
 )
 
 type Request struct {
+	agents       fs.FS
 	local        *localRequest
 	Mobile       *mobile.Request  `json:"mobile,omitempty"`
 	Telegram     *bot.Request     `json:"telegram,omitempty"`
@@ -87,4 +89,11 @@ func process(r io.Reader) Reply {
 // Serve accepts exactly one request from the trusted desktop helper pipe.
 func Serve(input io.Reader, output io.Writer) {
 	json.NewEncoder(output).Encode(process(input))
+}
+
+// RunDesktop accepts only requests constructed by the trusted desktop host.
+// Its embedded agent resources are separate from the web assets.
+func (r Request) RunDesktop(agents fs.FS) Reply {
+	r.agents = agents
+	return handle(r)
 }

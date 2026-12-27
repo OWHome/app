@@ -378,7 +378,7 @@ function leave() {
   paused.value = false
 }
 async function logoutPhone() {
-  if (window.confirm('Завершить сеанс на телефоне? Для входа понадобятся новый код и Mac.')) {
+  if (window.confirm('Завершить сеанс на телефоне? Для входа понадобятся новый код и компьютер.')) {
     try {
       if (await phoneLogout()) return
     } catch {
@@ -860,7 +860,7 @@ onUnmounted(() => {
             <h2 class="headline flex items-center gap-2">
               <Smartphone :size="18" />Этот iPhone подключён
             </h2>
-            <p class="sub">Новый телефон привязывается в приложении на Mac.</p>
+            <p class="sub">Новый телефон привязывается в приложении на компьютере.</p>
             <UButton variant="soft" @click="navigate('Настройки')">Настройки сеанса</UButton>
           </section>
         </template>

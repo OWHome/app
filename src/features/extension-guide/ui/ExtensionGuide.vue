@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { windowsHost } from '@/shared/lib/windows'
 import { ref } from 'vue'
 import { BookOpen, Download, X, FileJson, Terminal, FileText } from '@lucide/vue'
 import UButton from '@nuxt/ui/components/Button.vue'
@@ -34,8 +35,12 @@ async function save(kind: keyof typeof files) {
         }
       }
     ).webkit?.messageHandlers?.router
-    if (bridge) {
-      const response = await bridge.postMessage({ op: 'guide', kind })
+    const host = windowsHost()
+    if (host || bridge) {
+      const command = { op: 'guide', kind }
+      const response = host
+        ? await host.Send(JSON.stringify(command))
+        : await bridge!.postMessage(command)
       if (response.error && response.error !== 'cancelled') throw Error()
     } else {
       const url = URL.createObjectURL(new Blob([file.body], { type: 'application/octet-stream' }))

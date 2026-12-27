@@ -66,7 +66,7 @@ defineEmits<{ theme: []; snapshot: []; disconnect: []; router: []; logout: [] }>
     >
       <div>
         <h2 class="headline">Доступ с телефона</h2>
-        <p class="sub mt-1">Для повторной привязки понадобятся Mac и новый код.</p>
+        <p class="sub mt-1">Для повторной привязки понадобятся компьютер и новый код.</p>
       </div>
       <UButton color="error" variant="soft" :disabled="busy" @click="$emit('logout')"
         >Завершить сеанс</UButton

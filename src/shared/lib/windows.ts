@@ -1,0 +1,6 @@
+// Wails exposes only the native command dispatcher on Windows.
+type Host = { Send: (intent: string) => Promise<{ error?: string }> }
+export function windowsHost(): Host | undefined {
+  if (typeof window === 'undefined') return
+  return (window as Window & { go?: { main?: { Bridge?: Host } } }).go?.main?.Bridge
+}

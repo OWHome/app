@@ -1,3 +1,4 @@
+import { windowsHost } from '../../../shared/lib/windows.ts'
 import { createArchiveImport } from './archiveImport.ts'
 import type { MeterAction } from '../../../entities/router/index.ts'
 import { ref, shallowRef } from 'vue'
@@ -86,7 +87,7 @@ const messages: Record<string, string> = {
     'Не удалось получить данные OpenWrt. Проверь доступ к ubus, jsonfilter и системным показателям.',
   offline: 'Нет связи с роутером. Проверь адрес, порт SSH и подключение к домашней сети.',
   storage:
-    'Не удалось сохранить или удалить пароль на этом Mac. Проверь Secure Enclave и права доступа.',
+    'Не удалось сохранить или удалить пароль на этом компьютере. Проверь доступ к защищённому хранилищу.',
   unprotected: 'Вход без проверки пароля не поддерживается. Установи пароль на роутере.',
   busy: 'Идёт другое действие. Повтори попытку через несколько секунд.',
   disconnected: 'Сеанс завершён. Подключись заново.',
@@ -97,6 +98,8 @@ const describe = (code: string) =>
   messages[code] ?? 'Не удалось проверить ответ роутера. Повтори подключение.'
 
 export function nativeBridge(): Bridge | undefined {
+  const host = windowsHost()
+  if (host) return (command) => host.Send(JSON.stringify(command))
   const handler = (
     window as Window & { webkit?: { messageHandlers?: { router?: { postMessage: Bridge } } } }
   ).webkit?.messageHandlers?.router

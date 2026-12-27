@@ -28,3 +28,4 @@ release/
 *.dmg.sig
 *.owh
 /site/public/preview/
+/desktop/windows/resources_windows_amd64.syso

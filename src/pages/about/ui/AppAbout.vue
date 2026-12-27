@@ -70,7 +70,7 @@ onUnmounted(() => window.removeEventListener('updates-changed', refresh))
           @update:model-value="request($event ? 'enable' : 'disable')"
         />
       </div>
-      <p v-else class="sub py-4">Проверить обновления можно в приложении OWHome для Mac.</p>
+      <p v-else class="sub py-4">Новые версии доступны на странице проекта на GitHub.</p>
       <p v-if="error" role="alert" class="py-4 text-sm text-error">
         Не удалось получить настройки обновлений. Попробуй ещё раз.
       </p>
