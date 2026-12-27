@@ -1,0 +1,3 @@
+# Go embeds these files verbatim and OpenWrt executes them on Linux.
+*.sh text eol=lf
+*.awk text eol=lf
