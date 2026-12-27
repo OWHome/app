@@ -3,7 +3,7 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import { ArrowUpRight, FolderGit2, Globe, RefreshCw, UserRound } from '@lucide/vue'
 import UButton from '@nuxt/ui/components/Button.vue'
 import USwitch from '@nuxt/ui/components/Switch.vue'
-import { Wordmark } from '@/shared/ui'
+import { BrandMark, Wordmark } from '@/shared/ui'
 import { version } from '../../../../package.json'
 import urls from '../links.json'
 
@@ -43,7 +43,7 @@ onUnmounted(() => window.removeEventListener('updates-changed', refresh))
   <div class="grid min-w-0 gap-3.5">
     <section class="panel divide-y divide-default py-0 sm:py-0">
       <div class="flex flex-wrap items-center gap-4 py-5">
-        <img src="/mark.svg" class="size-14" alt="" />
+        <BrandMark class="size-14" aria-hidden="true" />
         <div class="mr-auto">
           <h2 class="text-xl"><Wordmark /></h2>
           <p class="sub mt-0.5">Версия {{ version }}</p>

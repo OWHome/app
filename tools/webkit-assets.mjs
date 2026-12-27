@@ -7,13 +7,6 @@ const data = (file, type) => 'data:' + type + ';base64,' + readFileSync(file).to
 
 export const mark = (dir) => data(resolve(dir, 'mark.svg'), 'image/svg+xml')
 
-export function inlineMark(code, icon) {
-  return code.replaceAll(
-    /new URL\(([\x60"'])\.\.\/mark\.svg\1,\s*import\.meta\.url\)\.href/g,
-    JSON.stringify(icon),
-  )
-}
-
 export function inlineFonts(sheet) {
   return readFileSync(sheet, 'utf8').replace(
     /url\(["']?([^)"']+\.woff2)["']?\)/g,

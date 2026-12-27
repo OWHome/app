@@ -6,7 +6,7 @@ import FieldHelp from './FieldHelp.vue'
 import UButton from '@nuxt/ui/components/Button.vue'
 import { nativeBridge, type Target } from '@/features/router-session'
 import { ExtensionGuide } from '@/features/extension-guide'
-import { RouterArt, Wordmark } from '@/shared/ui'
+import { BrandMark, RouterArt, Wordmark } from '@/shared/ui'
 
 defineProps<{ busy: boolean; issue: string; warning: string }>()
 const emit = defineEmits<{
@@ -41,7 +41,7 @@ onMounted(async () => {
   >
     <header class="flex items-center justify-between gap-4">
       <div class="flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-highlighted">
-        <img src="/mark.svg" class="size-10" alt="" /><Wordmark />
+        <BrandMark class="size-10" aria-hidden="true" /><Wordmark />
       </div>
       <div class="flex items-center gap-3">
         <button class="sub flex items-center gap-2 rounded-xl p-2 hover:bg-muted" @click="$emit('hide')">

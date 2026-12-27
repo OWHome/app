@@ -2,14 +2,14 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { Script } from 'node:vm'
 import { resolve } from 'node:path'
-import { inlineFonts, inlineMark, mark } from '../../tools/webkit-assets.mjs'
+import { inlineFonts, mark } from '../../tools/webkit-assets.mjs'
 
 const target = process.argv[2]
 const icon = mark('dist')
 const html = readFileSync('dist/index.html', 'utf8')
   .replace('./mark.svg', icon)
   .replace(/<script type="module" crossorigin src="(.+?)"><\/script>/, (_, path) => {
-    const code = inlineMark(readFileSync(resolve('dist', path), 'utf8'), icon)
+    const code = readFileSync(resolve('dist', path), 'utf8')
       // Single-file QuickJS includes a Vite preload helper. WKWebView loads
       // this bundle as a classic local script and never fetches chunks.
       .replaceAll('import.meta.resolve', 'undefined')

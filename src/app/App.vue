@@ -64,7 +64,7 @@ import {
   panelAdapter,
 } from '@/features/router-session'
 import ImportDialog from './ui/ImportDialog.vue'
-import { RouterArt, PanelRenderer, Wordmark } from '@/shared/ui'
+import { BrandMark, RouterArt, PanelRenderer, Wordmark } from '@/shared/ui'
 import PhoneInput from './ui/PhoneInput.vue'
 import { ConnectRouter } from '@/pages/connection'
 import { AppAbout } from '@/pages/about'
@@ -485,7 +485,7 @@ onUnmounted(() => {
           class="flex min-w-0 items-center gap-2.5 lg:pl-1 text-[16px] font-extrabold tracking-tight text-highlighted"
           @click="tab = 'Обзор'"
         >
-          <img src="/mark.svg" class="size-8 shrink-0" alt="" />
+          <BrandMark class="size-8 shrink-0" aria-hidden="true" />
           <span class="min-w-0 text-left"
             ><Wordmark class="block text-lg" />
             <span class="sub hidden truncate tracking-normal lg:block">{{

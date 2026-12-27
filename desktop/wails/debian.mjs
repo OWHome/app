@@ -1,16 +1,16 @@
 import { execFileSync } from 'node:child_process'
-import { chmodSync, copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { chmodSync, copyFileSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
-import { inlineFonts, inlineMark, mark } from '../../tools/webkit-assets.mjs'
+import { inlineFonts } from '../../tools/webkit-assets.mjs'
 
 export function embedWebKitAssets(web) {
-  const icon = mark(web)
   const assets = join(web, 'assets')
   for (const name of readdirSync(assets)) {
     const file = join(assets, name)
-    if (name.endsWith('.css')) writeFileSync(file, inlineFonts(file))
-    if (name.endsWith('.js')) writeFileSync(file, inlineMark(readFileSync(file, 'utf8'), icon))
+    if (name.endsWith('.css')) {
+      writeFileSync(file, inlineFonts(file).replaceAll('format("woff2-variations")', 'format("woff2")'))
+    }
   }
 }
 
