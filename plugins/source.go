@@ -16,7 +16,7 @@ var ghRepo = regexp.MustCompile(`^https://github\.com/([a-zA-Z0-9][a-zA-Z0-9-]{0
 var assetName = regexp.MustCompile(`^[a-zA-Z0-9_-][a-zA-Z0-9._-]{0,120}\.owh$`)
 var tag = regexp.MustCompile(`^[a-zA-Z0-9_-][a-zA-Z0-9._-]{0,100}$`)
 
-const officialRepo = "PerchikKirill/openwrt-home-modules"
+const officialRepo = "OWHome/modules"
 
 // Only modules in the public collection have an implicit GitHub source.
 func OfficialSource(id string) string {

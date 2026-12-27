@@ -3,7 +3,7 @@ import Network
 import Sparkle
 import WebKit
 
-private let repository = "PerchikKirill/openwrt-home"
+private let repository = "OWHome/app"
 
 private struct Release: Decodable {
   let tag_name: String

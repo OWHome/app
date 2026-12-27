@@ -31,7 +31,7 @@ export const faq = [
   },
 ]
 
-export const repo = 'https://github.com/PerchikKirill/openwrt-home'
+export const repo = 'https://github.com/OWHome/app'
 export function useRelease() {
   const { version, downloadUrl } = useRuntimeConfig().public
   return { version, download: downloadUrl || repo + '/releases' }
