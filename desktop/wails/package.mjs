@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync, mkdtempSync, rmSync } from 'nod
 import { join, resolve } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { webviewModule } from './webview.mjs'
-import { debianPackage } from './debian.mjs'
+import { debianPackage, embedWebKitAssets } from './debian.mjs'
 
 const root = resolve(import.meta.dirname, '../..')
 const desktop = import.meta.dirname
@@ -70,6 +70,7 @@ try {
   const panel = agent('mobile', 'panel', ['-overlay', overlay])
   const flags = `-s -w -X openwrt.home/native.notifierHash=${notify} -X openwrt.home/native.panelHash=${panel}`
   if (linux) {
+    embedWebKitAssets(join(dist, 'web'))
     const binary = join(scratch, 'owhome')
     run(
       'go',

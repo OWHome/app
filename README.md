@@ -16,6 +16,12 @@
 
 Пароль SSH вводится в системном окне. Сохранённые пароли и резервные копии защищены Windows DPAPI в профиле пользователя и привязаны к ключу роутера. Данные приложения остаются в `%LOCALAPPDATA%\OWHome`, расширения — в `%APPDATA%\OpenWrt Home\Extensions`. Удаление EXE их не стирает.
 
+**Linux x64 · предварительная сборка для Ubuntu 24.04.** Скачай артефакт из успешного запуска [Linux x64](https://github.com/OWHome/app/actions/workflows/linux.yml) и распакуй его. В каталоге с пакетом выполни `sha256sum -c owhome_0.3.6_amd64.deb.sha256`, затем `sudo apt install ./owhome_0.3.6_amd64.deb`. Запускай OWHome из меню приложений или командой `owhome` без sudo.
+
+Для сборки на Ubuntu x64 установи `build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev` и указанные в проекте версии Node.js, pnpm и Go. Выполни `pnpm install --frozen-lockfile` и `pnpm linux`. Пакет и его SHA-256 появятся в `release/`.
+
+Приложение хранит настройки и зашифрованные записи в `$XDG_CONFIG_HOME/OWHome/Data` (обычно `~/.config/OWHome/Data`). Для сохранения паролей и резервных копий нужна разблокированная служба Secret Service, например GNOME Keyring. Ключ шифрования хранится в ней. Без неё можно подключиться с паролем на один сеанс.
+
 ### Официальные расширения
 
 [Скачай подписанные файлы .owh](https://github.com/OWHome/modules/releases/latest) и после подключения открой **Расширения → Выбрать архивы**. Выбери один или несколько файлов без распаковки, до 384 КиБ каждый. Приложение проверяет подпись и запрашивает разрешения для каждого модуля отдельно. В **0.3.5 и более ранних версиях** устанавливай и обновляй модули из файлов. Кнопки GitHub в этих версиях используют прежние адреса.
@@ -221,7 +227,7 @@ pnpm dev
 
 Для проверки подписи и загрузки без публикации отправь тег `vX.Y.Z-check` с той же версией, что и в `package.json`. GitHub Actions создаст черновик с DMG, подписью и контрольной суммой. После проверки удали черновик и тестовый тег.
 
-Для Mac с Intel и macOS 14 или новее используй `pnpm dmg:intel`. Оба исполняемых файла в приложении собираются под x86-64. Команда `pnpm dmg` по умолчанию собирает версию для Apple Silicon.
+Для Mac с Intel и macOS 14 или новее используй `pnpm dmg:intel`. Оба исполняемых файла в приложении собираются под x86-64. Команда `pnpm dmg` по умолчанию собирает версию для Apple Silicon. Для сохранения паролей и резервных копий нужна Secure Enclave. Если она недоступна, пароль действует только в текущем сеансе.
 
 Для проверки сборки без публикации выбери **Actions → macOS release → Run workflow**. Образ без подписи обновления хранится в артефактах семь дней. Локальная команда `pnpm dmg` не публикует релиз и использует ключ Sparkle из Связки ключей, если он доступен.
 
@@ -275,6 +281,12 @@ pnpm preview
 **[Windows x64 preview](https://github.com/OWHome/app/releases/download/v0.3.6/OWHome-0.3.6-windows-x64.exe).** Windows 10 or 11 with Microsoft Edge WebView2 Runtime is required. With the project versions of Node.js, pnpm and Go installed, run `pnpm install --frozen-lockfile` and `pnpm windows` from the repository root or use [Windows x64 in GitHub Actions](https://github.com/OWHome/app/actions/workflows/windows.yml). Run `release/OWHome-0.3.6-windows-x64.exe` directly. A SHA-256 checksum is included. This preview is unsigned and updates are manual.
 
 The native prompt keeps the SSH password outside WebView2. Saved credentials and backups use Windows DPAPI bound to the user profile and router key. Removing the executable leaves app data in `%LOCALAPPDATA%\OWHome` and extensions in `%APPDATA%\OpenWrt Home\Extensions`.
+
+**Linux x64 preview for Ubuntu 24.04.** Extract the artifact from a successful [Linux x64 run](https://github.com/OWHome/app/actions/workflows/linux.yml). From that directory run `sha256sum -c owhome_0.3.6_amd64.deb.sha256` followed by `sudo apt install ./owhome_0.3.6_amd64.deb`. Launch OWHome from the desktop menu or run `owhome` as your regular user.
+
+To build on Ubuntu x64, install `build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev` and the project versions of Node.js, pnpm and Go. Run `pnpm install --frozen-lockfile` and `pnpm linux`. The package and checksum are written to `release/`.
+
+Settings and encrypted records live in `$XDG_CONFIG_HOME/OWHome/Data` (normally `~/.config/OWHome/Data`). Saving passwords and backups requires an unlocked Secret Service provider such as GNOME Keyring to hold the encryption key. Session-only SSH access works without it.
 
 Monitoring works without extensions. [Download signed modules](https://github.com/OWHome/modules/releases/latest) for DNS filtering, SQM, Telegram alerts and the mobile panel. In **0.3.5 and earlier**, install and update packages from files. The GitHub buttons in those versions use the previous repository paths.
 
@@ -472,7 +484,7 @@ To release, update `version` in `package.json`, push the commit to `main`, then 
 
 To test signing and uploads without publishing, push a `vX.Y.Z-check` tag matching the version in `package.json`. GitHub Actions creates a draft containing the DMG, signature and checksum. Remove the draft and test tag after verification.
 
-Use `pnpm dmg:intel` for Intel Macs running macOS 14 or newer. Both executables in the app target x86-64. The default `pnpm dmg` targets Apple Silicon.
+Use `pnpm dmg:intel` for Intel Macs running macOS 14 or newer. Both executables in the app target x86-64. The default `pnpm dmg` targets Apple Silicon. Saved credentials and backups require the Secure Enclave. If unavailable, the password is used only for the current session.
 
 For a build without publication, select **Actions → macOS release → Run workflow**. The build artifact is retained for seven days without an update signature. Local `pnpm dmg` builds use the Sparkle key from Keychain when available and never publish a release.
 

@@ -8,7 +8,7 @@ owhome &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true' EXIT
 for i in {1..15}; do
-  sleep 2
+  sleep 3
   kill -0 "$pid"
   import -window root release/linux-startup.png
   words=$(tesseract release/linux-startup.png stdout -l rus --psm 11 2>/dev/null)

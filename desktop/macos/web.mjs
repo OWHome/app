@@ -1,19 +1,15 @@
 // Bundle local resources for WKWebView without a server or relaxed file-origin checks.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { Script } from 'node:vm'
-import { resolve, dirname } from 'node:path'
+import { resolve } from 'node:path'
+import { inlineFonts, inlineMark, mark } from '../../tools/webkit-assets.mjs'
 
 const target = process.argv[2]
-const data = (file, type) => 'data:' + type + ';base64,' + readFileSync(file).toString('base64')
-const icon = data('dist/mark.svg', 'image/svg+xml')
+const icon = mark('dist')
 const html = readFileSync('dist/index.html', 'utf8')
   .replace('./mark.svg', icon)
   .replace(/<script type="module" crossorigin src="(.+?)"><\/script>/, (_, path) => {
-    const code = readFileSync(resolve('dist', path), 'utf8')
-      .replaceAll(
-        /new URL\(([\x60"'])\.\.\/mark\.svg\1,\s*import\.meta\.url\)\.href/g,
-        JSON.stringify(icon),
-      )
+    const code = inlineMark(readFileSync(resolve('dist', path), 'utf8'), icon)
       // Single-file QuickJS includes a Vite preload helper. WKWebView loads
       // this bundle as a classic local script and never fetches chunks.
       .replaceAll('import.meta.resolve', 'undefined')
@@ -23,12 +19,7 @@ const html = readFileSync('dist/index.html', 'utf8')
     return '<script defer src="./app.js"></script>'
   })
   .replace(/<link rel="stylesheet" crossorigin href="(.+?)">/, (_, path) => {
-    const sheet = resolve('dist', path)
-    const css = readFileSync(sheet, 'utf8').replace(
-      /url\(["']?([^)"']+\.woff2)["']?\)/g,
-      (_, font) => 'url(' + data(resolve(dirname(sheet), font), 'font/woff2') + ')',
-    )
-    writeFileSync(resolve(target, 'app.css'), css)
+    writeFileSync(resolve(target, 'app.css'), inlineFonts(resolve('dist', path)))
     return '<link rel="stylesheet" href="./app.css">'
   })
 if (!html.includes('./app.js') || !html.includes('./app.css') || html.includes('./assets/'))

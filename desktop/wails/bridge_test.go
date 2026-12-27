@@ -4,7 +4,9 @@ import (
 	"bytes"
 	"encoding/json"
 	"os"
+	"os/exec"
 	"path/filepath"
+	"runtime"
 	"testing"
 
 	"openwrt.home/native"
@@ -18,6 +20,21 @@ func TestDesktopStore(t *testing.T) {
 	plain := []byte("example-password")
 	if err := v.save(plain); err != nil {
 		t.Fatal(err)
+	}
+	if runtime.GOOS == "linux" {
+		id, err := b.load("keyring-id")
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() {
+			if err := exec.Command("/usr/bin/secret-tool", "clear", "application", "owhome", "profile", string(id)).Run(); err != nil {
+				t.Error("test key cleanup", err)
+			}
+		})
+	}
+	sealed, err := b.load(v.name)
+	if err != nil || bytes.Contains(sealed, plain) {
+		t.Fatal("expected an encrypted record", err)
 	}
 	got, err := v.read()
 	if err != nil || !bytes.Equal(plain, got) {
