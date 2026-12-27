@@ -20,9 +20,9 @@
 
 Для статического сайта используйте `pnpm --dir site generate`. Файлы появятся в `site/.output/public`. Для серверного рендеринга используйте `pnpm --dir site build` и `node site/.output/server/index.mjs`.
 
-В разделе «О приложении» ссылка «Сайт OWHome» ведёт на [опубликованный сайт](https://perchikkirill.github.io/openwrt-home-site/). Адрес задан в [links.json](../src/pages/about/links.json).
+В разделе «О приложении» ссылка «Сайт OWHome» ведёт на [опубликованный сайт](https://owhome.github.io/website/). Адрес задан в [links.json](../src/pages/about/links.json).
 
 Переменные окружения можно задать в `site/.env`. Для статической версии задайте их до генерации.
 
 - `NUXT_PUBLIC_SITE_URL` — адрес сайта с протоколом, без пути. Включает индексацию, абсолютные canonical, карту сайта и превью ссылок. Без него страницы отдают noindex, robots.txt закрывает обход.
-- `NUXT_PUBLIC_DOWNLOAD_URL` — необязательный адрес загрузки. По умолчанию кнопки «Скачать» ведут на [список всех релизов GitHub](https://github.com/PerchikKirill/openwrt-home/releases).
+- `NUXT_PUBLIC_DOWNLOAD_URL` — необязательный адрес загрузки. По умолчанию кнопки «Скачать» ведут на [список всех релизов GitHub](https://github.com/OWHome/app/releases).

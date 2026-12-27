@@ -11,4 +11,4 @@
 | Уведомления | Подключения → Telegram | Telegram |
 | Доступ с телефона | Подключения → iPhone | Мобильная панель |
 
-[Требования к роутеру](../README.md#ru-support) · [Скачать расширения](https://github.com/PerchikKirill/openwrt-home-modules/releases/latest)
+[Требования к роутеру](../README.md#ru-support) · [Скачать расширения](https://github.com/OWHome/modules/releases/latest)

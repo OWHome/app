@@ -1,6 +1,6 @@
 # OWHome
 
-[Скачать для Mac](https://github.com/PerchikKirill/openwrt-home/releases/download/v0.3.5/OpenWrt-Home-0.3.5-arm64.dmg) · [Сборка из исходников](#ru-mac) · [Расширения](https://github.com/PerchikKirill/openwrt-home-modules) · [Совместимость](#ru-support)
+[Скачать для Mac](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg) · [Сборка из исходников](#ru-mac) · [Расширения](https://github.com/OWHome/modules) · [Совместимость](#ru-support)
 
 [🇷🇺 Русский](#ru) · [🇬🇧 English](#en)
 
@@ -8,13 +8,13 @@
 
 ## Русский
 
-**OWHome** — бета-приложение для наблюдения за домашней сетью на **OpenWrt**. Mac подключается к роутеру по SSH и показывает устройства, скорость, трафик и состояние Wi-Fi. Для базового мониторинга достаточно приложения. [Демо](https://perchikkirill.github.io/openwrt-home-site/#overview) работает без роутера.
+**OWHome** — бета-приложение для наблюдения за домашней сетью на **OpenWrt**. Mac подключается к роутеру по SSH и показывает устройства, скорость, трафик и состояние Wi-Fi. Для базового мониторинга достаточно приложения. [Демо](https://owhome.github.io/website/#overview) работает без роутера.
 
-[OWHome 0.3.5](https://github.com/PerchikKirill/openwrt-home/releases/tag/v0.3.5) работает на Mac с Apple Silicon и macOS 14 или новее. Приложение подписано локально и не проходило нотариализацию Apple.
+[OWHome 0.3.6](https://github.com/OWHome/app/releases/tag/v0.3.6) работает на Mac с Apple Silicon и macOS 14 или новее. Приложение подписано локально и не проходило нотариализацию Apple.
 
 ### Официальные расширения
 
-[Скачай подписанные файлы .owh](https://github.com/PerchikKirill/openwrt-home-modules/releases/latest) и после подключения открой **Расширения → Выбрать архивы**. Выбери один или несколько файлов без распаковки, до 384 КиБ каждый. Приложение проверяет подпись и запрашивает разрешения для каждого модуля отдельно. В **0.3.3** устанавливай и обновляй модули из файлов. Кнопки GitHub в этой версии используют прежние адреса.
+[Скачай подписанные файлы .owh](https://github.com/OWHome/modules/releases/latest) и после подключения открой **Расширения → Выбрать архивы**. Выбери один или несколько файлов без распаковки, до 384 КиБ каждый. Приложение проверяет подпись и запрашивает разрешения для каждого модуля отдельно. В **0.3.5 и более ранних версиях** устанавливай и обновляй модули из файлов. Кнопки GitHub в этих версиях используют прежние адреса.
 
 | Модуль | Возможности |
 | --- | --- |
@@ -47,7 +47,7 @@
 
 ### Быстрый старт
 
-**На Mac** [скачай OWHome 0.3.5](https://github.com/PerchikKirill/openwrt-home/releases/download/v0.3.5/OpenWrt-Home-0.3.5-arm64.dmg), открой образ и перенеси OWHome в «Программы». Запусти его оттуда. Клиент SSH встроен.
+**На Mac** [скачай OWHome 0.3.6](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg), открой образ и перенеси OWHome в «Программы». Запусти его оттуда. Клиент SSH встроен.
 
 1. В домашней сети укажи адрес или имя роутера без схемы URL. Пользователь и порт меняются в «Параметрах SSH».
 2. Сравни SHA-256 отпечаток ключа с независимым доверенным источником. При сомнении отмени вход. При смене ключа приложение остановит подключение.
@@ -114,7 +114,7 @@ pnpm dev
 
 ### Фильтр рекламы, копия и откат
 
-[Фильтр рекламы 1.1.3](https://github.com/PerchikKirill/openwrt-home-modules/releases/latest/download/home.adfilter.owh) можно установить поверх прежней версии. В каталоге OWHome 0.3.3 может отображаться старое название. Для обновления выбери новый файл без удаления модуля.
+[Фильтр рекламы 1.1.3](https://github.com/OWHome/modules/releases/latest/download/home.adfilter.owh) можно установить поверх прежней версии. В каталоге OWHome 0.3.3 может отображаться старое название. Для обновления выбери новый файл без удаления модуля.
 
 1. Сначала [сохрани резервную копию OpenWrt](https://openwrt.org/docs/guide-user/troubleshooting/backup_restore). В приложении выбери **Расширения → Выбрать архивы** и открой `home.adfilter.owh`. Подтверждение прав устанавливает модуль на Mac. На этом шаге DNS не меняется.
 2. Открой **Фильтры**. Выбери небольшую базу из пакета «Фильтр рекламы» или замени её локальным текстовым файлом с одним доменом в строке. Добавь свои блокировки. Отключение автофильтра оставляет личные правила активными. Клиенты с собственным DNS могут обойти фильтрацию.
@@ -209,7 +209,7 @@ pnpm dev
 
 **Релиз 0.3.3.** В меню **OpenWrt Home** можно проверить обновления вручную или отключить ежедневную проверку. По умолчанию она включена. При появлении новой стабильной версии приложение может загрузить DMG до подтверждения установки.
 
-**Начиная с 0.3.4.** В разделе **О приложении** и в меню **OWHome** доступны ручная проверка и переключатель ежедневной проверки. По умолчанию она выключена. Приложение проверяет стабильные [выпуски на GitHub](https://github.com/PerchikKirill/openwrt-home/releases). Загрузка DMG начинается после подтверждения в [Sparkle](https://sparkle-project.org/). Обычный коммит в `main` не запускает обновление.
+**Начиная с 0.3.4.** В разделе **О приложении** и в меню **OWHome** доступны ручная проверка и переключатель ежедневной проверки. По умолчанию она выключена. Приложение проверяет стабильные [выпуски на GitHub](https://github.com/OWHome/app/releases). Загрузка DMG начинается после подтверждения в [Sparkle](https://sparkle-project.org/). Обычный коммит в `main` не запускает обновление.
 
 Для сборки из исходников нужны Xcode и версия Go из `go.mod`. Команда `LOCAL_PREVIEW=1 pnpm dmg` создаёт отдельный образ без подписи обновления. Скрипт загружает фиксированную версию Sparkle с проверкой SHA-256 и сохраняет образ в `release/`. Приложение подписано локально и не проходило нотариализацию Apple. Подпись Sparkle в релизе служит для проверки обновлений.
 
@@ -244,7 +244,7 @@ pnpm exec turbo run build
 pnpm preview
 ```
 
-Монорепозиторий использует pnpm workspaces и Turborepo. В него входят приложение, SDK и пример. Слои FSD в `src/` идут от `app` к `pages`, `features`, `entities` и `shared`. Для импорта из другого слоя используй публичный `index.ts` слайса. Границы проверяет `pnpm check`. [Сборка официальных модулей](docs/extensions.md#official) выполняется в [общем репозитории](https://github.com/PerchikKirill/openwrt-home-modules).
+Монорепозиторий использует pnpm workspaces и Turborepo. В него входят приложение, SDK и пример. Слои FSD в `src/` идут от `app` к `pages`, `features`, `entities` и `shared`. Для импорта из другого слоя используй публичный `index.ts` слайса. Границы проверяет `pnpm check`. [Сборка официальных модулей](docs/extensions.md#official) выполняется в [общем репозитории](https://github.com/OWHome/modules).
 
 <a id="ru-license"></a>
 
@@ -262,11 +262,11 @@ pnpm preview
 
 ## English
 
-**OWHome** is a beta app for monitoring home networks on **OpenWrt**. It connects over SSH to show devices, traffic and Wi-Fi status. Try the [interactive demo](https://perchikkirill.github.io/openwrt-home-site/#overview) without a router.
+**OWHome** is a beta app for monitoring home networks on **OpenWrt**. It connects over SSH to show devices, traffic and Wi-Fi status. Try the [interactive demo](https://owhome.github.io/website/#overview) without a router.
 
-[Download OWHome 0.3.5](https://github.com/PerchikKirill/openwrt-home/releases/download/v0.3.5/OpenWrt-Home-0.3.5-arm64.dmg) for Apple Silicon and macOS 14 or later. The app is ad hoc signed and has not been notarized by Apple. [Build from source](#en-mac).
+[Download OWHome 0.3.6](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg) for Apple Silicon and macOS 14 or later. The app is ad hoc signed and has not been notarized by Apple. [Build from source](#en-mac).
 
-Monitoring works without extensions. [Download signed modules](https://github.com/PerchikKirill/openwrt-home-modules/releases/latest) for DNS filtering, SQM, Telegram alerts and the mobile panel. In **0.3.3**, install and update packages from files. The GitHub buttons in that build still use the old repository paths.
+Monitoring works without extensions. [Download signed modules](https://github.com/OWHome/modules/releases/latest) for DNS filtering, SQM, Telegram alerts and the mobile panel. In **0.3.5 and earlier**, install and update packages from files. The GitHub buttons in those versions use the previous repository paths.
 
 **Extensions.** After connecting, open **Расширения → Выбрать архивы** and select one or more signed `.owh` files up to 384 KiB each. You can also drop the files into Extensions. The app verifies the signature, requests permissions and shows the result for each package separately. Use «Установленные → Обновить из файла» for legacy installations. Router services keep running. Open «Как создать расширение» on the welcome screen or in Extensions to export the example and instructions for an AI agent. See the [author guide](docs/extensions.md#en).
 
@@ -359,7 +359,7 @@ The dashboard displays the time collection finished. Collect a new snapshot to r
 
 ### Ad filtering, backup and rollback
 
-[Фильтр рекламы 1.1.3](https://github.com/PerchikKirill/openwrt-home-modules/releases/latest/download/home.adfilter.owh) can be installed over the previous version. The 0.3.3 catalog may show the former name. Select the new file without removing the installed module.
+[Фильтр рекламы 1.1.3](https://github.com/OWHome/modules/releases/latest/download/home.adfilter.owh) can be installed over the previous version. The 0.3.3 catalog may show the former name. Select the new file without removing the installed module.
 
 1. [Back up OpenWrt](https://openwrt.org/docs/guide-user/troubleshooting/backup_restore) first. Choose **Расширения → Выбрать архивы** and select `home.adfilter.owh`. Approving permissions installs the Mac extension only.
 2. Open **Фильтры**. Choose the list from the ad filter package or import a local text file with one domain per line. Personal rules remain active when the automatic filter is off. Clients using another DNS resolver may bypass the filter.
@@ -454,7 +454,7 @@ Encrypted files in `Application Support/OpenWrt Home/Recovery` are bound to the 
 
 **Release 0.3.3.** Use the **OpenWrt Home** menu to check manually or disable daily checks. By default, daily checks are enabled and may download a DMG before you confirm installation.
 
-**Starting with 0.3.4.** Use **О приложении** (About) or the **OWHome** menu to check manually or enable daily checks. Daily checks are off by default. OWHome checks stable [GitHub Releases](https://github.com/PerchikKirill/openwrt-home/releases) and downloads the DMG only after you confirm installation in [Sparkle](https://sparkle-project.org/). A push to `main` does not trigger an update.
+**Starting with 0.3.4.** Use **О приложении** (About) or the **OWHome** menu to check manually or enable daily checks. Daily checks are off by default. OWHome checks stable [GitHub Releases](https://github.com/OWHome/app/releases) and downloads the DMG only after you confirm installation in [Sparkle](https://sparkle-project.org/). A push to `main` does not trigger an update.
 
 To build a separate preview without release signing, install dependencies and run `LOCAL_PREVIEW=1 pnpm dmg` on a Mac with Xcode and the Go version in `go.mod`. The script downloads a pinned Sparkle release, verifies its SHA-256 digest and writes the image to `release/`. The app is ad hoc signed and has not been notarized by Apple. The Sparkle signature in the release verifies the update.
 
@@ -489,7 +489,7 @@ pnpm exec turbo run build
 pnpm preview
 ```
 
-The pnpm workspace uses Turborepo for the host, SDK and example. The FSD layers in `src/` are `app`, `pages`, `features`, `entities` and `shared`. Import lower slices via their public `index.ts`. Run `pnpm check` to verify boundaries. [Official panels](docs/extensions.md#en) share [one repository](https://github.com/PerchikKirill/openwrt-home-modules).
+The pnpm workspace uses Turborepo for the host, SDK and example. The FSD layers in `src/` are `app`, `pages`, `features`, `entities` and `shared`. Import lower slices via their public `index.ts`. Run `pnpm check` to verify boundaries. [Official panels](docs/extensions.md#en) share [one repository](https://github.com/OWHome/modules).
 
 <a id="en-license"></a>
 
