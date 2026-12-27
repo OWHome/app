@@ -21,7 +21,9 @@ func privateState(path string, _ os.FileInfo) bool {
 		return false
 	}
 	owner, _, err := sd.Owner()
-	if err != nil || owner == nil || !owner.Equals(user.User.Sid) {
+	// An elevated process can create files owned by the Administrators group.
+	if err != nil || owner == nil || !(owner.Equals(user.User.Sid) ||
+		owner.IsWellKnown(windows.WinBuiltinAdministratorsSid) && windows.GetCurrentProcessToken().IsElevated()) {
 		return false
 	}
 	acl, _, err := sd.DACL()
@@ -48,7 +50,38 @@ func privateState(path string, _ os.FileInfo) bool {
 	return true
 }
 
+// Do not inherit grants from a redirected profile or a shared temp directory.
+// Create the leaf with its final ACL, inherited by the lock and atomic writes.
+func createPrivateStore(path string) error {
+	if err := os.MkdirAll(filepath.Dir(path), 0700); err != nil {
+		return err
+	}
+	user, err := windows.GetCurrentProcessToken().GetTokenUser()
+	if err != nil {
+		return err
+	}
+	sid := user.User.Sid.String()
+	sd, err := windows.SecurityDescriptorFromString("O:" + sid + "D:P(A;OICI;FA;;;" + sid + ")(A;OICI;FA;;;SY)")
+	if err != nil {
+		return err
+	}
+	ptr, err := windows.UTF16PtrFromString(path)
+	if err != nil {
+		return err
+	}
+	sa := windows.SecurityAttributes{SecurityDescriptor: sd}
+	sa.Length = uint32(unsafe.Sizeof(sa))
+	err = windows.CreateDirectory(ptr, &sa)
+	if err == windows.ERROR_ALREADY_EXISTS {
+		return nil
+	}
+	return err
+}
+
 func lockStore(path string) (*os.File, error) {
+	if err := createPrivateStore(path); err != nil {
+		return nil, err
+	}
 	info, err := os.Lstat(path)
 	if err != nil || !info.IsDir() || !privateState(path, info) {
 		return nil, ErrState

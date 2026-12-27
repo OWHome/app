@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -27,9 +28,15 @@ func TestWindowsStore(t *testing.T) {
 		t.Fatal("accepted a different host key")
 	}
 	store := plugins.Store{Directory: filepath.Join(b.dir, "Extensions")}
-	for range 2 {
+	for i := range 2 {
+		if i == 1 {
+			path := filepath.Join(store.Directory, "state.json")
+			if err := os.WriteFile(path, []byte(`{"Entries":{},"Trusted":{},"Thresholds":{}}`), 0600); err != nil {
+				t.Fatal(err)
+			}
+		}
 		if _, err := store.Manage(plugins.Change{Action: "list"}); err != nil {
-			t.Fatal("extension store", err)
+			t.Fatal("extension store", i, err)
 		}
 	}
 }

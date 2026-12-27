@@ -327,9 +327,6 @@ func (s Store) candidate(st *state, c Change) (receipt, string, error) {
 }
 
 func (s Store) Manage(c Change) (Result, error) {
-	if err := os.MkdirAll(s.Directory, 0700); err != nil {
-		return Result{}, ErrState
-	}
 	lock, err := lockStore(s.Directory)
 	if err != nil {
 		return Result{}, ErrState

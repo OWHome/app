@@ -30,11 +30,13 @@ jobs:
           npm install --global "$(node -p 'require("./package.json").packageManager')"
           pnpm install --frozen-lockfile
       - name: Build portable app
+        id: build
         run: pnpm windows
       - name: Check DPAPI, extension storage and WebView boundary
         working-directory: desktop/windows
         run: go test -mod=readonly -tags desktop,production .
       - name: Launch OWHome and check the connection form
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         shell: powershell
         run: |
           Add-Type -AssemblyName UIAutomationClient
@@ -54,6 +56,9 @@ jobs:
                 return
               }
             }
+            Write-Host "Window title: $($process.MainWindowTitle)"
+            $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition) |
+              Select-Object -First 16 | ForEach-Object { Write-Host $_.Current.Name $_.Current.AutomationId }
             throw 'Connection form was not found'
           } finally {
             if (!$process.HasExited) { $process.Kill() }
