@@ -1,6 +1,6 @@
 # OWHome
 
-[Скачать для Mac](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg) · [Windows x64](https://github.com/OWHome/app/releases/download/v0.3.6/OWHome-0.3.6-windows-x64.exe) · [Сборка из исходников](#ru-mac) · [Расширения](https://github.com/OWHome/modules) · [Совместимость](#ru-support)
+[Скачать 0.3.6](#ru-download) · [Downloads](#en-download) · [Сборка из исходников](#ru-build) · [Расширения](https://github.com/OWHome/modules) · [Совместимость](#ru-support)
 
 [🇷🇺 Русский](#ru) · [🇬🇧 English](#en)
 
@@ -10,17 +10,20 @@
 
 **OWHome** — бета-приложение для наблюдения за домашней сетью на **OpenWrt**. Приложение подключается к роутеру по SSH и показывает устройства, скорость, трафик и состояние Wi-Fi. Для базового мониторинга расширения не нужны. [Демо](https://owhome.github.io/#overview) работает без роутера.
 
-[OWHome 0.3.6](https://github.com/OWHome/app/releases/tag/v0.3.6) работает на Mac с Apple Silicon и macOS 14 или новее. Приложение подписано локально и не проходило нотариализацию Apple.
+<a id="ru-download"></a>
 
-**[Windows x64](https://github.com/OWHome/app/releases/download/v0.3.6/OWHome-0.3.6-windows-x64.exe) · предварительная сборка.** Для Windows 10 и 11 нужен Microsoft Edge WebView2 Runtime. В корне репозитория выполни `pnpm install --frozen-lockfile` и `pnpm windows` с установленными Node.js, pnpm и Go указанных в проекте версий. Сборка доступна также через [Windows x64 в GitHub Actions](https://github.com/OWHome/app/actions/workflows/windows.yml). Запускай `release/OWHome-0.3.6-windows-x64.exe` без установки. Рядом сохраняется SHA-256. Файл без цифровой подписи, обновление вручную.
+### [Скачать OWHome 0.3.6](https://github.com/OWHome/app/releases/tag/v0.3.6)
 
-Пароль SSH вводится в системном окне. Сохранённые пароли и резервные копии защищены Windows DPAPI в профиле пользователя и привязаны к ключу роутера. Данные приложения остаются в `%LOCALAPPDATA%\OWHome`, расширения — в `%APPDATA%\OpenWrt Home\Extensions`. Удаление EXE их не стирает.
+| Платформа | Требования | Скачать | Проверить |
+| --- | --- | --- | --- |
+| Mac · Apple Silicon | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg.sig) |
+| Mac · Intel | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-x86_64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-x86_64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-x86_64.dmg.sig) |
+| Windows x64 | Windows 10 или 11, WebView2 | [EXE](https://github.com/OWHome/app/releases/download/v0.3.6/OWHome-0.3.6-windows-x64.exe) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.6/OWHome-0.3.6-windows-x64.exe.sha256) |
+| Linux x64 | Ubuntu 24.04 | [DEB](https://github.com/OWHome/app/releases/download/v0.3.6/owhome_0.3.6_amd64.deb) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.6/owhome_0.3.6_amd64.deb.sha256) |
 
-**Linux x64 · предварительная сборка для Ubuntu 24.04.** Скачай артефакт из успешного запуска [Linux x64](https://github.com/OWHome/app/actions/workflows/linux.yml) и распакуй его. В каталоге с пакетом выполни `sha256sum -c owhome_0.3.6_amd64.deb.sha256`, затем `sudo apt install ./owhome_0.3.6_amd64.deb`. Запускай OWHome из меню приложений или командой `owhome` без sudo.
+На Mac открой меню Apple → «Об этом Mac». Для чипов Apple серии M выбери Apple Silicon. Для процессора Intel нужен образ x86-64. Обе сборки подписаны локально и не проходили нотариализацию Apple.
 
-Для сборки на Ubuntu x64 установи `build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev` и указанные в проекте версии Node.js, pnpm и Go. Выполни `pnpm install --frozen-lockfile` и `pnpm linux`. Пакет и его SHA-256 появятся в `release/`.
-
-Приложение хранит настройки и зашифрованные записи в `$XDG_CONFIG_HOME/OWHome/Data` (обычно `~/.config/OWHome/Data`). Для сохранения паролей и резервных копий нужна разблокированная служба Secret Service, например GNOME Keyring. Ключ шифрования хранится в ней. Без неё можно подключиться с паролем на один сеанс.
+Windows и Linux доступны как предварительные версии с ручным обновлением. У EXE для Windows нет цифровой подписи. [Установка и первый вход](#ru-start) · [Сборка из исходников](#ru-build).
 
 ### Официальные расширения
 
@@ -43,7 +46,7 @@
 4. [Совместимость с OpenWrt](#ru-support)
 5. [Прошивка, восстановление и риски](#ru-firmware)
 6. [Данные и приватность](#ru-data)
-7. [Приложение для Mac и обновления](#ru-mac)
+7. [Приложение для Mac и обновления](#ru-mac) · [Сборка для всех платформ](#ru-build)
 8. [План MVP](#ru-mvp)
 9. [Разработка](#ru-dev)
 10. [Расширения и SDK](docs/extensions.md#ru)
@@ -57,11 +60,21 @@
 
 ### Быстрый старт
 
-**На Mac** [скачай OWHome 0.3.6](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg), открой образ и перенеси OWHome в «Программы». Запусти его оттуда. Клиент SSH встроен.
+Выбери [сборку для своего компьютера](#ru-download). Во все версии уже встроен SSH-клиент.
+
+- **macOS.** Открой DMG, перенеси OWHome в «Программы» и запусти оттуда.
+- **Windows.** Запусти EXE без установки. Понадобится Microsoft Edge WebView2 Runtime.
+- **Ubuntu.** Скачай DEB и его файл SHA-256 в одну папку. Выполни в ней команды ниже, затем открой OWHome из меню приложений или командой `owhome` без sudo.
+
+```sh
+sha256sum -c owhome_0.3.6_amd64.deb.sha256 && sudo apt install ./owhome_0.3.6_amd64.deb
+```
+
+**Первое подключение**
 
 1. В домашней сети укажи адрес или имя роутера без схемы URL. Пользователь и порт меняются в «Параметрах SSH».
 2. Сравни SHA-256 отпечаток ключа с независимым доверенным источником. При сомнении отмени вход. При смене ключа приложение остановит подключение.
-3. Введи пароль в нативном окне. По желанию включи «Запомнить пароль». Уже настроенному роутеру доступно чтение без установки служб.
+3. Введи пароль в нативном окне. Если хочешь сохранить пароль, отметь соответствующий пункт в этом окне. Уже настроенному роутеру доступно чтение без установки служб.
 4. В «Обзоре» данные обновляются каждые 15 секунд при видимом окне. При потере связи останутся время и результаты последнего чтения. Для нового сеанса нажми «Подключиться снова».
 
 **Для демо роутер не нужен.** В приложении нажми «Попробовать демо» или «Открыть снимок». Для запуска веб-интерфейса из исходников установи Node.js 24.12+ и pnpm 11. В корне проекта запусти
@@ -126,11 +139,11 @@ pnpm dev
 
 [Фильтр рекламы 1.1.3](https://github.com/OWHome/modules/releases/latest/download/home.adfilter.owh) можно установить поверх прежней версии. В каталоге OWHome 0.3.3 может отображаться старое название. Для обновления выбери новый файл без удаления модуля.
 
-1. Сначала [сохрани резервную копию OpenWrt](https://openwrt.org/docs/guide-user/troubleshooting/backup_restore). В приложении выбери **Расширения → Выбрать архивы** и открой `home.adfilter.owh`. Подтверждение прав устанавливает модуль на Mac. На этом шаге DNS не меняется.
+1. Сначала [сохрани резервную копию OpenWrt](https://openwrt.org/docs/guide-user/troubleshooting/backup_restore). В приложении выбери **Расширения → Выбрать архивы** и открой `home.adfilter.owh`. После подтверждения прав модуль устанавливается на компьютере. На этом шаге DNS не меняется.
 2. Открой **Фильтры**. Выбери небольшую базу из пакета «Фильтр рекламы» или замени её локальным текстовым файлом с одним доменом в строке. Добавь свои блокировки. Отключение автофильтра оставляет личные правила активными. Клиенты с собственным DNS могут обойти фильтрацию.
 3. Нажми **Проверить план**. Перед кнопкой «Настроить» проверь адрес, число правил и запас памяти. На время перезапуска dnsmasq возможна пауза DNS и DHCP во всей сети. Приложение не заменяет конфигурацию провайдера.
 4. Сначала правила применяются в оперативной памяти. После повторного входа по SSH проверяются LAN, WAN, локальный DNS и доступный до изменения шлюз. Пробные правила отменяются через 40 секунд без подтверждения. При неопределённом результате дождись этого срока и нажми **Проверить состояние**. Запись сама не повторяется.
-5. Для возврата используй **Восстановить предыдущие** или **Удалить правила с роутера**. На роутере сохраняется одна предыдущая версия собственных правил. Отключение и удаление расширения на Mac оставляют правила в силе. При необходимости снова установи модуль и отдельно отмени изменения.
+5. Для возврата используй **Восстановить предыдущие** или **Удалить правила с роутера**. На роутере сохраняется одна предыдущая версия собственных правил. Отключение и удаление расширения на компьютере оставляют правила в силе. При необходимости снова установи модуль и отдельно отмени изменения.
 
 Нужны root, постоянный overlay, стандартные LAN и WAN, один штатный dnsmasq с конфигурацией по умолчанию и средства отложенного отката. При стороннем фильтре или изменённых файлах применение блокируется.
 
@@ -143,29 +156,29 @@ pnpm dev
 1. Установи SQM в «Расширениях». Открой **Роутер → Проверить SQM**. На стенде проверена OpenWrt 25.12.7 с активными LAN и WAN, без ускорения потоков и чужих очередей. Нужны root, 32 МиБ свободной ОЗУ, 3 МиБ на overlay, 6 МиБ в /tmp. При высокой загрузке процессора или перегреве применение блокируется.
 2. Если нет нужных пакетов, проверь отдельный план. Роутер запросит у [OpenWrt](https://downloads.openwrt.org/releases/25.12.7/) штатные индексы base и kmods. Используется только ключ OpenWrt 25.12 с закреплённой контрольной суммой. После проверки подписей и пробного расчёта apk может добавить только `tc-tiny`, `kmod-sched-core`, `kmod-sched-cake`, `kmod-ifb`. Это отдельная системная установка. Пакеты сохраняются после отключения SQM и при потере связи. При ошибке сначала проверь состояние повторно.
 3. Измерь приём и отдачу при свободном канале. Укажи немного меньшие значения в Мбит/с (5–1000) и накладные расходы для своей линии (0–128 байт на пакет). Настройки не подбираются автоматически. Проверь план. Пределы распространяются на всю сеть. [CAKE](https://man7.org/linux/man-pages/man8/tc-cake.8.html) работает на фактическом WAN и отдельном входящем интерфейсе `owhifb`. Высокие скорости могут перегрузить процессор. Сравни задержку и скорость под нагрузкой до и после.
-4. После пробного включения, изменения или отключения приложение повторно заходит по SSH. Если подтверждение не пришло, через 35 секунд роутер возвращает прежний режим. «Удалить SQM» убирает свои очереди, `owhifb`, файлы в `/etc/openwrt-home-sqm` и ссылку автозапуска `/etc/hotplug.d/iface/99-openwrt-home-sqm`. Отключение расширения на Mac оставляет очередь на роутере.
+4. После пробного включения, изменения или отключения приложение повторно заходит по SSH. Если подтверждение не пришло, через 35 секунд роутер возвращает прежний режим. «Удалить SQM» убирает свои очереди, `owhifb`, файлы в `/etc/openwrt-home-sqm` и ссылку автозапуска `/etc/hotplug.d/iface/99-openwrt-home-sqm`. Отключение расширения на компьютере оставляет очередь на роутере.
 
 <a id="ru-telegram"></a>
 
 ### Уведомления Telegram
 
 1. Установи Telegram в «Расширениях». Нужны ARM64, OpenWrt 25.12.7, root, procd, системные сертификаты, точное время, 48 МиБ доступной памяти и по 12 МиБ на overlay и в /tmp. Роутеру нужен прямой доступ к [Telegram Bot API](https://core.telegram.org/bots/api). Telegram увидит IP роутера и отправленные оповещения.
-2. Создай отдельного бота через @BotFather. Открой **Подключения → Telegram → Проверить привязку → Привязать бота**. Скопируй одноразовую команду из системного окна и в течение пяти минут отправь её боту в личном чате. Токен вставь только в защищённое поле на Mac. После согласия приложение проверит программу из DMG, повторно подключится по SSH и передаст данные роутеру. Служба проверит webhook и до 100 ожидающих обновлений без подтверждения чужой переписки. Чужой webhook не снимается. Код не подходит для групп или пересланных сообщений.
+2. Создай отдельного бота через @BotFather. Открой **Подключения → Telegram → Проверить привязку → Привязать бота**. Скопируй одноразовую команду из системного окна и в течение пяти минут отправь её боту в личном чате. Токен вставь только в защищённое поле системного окна. После согласия приложение проверит встроенную программу, повторно подключится по SSH и передаст данные роутеру. Служба проверит webhook и до 100 ожидающих обновлений без подтверждения чужой переписки. Чужой webhook не снимается. Код не подходит для групп или пересланных сообщений.
 3. Привязка ничего не отправляет. Отметь события и нажми **Сохранить события**. «Отправить тест» требует отдельного подтверждения. Служба проверяет состояние примерно каждые 30 секунд. Категории интернета и DNS разрешают ping 1.1.1.1, для DNS добавляется запрос example.com. Сбой и возврат связи требуют двух последовательных показаний. Уведомление о новом устройстве не содержит MAC и имени. Для месячного порога нужен учёт WAN. Срок подписки задаётся вручную.
 4. CPU от 90% в течение пяти минут, температура от 85 °C или менее 20 МиБ доступной памяти в течение трёх минут вызывают предупреждение. Восстановление требует трёх минут при CPU до 75%, температуре до 75 °C или доступных 35 МиБ соответственно. Потом для этой категории действует пауза 30 минут. Очередь до 24 событий хранится в ОЗУ до суток. Между сообщениями проходит минимум минута. Выключение или перезапуск роутера сбросит очередь.
-5. Скрытие данных и отключение расширения на Mac оставляют оповещения активными. **Удалить службу** останавливает процесс, убирает файлы в `/etc/openwrt-home-telegram`, автозагрузку и токен. На роутере токен и номер чата хранятся в файле с правами 0600. Читать его может root. Защищай резервные копии всей системы. Отозвать токен можно в @BotFather.
+5. Скрытие данных и отключение расширения на компьютере оставляют оповещения активными. **Удалить службу** останавливает процесс, убирает файлы в `/etc/openwrt-home-telegram`, автозагрузку и токен. На роутере токен и номер чата хранятся в файле с правами 0600. Читать его может root. Защищай резервные копии всей системы. Отозвать токен можно в @BotFather.
 
 <a id="ru-mobile"></a>
 
 ### Панель для iPhone
 
-Панель работает на роутере при выключенном Mac. Служба слушает TCP 28443 только на IPv4 домашнего моста и принимает TLS 1.3 из своей подсети. Нужны ARM64, OpenWrt 25.12.7, root, procd, точные часы, один частный адрес LAN с префиксом от /16 до /30, отдельный интерфейс WAN, 64 МиБ доступной памяти и по 16 МиБ на overlay и в /tmp. Устройства одной LAN могут открыть страницу входа. Не настраивай переадресацию или обратный прокси для панели.
+Панель работает на роутере при выключенном компьютере. Служба слушает TCP 28443 только на IPv4 домашнего моста и принимает TLS 1.3 из своей подсети. Нужны ARM64, OpenWrt 25.12.7, root, procd, точные часы, один частный адрес LAN с префиксом от /16 до /30, отдельный интерфейс WAN, 64 МиБ доступной памяти и по 16 МиБ на overlay и в /tmp. Устройства одной LAN могут открыть страницу входа. Не настраивай переадресацию или обратный прокси для панели.
 
 1. Установи «Мобильную панель». Открой **Подключения → iPhone → Проверить панель → Установить панель**. Выбери права телефона. Для мониторинга достаточно режима просмотра.
-2. Нажми **Сохранить сертификат** на том же Mac. Передай файл `.cer` напрямую на свой iPhone. Сверь SHA-256 с отпечатком в приложении перед установкой профиля. Для установки открой загруженный профиль в настройках iPhone. [Инструкция Apple по доверию сертификату](https://support.apple.com/en-us/102390) описывает отдельный шаг для HTTPS. Доверие к корневому сертификату действует на всём устройстве. Mac создаёт отдельный центр для этой установки, выпускает один сертификат сайта на 360 дней и не сохраняет ключ центра. Роутер получает ключ сайта. Не обходи предупреждения Safari.
-3. Подключись к домашнему Wi-Fi и выбери **Показать QR и код**. QR содержит только локальный адрес. Открой его в Safari, добавь страницу на экран «Домой» и запусти с новой иконки. Введи 12 символов из отдельного окна Mac. Код действует пять минут, сгорает после пяти неверных попыток или перезапуска роутера. Новый вход заменяет предыдущий сеанс. Срок доступа до 30 дней. Телефон не получает пароль root.
-4. При полном доступе панель позволяет менять сетевые настройки, устанавливать расширения и восстанавливать резервные копии. Права телефона выдаются отдельно от разрешений на Mac. Привязывай только своё устройство.
-5. Если потерял телефон, нажми **Отозвать доступ** на Mac. Это аннулирует и открытый сеанс, и код. Режим показа и отключение расширения оставляют службу и права телефона в силе. Перед сменой несовместимой сборки или адреса выбери **Удалить панель** в исходной сборке. Она уберёт автозапуск, ключ сайта, привязку и программу из `/etc/openwrt-home-mobile`. Удали профиль с корневым сертификатом на iPhone. Настройки служб, телефонные разрешения и копии остаются на роутере. Отзыв или выдача нового доступа выполняются на Mac.
+2. Нажми **Сохранить сертификат** на том же компьютере. Передай файл `.cer` напрямую на свой iPhone. Сверь SHA-256 с отпечатком в приложении перед установкой профиля. Для установки открой загруженный профиль в настройках iPhone. [Инструкция Apple по доверию сертификату](https://support.apple.com/en-us/102390) описывает отдельный шаг для HTTPS. Доверие к корневому сертификату действует на всём устройстве. OWHome создаёт отдельный центр для этой установки, выпускает один сертификат сайта на 360 дней и не сохраняет ключ центра. Роутер получает ключ сайта. Не обходи предупреждения Safari.
+3. Подключись к домашнему Wi-Fi и выбери **Показать QR и код**. На Mac отсканируй QR-код с локальным адресом. В Windows и Linux возьми адрес из системного окна. Открой адрес в Safari, добавь страницу на экран «Домой» и запусти с новой иконки. Введи 12 символов из окна OWHome. Код действует пять минут, сгорает после пяти неверных попыток или перезапуска роутера. Новый вход заменяет предыдущий сеанс. Срок доступа до 30 дней. Телефон не получает пароль root.
+4. При полном доступе панель позволяет менять сетевые настройки, устанавливать расширения и восстанавливать резервные копии. Права телефона выдаются отдельно от разрешений на компьютере. Привязывай только своё устройство.
+5. Если потерял телефон, нажми **Отозвать доступ** на компьютере. Это аннулирует и открытый сеанс, и код. Режим показа и отключение расширения оставляют службу и права телефона в силе. Перед сменой несовместимой сборки или адреса выбери **Удалить панель** в исходной сборке. Она уберёт автозапуск, ключ сайта, привязку и программу из `/etc/openwrt-home-mobile`. Удали профиль с корневым сертификатом на iPhone. Настройки служб, телефонные разрешения и копии остаются на роутере. Управлять доступом телефона можно в приложении на компьютере.
 
 <a id="ru-support"></a>
 
@@ -205,13 +218,17 @@ pnpm dev
 
 [Сборщик](tools/collect.sh) передаётся по SSH в стандартный ввод `sh`. Он не устанавливает пакеты и не меняет конфигурацию. Снимок содержит только поля [схемы версии 1](src/entities/router/model/schema.ts). В нём нет имён клиентов, SSID, адресов и истории соединений. Модель и версия прошивки остаются в файле. Не публикуй свои снимки без проверки.
 
-Имена, IP и MAC нужны только в живом режиме. Снимки по-прежнему содержат сводные показатели. На Mac остаются тема, режим показа, последняя цель, доверенные отпечатки, заданные вручную имена по MAC и созданные файлы. История посещений не собирается. «Скрыть данные» завершает живой сеанс. Выход из показа требует подтверждения.
+Имена, IP и MAC нужны только в живом режиме. На компьютере остаются тема, режим показа, последняя цель, доверенные отпечатки, заданные вручную имена по MAC и созданные файлы. История посещений не собирается. «Скрыть данные» завершает живой сеанс. Выход из показа требует подтверждения.
 
-Пароль передаётся по защищённому SSH после проверки ключа. WebView его не получает. Опциональная зашифрованная запись в `Application Support/OpenWrt Home/Logins` привязана к Secure Enclave, адресу, порту, пользователю и ключу роутера. Любой, кто имеет доступ к разблокированной учётной записи Mac, может использовать сохранённый вход. Для удаления выбери цель и «Параметры SSH → Забыть пароль». Приложение не меняет конфигурацию при чтении, резервная копия и откат для этого не требуются. Перед любыми самостоятельными изменениями сохрани [резервную копию OpenWrt](https://openwrt.org/docs/guide-user/troubleshooting/backup_restore).
+Пароль вводится в системном окне и передаётся по SSH после проверки ключа роутера. WebView его не получает. Любой, кто имеет доступ к разблокированной учётной записи, может использовать сохранённый вход. Чтобы удалить пароль для выбранного роутера, открой **Параметры SSH → Забыть пароль**.
 
-**Настройки → Резервные копии.** На Mac можно сохранить и восстановить личный список блокировок и базу фильтра DNS.
+В разделе **Настройки → Резервные копии** можно сохранить и восстановить личный список блокировок и базу фильтра DNS. Сохранённые пароли и резервные копии привязаны к адресу, порту, пользователю и проверенному ключу SSH. После смены ключа восстановить копию не получится.
 
-Файлы в `Application Support/OpenWrt Home/Recovery` зашифрованы с привязкой к Secure Enclave, адресу, порту, пользователю, проверенному ключу SSH и разделу. Восстановление на другом Mac или после смены SSH-ключа не поддерживается.
+- **macOS.** Зашифрованные записи хранятся в подпапках `Logins` и `Recovery` каталога `~/Library/Application Support/OpenWrt Home/`. Для сохранения нужен модуль Secure Enclave. Если он недоступен, пароль действует только в текущем сеансе.
+- **Windows.** Данные хранятся в `%LOCALAPPDATA%\OWHome`, расширения — в `%APPDATA%\OpenWrt Home\Extensions`. Пароли и резервные копии защищены Windows DPAPI. Удаление EXE не стирает эти данные.
+- **Linux.** Настройки и зашифрованные записи хранятся в `$XDG_CONFIG_HOME/OWHome/Data` (обычно `~/.config/OWHome/Data`). Ключ шифрования хранится в Secret Service. Для сохранения паролей и резервных копий нужна разблокированная служба, например GNOME Keyring. Без неё можно войти на один сеанс.
+
+Чтение показателей не меняет конфигурацию. Перед самостоятельными изменениями сохрани [резервную копию OpenWrt](https://openwrt.org/docs/guide-user/troubleshooting/backup_restore).
 
 <a id="ru-mac"></a>
 
@@ -221,15 +238,30 @@ pnpm dev
 
 **Начиная с 0.3.4.** В разделе **О приложении** и в меню **OWHome** доступны ручная проверка и переключатель ежедневной проверки. По умолчанию она выключена. Приложение проверяет стабильные [выпуски на GitHub](https://github.com/OWHome/app/releases). Загрузка DMG начинается после подтверждения в [Sparkle](https://sparkle-project.org/). Обычный коммит в `main` не запускает обновление.
 
-Для сборки из исходников нужны Xcode и версия Go из `go.mod`. Команда `LOCAL_PREVIEW=1 pnpm dmg` создаёт отдельный образ без подписи обновления. Скрипт загружает фиксированную версию Sparkle с проверкой SHA-256 и сохраняет образ в `release/`. Приложение подписано локально и не проходило нотариализацию Apple. Подпись Sparkle в релизе служит для проверки обновлений.
+<a id="ru-build"></a>
 
-Чтобы выпустить версию, обнови `version` в `package.json`, отправь коммит в `main`, затем создай на этом коммите тег `vX.Y.Z` и отправь его в `origin`. [GitHub Actions](.github/workflows/macos-release.yml) сверяет тег с версией и историей `main`, собирает DMG и публикует его с подписью Sparkle и контрольной суммой SHA-256. Для подписи нужен секрет `SPARKLE_PRIVATE_KEY` окружения `macos-release`. Если подпись не проходит проверку, публикация останавливается.
+### Сборка из исходников
+
+Версии Node.js и pnpm указаны в [package.json](package.json), версия Go — в [go.mod](go.mod). В корне репозитория выполни `pnpm install --frozen-lockfile`. Готовые файлы и контрольные суммы SHA-256 появятся в `release/`.
+
+| Платформа | Команда | Дополнительно |
+| --- | --- | --- |
+| Mac с Apple Silicon | `pnpm dmg` | macOS и Xcode |
+| Mac с Intel | `pnpm dmg:intel` | macOS и Xcode. Приложение и RouterHost собираются под x86-64 |
+| Windows x64 | `pnpm windows` | [Проверка в GitHub Actions](https://github.com/OWHome/app/actions/workflows/windows.yml) |
+| Ubuntu 24.04 x64 | `pnpm linux` | Установи `build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev`. [Проверка в GitHub Actions](https://github.com/OWHome/app/actions/workflows/linux.yml) |
+
+В релизе 0.3.6 сборки добавлялись поэтапно. Исходники для [Apple Silicon](https://github.com/OWHome/app/tree/v0.3.6), [Windows](https://github.com/OWHome/app/tree/d6f10b6bc276acdca635880d6461ca1d069eca06) и [Intel Mac и Linux](https://github.com/OWHome/app/tree/8005f327d17e5dd21b438e4de605657192bdf0f0) соответствуют разным коммитам.
+
+### Публикация сборки для Mac
+
+Скрипт загружает фиксированную версию Sparkle с проверкой SHA-256. Для отдельного тестового образа без подписи обновления используй `LOCAL_PREVIEW=1 pnpm dmg` или `LOCAL_PREVIEW=1 pnpm dmg:intel`.
+
+Чтобы выпустить версию, обнови `version` в `package.json`, отправь коммит в `main`, затем создай на этом коммите тег `vX.Y.Z` и отправь его в `origin`. [GitHub Actions](.github/workflows/macos-release.yml) сверяет тег с версией и историей `main`, собирает DMG для Apple Silicon и публикует его с подписью Sparkle и контрольной суммой SHA-256. Для подписи нужен секрет `SPARKLE_PRIVATE_KEY` окружения `macos-release`. Если подпись не проходит проверку, публикация останавливается.
 
 Для проверки подписи и загрузки без публикации отправь тег `vX.Y.Z-check` с той же версией, что и в `package.json`. GitHub Actions создаст черновик с DMG, подписью и контрольной суммой. После проверки удали черновик и тестовый тег.
 
-Для Mac с Intel и macOS 14 или новее используй `pnpm dmg:intel`. Оба исполняемых файла в приложении собираются под x86-64. Команда `pnpm dmg` по умолчанию собирает версию для Apple Silicon. Для сохранения паролей и резервных копий нужна Secure Enclave. Если она недоступна, пароль действует только в текущем сеансе.
-
-Для проверки сборки без публикации выбери **Actions → macOS release → Run workflow**. Образ без подписи обновления хранится в артефактах семь дней. Локальная команда `pnpm dmg` не публикует релиз и использует ключ Sparkle из Связки ключей, если он доступен.
+Для проверки без публикации выбери **Actions → macOS release → Run workflow** и укажи `arm64` или `x86_64`. Образ без подписи обновления хранится в артефактах семь дней. Локальные команды сборки DMG используют ключ Sparkle из Связки ключей, если он доступен. Для версии под Intel отдельно добавь в релиз DMG, его подпись `.sig` и контрольную сумму `.sha256`. Обновление на Mac требует образ и подпись для нужной архитектуры.
 
 <a id="ru-mvp"></a>
 
@@ -276,17 +308,20 @@ pnpm preview
 
 **OWHome** is a beta app for monitoring home networks on **OpenWrt**. It connects over SSH to show devices, traffic and Wi-Fi status. Try the [interactive demo](https://owhome.github.io/#overview) without a router.
 
-[Download OWHome 0.3.6](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg) for Apple Silicon and macOS 14 or later. The app is ad hoc signed and has not been notarized by Apple. [Build from source](#en-mac).
+<a id="en-download"></a>
 
-**[Windows x64 preview](https://github.com/OWHome/app/releases/download/v0.3.6/OWHome-0.3.6-windows-x64.exe).** Windows 10 or 11 with Microsoft Edge WebView2 Runtime is required. With the project versions of Node.js, pnpm and Go installed, run `pnpm install --frozen-lockfile` and `pnpm windows` from the repository root or use [Windows x64 in GitHub Actions](https://github.com/OWHome/app/actions/workflows/windows.yml). Run `release/OWHome-0.3.6-windows-x64.exe` directly. A SHA-256 checksum is included. This preview is unsigned and updates are manual.
+### [Download OWHome 0.3.6](https://github.com/OWHome/app/releases/tag/v0.3.6)
 
-The native prompt keeps the SSH password outside WebView2. Saved credentials and backups use Windows DPAPI bound to the user profile and router key. Removing the executable leaves app data in `%LOCALAPPDATA%\OWHome` and extensions in `%APPDATA%\OpenWrt Home\Extensions`.
+| Platform | Requirements | Download | Verify |
+| --- | --- | --- | --- |
+| Mac · Apple Silicon | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg.sig) |
+| Mac · Intel | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-x86_64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-x86_64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-x86_64.dmg.sig) |
+| Windows x64 | Windows 10 or 11, WebView2 | [EXE](https://github.com/OWHome/app/releases/download/v0.3.6/OWHome-0.3.6-windows-x64.exe) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.6/OWHome-0.3.6-windows-x64.exe.sha256) |
+| Linux x64 | Ubuntu 24.04 | [DEB](https://github.com/OWHome/app/releases/download/v0.3.6/owhome_0.3.6_amd64.deb) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.6/owhome_0.3.6_amd64.deb.sha256) |
 
-**Linux x64 preview for Ubuntu 24.04.** Extract the artifact from a successful [Linux x64 run](https://github.com/OWHome/app/actions/workflows/linux.yml). From that directory run `sha256sum -c owhome_0.3.6_amd64.deb.sha256` followed by `sudo apt install ./owhome_0.3.6_amd64.deb`. Launch OWHome from the desktop menu or run `owhome` as your regular user.
+On a Mac, open the Apple menu → About This Mac. For an Apple M-series chip, choose Apple Silicon. For an Intel processor, choose the x86-64 image. Both Mac builds are ad hoc signed and have not been notarized by Apple.
 
-To build on Ubuntu x64, install `build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev` and the project versions of Node.js, pnpm and Go. Run `pnpm install --frozen-lockfile` and `pnpm linux`. The package and checksum are written to `release/`.
-
-Settings and encrypted records live in `$XDG_CONFIG_HOME/OWHome/Data` (normally `~/.config/OWHome/Data`). Saving passwords and backups requires an unlocked Secret Service provider such as GNOME Keyring to hold the encryption key. Session-only SSH access works without it.
+Windows and Linux are preview builds with manual updates. The Windows EXE is unsigned. [Installation and first connection](#en-start) · [Build from source](#en-build).
 
 Monitoring works without extensions. [Download signed modules](https://github.com/OWHome/modules/releases/latest) for DNS filtering, SQM, Telegram alerts and the mobile panel. In **0.3.5 and earlier**, install and update packages from files. The GitHub buttons in those versions use the previous repository paths.
 
@@ -300,7 +335,7 @@ Monitoring works without extensions. [Download signed modules](https://github.co
 4. [OpenWrt compatibility](#en-support)
 5. [Firmware, recovery and risks](#en-firmware)
 6. [Data and privacy](#en-data)
-7. [Mac app and updates](#en-mac)
+7. [Mac app and updates](#en-mac) · [Build for all platforms](#en-build)
 8. [MVP roadmap](#en-mvp)
 9. [Development](#en-dev)
 10. [Extensions and SDK](docs/extensions.md#en)
@@ -314,7 +349,17 @@ Monitoring works without extensions. [Download signed modules](https://github.co
 
 ### Quick start
 
-**On a Mac**, open the downloaded disk image, drag OWHome to Applications and start it there. The SSH client is included.
+Choose the [build for your computer](#en-download). All builds include an SSH client.
+
+- **macOS.** Open the DMG, drag OWHome to Applications and start it there.
+- **Windows.** Run the portable EXE directly. Microsoft Edge WebView2 Runtime is required.
+- **Ubuntu.** Save the DEB and its SHA-256 file in the same folder and run the commands below from that folder. Launch OWHome from the desktop menu or run `owhome` as your regular user.
+
+```sh
+sha256sum -c owhome_0.3.6_amd64.deb.sha256 && sudo apt install ./owhome_0.3.6_amd64.deb
+```
+
+**First connection**
 
 1. Enter the router address or hostname on your LAN. Expand «Параметры SSH» for port and username.
 2. Verify the SHA-256 fingerprint using an independent trusted source. Cancel if uncertain. A changed key stops login.
@@ -383,11 +428,11 @@ The dashboard displays the time collection finished. Collect a new snapshot to r
 
 [Фильтр рекламы 1.1.3](https://github.com/OWHome/modules/releases/latest/download/home.adfilter.owh) can be installed over the previous version. The 0.3.3 catalog may show the former name. Select the new file without removing the installed module.
 
-1. [Back up OpenWrt](https://openwrt.org/docs/guide-user/troubleshooting/backup_restore) first. Choose **Расширения → Выбрать архивы** and select `home.adfilter.owh`. Approving permissions installs the Mac extension only.
+1. [Back up OpenWrt](https://openwrt.org/docs/guide-user/troubleshooting/backup_restore) first. Choose **Расширения → Выбрать архивы** and select `home.adfilter.owh`. Approving permissions installs the extension on your computer without changing DNS on the router.
 2. Open **Фильтры**. Choose the list from the ad filter package or import a local text file with one domain per line. Personal rules remain active when the automatic filter is off. Clients using another DNS resolver may bypass the filter.
 3. Select **Проверить план**. Check the target, rule count and free space before confirming. Restarting dnsmasq can briefly interrupt DNS and DHCP across the LAN. ISP configuration is preserved.
 4. The trial runs in RAM. A second SSH session checks LAN, WAN, local DNS and the gateway if it responded before the change. Unconfirmed trials revert after 40 seconds. On an uncertain result, wait for that interval and use **Проверить состояние**. No write retries occur automatically.
-5. Choose **Восстановить предыдущие** to restore the previous owned generation or **Удалить правила с роутера** to remove the filter entirely. Disabling or uninstalling the Mac extension leaves router settings intact. Reinstall it if needed to revert those settings.
+5. Choose **Восстановить предыдущие** to restore the previous owned generation or **Удалить правила с роутера** to remove the filter entirely. Disabling or uninstalling the desktop extension leaves router settings intact. Reinstall it if needed to revert those settings.
 
 Requires root, a persistent overlay, default LAN and WAN interfaces, one stock dnsmasq with its default configuration and the rollback utilities. Existing third-party DNS filters or modified files can prevent installation.
 
@@ -400,29 +445,29 @@ Owned paths are `/etc/openwrt-home-dns` (data mode 0600, boot script 0700), the 
 1. Install SQM in Extensions and choose **Router → Проверить SQM**. The tested guest runs OpenWrt 25.12.7 with active LAN and WAN, no flow offloading or existing shaper. It requires root, 32 MiB available RAM, 3 MiB on the overlay and 6 MiB in /tmp. High CPU usage or temperature blocks changes.
 2. If components are missing, review the separate installation plan. The router uses only the official [OpenWrt](https://downloads.openwrt.org/releases/25.12.7/) base and kmods feeds with the pinned OpenWrt 25.12 signing key. After signature checks and simulation, apk may add only `tc-tiny`, `kmod-sched-core`, `kmod-sched-cake` and `kmod-ifb`. This is a separate system change. Packages remain installed on disconnect and after removing SQM. Check status again if an error occurs.
 3. Measure both directions on an idle link. Enter slightly lower download and upload rates (5–1000 Mbit/s) and the correct overhead for the line (0–128 bytes per packet). Review the plan. [CAKE](https://man7.org/linux/man-pages/man8/tc-cake.8.html) applies to the whole network, using the current WAN interface and a separate ingress device, `owhifb`. High rates may overwhelm the CPU. Compare latency and throughput under load before and after the change.
-4. Enabling, changing or removing the queues requires a second SSH connection. Without confirmation, the previous mode returns after 35 seconds. «Удалить SQM» removes the owned queues, `owhifb`, settings under `/etc/openwrt-home-sqm` and the hook `/etc/hotplug.d/iface/99-openwrt-home-sqm`. Disabling the Mac extension leaves router settings in place.
+4. Enabling, changing or removing the queues requires a second SSH connection. Without confirmation, the previous mode returns after 35 seconds. «Удалить SQM» removes the owned queues, `owhifb`, settings under `/etc/openwrt-home-sqm` and the hook `/etc/hotplug.d/iface/99-openwrt-home-sqm`. Disabling the desktop extension leaves router settings in place.
 
 <a id="en-telegram"></a>
 
 ### Telegram notifications
 
 1. Install Telegram in Extensions. Requirements are ARM64, OpenWrt 25.12.7, root, procd, trusted system certificates, a correct clock, 48 MiB available RAM and 12 MiB each on the overlay and in /tmp. The router connects directly to the [Telegram Bot API](https://core.telegram.org/bots/api). Telegram receives the router’s public IP and notifications.
-2. Create a dedicated bot via @BotFather. In Connections → Telegram choose «Проверить привязку» and «Привязать бота». Copy the one-time command from the native dialog and send it to the bot privately within five minutes. Enter the token only in the secure Mac field. After confirmation the app verifies the packaged worker and opens a second SSH connection before transferring credentials. The router checks for webhooks and inspects up to 100 pending updates without acknowledging other messages. It leaves existing webhooks alone and rejects groups and forwarded messages.
+2. Create a dedicated bot via @BotFather. In Connections → Telegram choose «Проверить привязку» and «Привязать бота». Copy the one-time command from the native dialog and send it to the bot privately within five minutes. Enter the token only in the secure field of the native dialog. After confirmation the app verifies the packaged worker and opens a second SSH connection before transferring credentials. The router checks for webhooks and inspects up to 100 pending updates without acknowledging other messages. It leaves existing webhooks alone and rejects groups and forwarded messages.
 3. Pairing sends no notifications. Choose topics and save them. Sending a test message requires its own confirmation. Checks run about every 30 seconds. Internet and DNS topics enable pings to 1.1.1.1. DNS also resolves example.com. Network changes need two consecutive readings. A new-device notification omits names and MACs. Monthly alerts require the WAN meter. Set the subscription expiry manually.
 4. Alerts require CPU at or above 90% for five minutes, temperature at or above 85 °C or available memory below 20 MiB for three minutes. Recovery requires three minutes at or below 75% CPU, at or below 75 °C or at least 35 MiB available, respectively. A 30-minute quiet period follows. Up to 24 events wait in RAM for up to a day. Messages are at least one minute apart. A reboot clears the queue.
-5. Privacy mode and disabling the extension on the Mac leave notifications running. «Удалить службу» stops the service and removes its startup entries, token and files in `/etc/openwrt-home-telegram`. The worker needs a root-readable token and private chat ID on the router, mode 0600. Protect full system backups. Revoke the token via @BotFather.
+5. Privacy mode and disabling the desktop extension leave notifications running. «Удалить службу» stops the service and removes its startup entries, token and files in `/etc/openwrt-home-telegram`. The worker needs a root-readable token and private chat ID on the router, mode 0600. Protect full system backups. Revoke the token via @BotFather.
 
 <a id="en-mobile"></a>
 
 ### iPhone panel
 
-The router serves the panel when the Mac is off. TCP 28443 binds to the LAN bridge and its IPv4 address. The service accepts TLS 1.3 from the same subnet. It requires ARM64, OpenWrt 25.12.7, root, procd, accurate clocks, one private LAN address with a /16 to /30 prefix, a separate WAN interface, 64 MiB available RAM and 16 MiB each on the overlay and in /tmp. Other LAN clients can open the sign-in page. Do not expose it through port forwarding or a reverse proxy.
+The router serves the panel when the computer is off. TCP 28443 binds to the LAN bridge and its IPv4 address. The service accepts TLS 1.3 from the same subnet. It requires ARM64, OpenWrt 25.12.7, root, procd, accurate clocks, one private LAN address with a /16 to /30 prefix, a separate WAN interface, 64 MiB available RAM and 16 MiB each on the overlay and in /tmp. Other LAN clients can open the sign-in page. Do not expose it through port forwarding or a reverse proxy.
 
 1. Install «Мобильная панель» from Extensions. In Connections → iPhone choose **Проверить панель → Установить панель**. Choose the access level. Read-only access is sufficient for monitoring.
-2. Choose **Сохранить сертификат** on the Mac that installed the service. Send the `.cer` directly to your iPhone. Compare its SHA-256 fingerprint with the Mac display before installing the profile in iPhone settings. Enable HTTPS trust separately as described by [Apple](https://support.apple.com/en-us/102390). Trusting a root affects the entire device. The Mac generates a dedicated root, issues one 360-day site certificate and discards the root signing key. The router receives the site key. Never bypass Safari trust warnings.
-3. Connect to home Wi-Fi and choose **Показать QR и код**. The QR contains only the local address. Open it in Safari, add it to the Home Screen, then launch it from its new icon before entering the 12-character code from the native Mac dialog. Codes expire in five minutes, after five failed attempts or on router reboot. A new pairing replaces the previous session. Access lasts up to 30 days. The phone receives no SSH password.
-4. Full access allows changing network settings, managing extensions and restoring backups. Grants are separate from those on the Mac. Pair only your own device.
-5. Use **Отозвать доступ** on the Mac to invalidate both the code and the session. Privacy mode and disabling the extension preserve access. Before changing the address or switching to an incompatible build, choose **Удалить панель** in the original build to remove startup entries, pairing, site key and program in `/etc/openwrt-home-mobile`. Remove the root profile on the phone as well. Service settings, phone extension grants and encrypted copies remain on the router. Pairing and revocation are managed on the Mac.
+2. Choose **Сохранить сертификат** on the computer that installed the service. Send the `.cer` directly to your iPhone. Compare its SHA-256 fingerprint with the fingerprint displayed in OWHome before installing the profile in iPhone settings. Enable HTTPS trust separately as described by [Apple](https://support.apple.com/en-us/102390). Trusting a root affects the entire device. OWHome generates a dedicated root, issues one 360-day site certificate and discards the root signing key. The router receives the site key. Never bypass Safari trust warnings.
+3. Connect to home Wi-Fi and choose **Показать QR и код**. On a Mac, scan the QR code containing the local address. On Windows and Linux, use the address in the native dialog. Open it in Safari, add it to the Home Screen, then launch it from its new icon and enter the 12-character code shown by OWHome. Codes expire in five minutes, after five failed attempts or on router reboot. A new pairing replaces the previous session. Access lasts up to 30 days. The phone receives no SSH password.
+4. Full access allows changing network settings, managing extensions and restoring backups. Phone permissions are independent of desktop permissions. Pair only your own device.
+5. Use **Отозвать доступ** on your computer to invalidate both the code and the session. Privacy mode and disabling the extension preserve access. Before changing the address or switching to an incompatible build, choose **Удалить панель** in the original build to remove startup entries, pairing, site key and program in `/etc/openwrt-home-mobile`. Remove the root profile on the phone as well. Service settings, phone extension grants and encrypted copies remain on the router. Manage phone access from the desktop app.
 
 <a id="en-support"></a>
 
@@ -462,13 +507,17 @@ If your device already runs OpenWrt and the collector works, no firmware change 
 
 OpenSSH sends the [collector](tools/collect.sh) to the standard input of `sh`. It installs no packages and makes no configuration changes. Snapshots contain only fields in the [version 1 schema](src/entities/router/model/schema.ts). They exclude client names, SSIDs, addresses and connection history. The model and firmware version remain visible. Review snapshots before sharing.
 
-Live mode uses client names, IPs and MAC addresses. Snapshots remain aggregate-only. Theme, presentation mode, last destination, pinned fingerprints, user-defined names by MAC and saved files stay on this Mac. No browsing history is collected. Hiding data ends the live session. Revealing data requires confirmation.
+Live mode uses client names, IPs and MAC addresses. The theme, presentation mode, last destination, pinned fingerprints, user-defined names by MAC and saved files stay on your computer. No browsing history is collected. Hiding data ends the live session. Revealing data requires confirmation.
 
-The password goes through SSH after key verification and is never exposed to the WebView. Optional encrypted records in `Application Support/OpenWrt Home/Logins` are bound to the Secure Enclave, host, port, user and fingerprint. Anyone using the unlocked Mac account can reuse the login. Select the destination and «Параметры SSH → Забыть пароль» to remove it. Reading makes no configuration changes requiring backup or rollback. [Back up OpenWrt](https://openwrt.org/docs/guide-user/troubleshooting/backup_restore) before making manual changes.
+Enter the password in the native dialog. The app sends it over SSH after verifying the host key. The WebView never receives it. Anyone using your unlocked account can reuse a saved login. Select the destination and choose **Параметры SSH → Забыть пароль** to remove it.
 
-**Settings → Backups.** Save and restore personal DNS rules and the filter list on this Mac.
+Use **Settings → Backups** to save or restore personal DNS rules and the filter list. Saved credentials and backups are bound to the host, port, user and verified SSH key. Changing the host key prevents restoring an existing backup.
 
-Encrypted files in `Application Support/OpenWrt Home/Recovery` are bound to the Secure Enclave, host, port, user, verified SSH key and section. Restore to a different Mac or a changed host key is unsupported.
+- **macOS.** Encrypted records are stored under `~/Library/Application Support/OpenWrt Home/` in the `Logins` and `Recovery` folders. Saving them requires the Secure Enclave. If unavailable, the password is used only for the current session.
+- **Windows.** App data lives in `%LOCALAPPDATA%\OWHome` and extensions in `%APPDATA%\OpenWrt Home\Extensions`. Windows DPAPI protects saved credentials and backups. Removing the EXE leaves these files in place.
+- **Linux.** Settings and encrypted records live in `$XDG_CONFIG_HOME/OWHome/Data` (normally `~/.config/OWHome/Data`). An unlocked Secret Service provider such as GNOME Keyring holds the encryption key. Session-only SSH access works without it.
+
+Reading metrics does not change the configuration. [Back up OpenWrt](https://openwrt.org/docs/guide-user/troubleshooting/backup_restore) before making manual changes.
 
 <a id="en-mac"></a>
 
@@ -478,15 +527,30 @@ Encrypted files in `Application Support/OpenWrt Home/Recovery` are bound to the 
 
 **Starting with 0.3.4.** Use **О приложении** (About) or the **OWHome** menu to check manually or enable daily checks. Daily checks are off by default. OWHome checks stable [GitHub Releases](https://github.com/OWHome/app/releases) and downloads the DMG only after you confirm installation in [Sparkle](https://sparkle-project.org/). A push to `main` does not trigger an update.
 
-To build a separate preview without release signing, install dependencies and run `LOCAL_PREVIEW=1 pnpm dmg` on a Mac with Xcode and the Go version in `go.mod`. The script downloads a pinned Sparkle release, verifies its SHA-256 digest and writes the image to `release/`. The app is ad hoc signed and has not been notarized by Apple. The Sparkle signature in the release verifies the update.
+<a id="en-build"></a>
 
-To release, update `version` in `package.json`, push the commit to `main`, then tag that commit `vX.Y.Z` and push the tag to `origin`. [GitHub Actions](.github/workflows/macos-release.yml) checks the version and ancestry on `main`, builds the DMG and publishes it with a Sparkle signature and SHA-256 checksum. Signing requires the `SPARKLE_PRIVATE_KEY` secret in the `macos-release` environment. A failed signature check stops publication.
+### Build from source
+
+Use the Node.js and pnpm versions in [package.json](package.json) and the Go version in [go.mod](go.mod). Run `pnpm install --frozen-lockfile` from the repository root. Packages and SHA-256 checksums are written to `release/`.
+
+| Platform | Command | Requirements and checks |
+| --- | --- | --- |
+| Apple Silicon Mac | `pnpm dmg` | macOS and Xcode |
+| Intel Mac | `pnpm dmg:intel` | macOS and Xcode. The app and RouterHost both target x86-64 |
+| Windows x64 | `pnpm windows` | [GitHub Actions](https://github.com/OWHome/app/actions/workflows/windows.yml) |
+| Ubuntu 24.04 x64 | `pnpm linux` | Install `build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev`. [GitHub Actions](https://github.com/OWHome/app/actions/workflows/linux.yml) |
+
+The 0.3.6 builds were added in stages. See the source revisions for [Apple Silicon](https://github.com/OWHome/app/tree/v0.3.6), [Windows](https://github.com/OWHome/app/tree/d6f10b6bc276acdca635880d6461ca1d069eca06) and [Intel Mac and Linux](https://github.com/OWHome/app/tree/8005f327d17e5dd21b438e4de605657192bdf0f0).
+
+### Publishing a Mac build
+
+The build script downloads a pinned Sparkle release and verifies its SHA-256 digest. Use `LOCAL_PREVIEW=1 pnpm dmg` or `LOCAL_PREVIEW=1 pnpm dmg:intel` for a separate preview image without an update signature.
+
+To release, update `version` in `package.json`, push the commit to `main`, then tag that commit `vX.Y.Z` and push the tag to `origin`. [GitHub Actions](.github/workflows/macos-release.yml) checks the version and ancestry on `main`, builds the Apple Silicon DMG and publishes it with a Sparkle signature and SHA-256 checksum. Signing requires the `SPARKLE_PRIVATE_KEY` secret in the `macos-release` environment. A failed signature check stops publication.
 
 To test signing and uploads without publishing, push a `vX.Y.Z-check` tag matching the version in `package.json`. GitHub Actions creates a draft containing the DMG, signature and checksum. Remove the draft and test tag after verification.
 
-Use `pnpm dmg:intel` for Intel Macs running macOS 14 or newer. Both executables in the app target x86-64. The default `pnpm dmg` targets Apple Silicon. Saved credentials and backups require the Secure Enclave. If unavailable, the password is used only for the current session.
-
-For a build without publication, select **Actions → macOS release → Run workflow**. The build artifact is retained for seven days without an update signature. Local `pnpm dmg` builds use the Sparkle key from Keychain when available and never publish a release.
+To build without publishing, choose **Actions → macOS release → Run workflow** and select `arm64` or `x86_64`. The image is kept for seven days without an update signature. Local DMG builds use the Sparkle key from Keychain when available. For Intel builds, add the DMG and its matching `.sig` and `.sha256` files separately. Mac updates require an image and signature for the correct architecture.
 
 <a id="en-mvp"></a>
 
