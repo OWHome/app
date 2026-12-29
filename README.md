@@ -1,6 +1,6 @@
 # OWHome
 
-[Скачать 0.3.6](#ru-download) · [Downloads](#en-download) · [Сборка из исходников](#ru-build) · [Расширения](https://github.com/OWHome/modules) · [Совместимость](#ru-support)
+[Скачать 0.3.7](#ru-download) · [Downloads](#en-download) · [Сборка из исходников](#ru-build) · [Расширения](https://github.com/OWHome/modules) · [Совместимость](#ru-support)
 
 [🇷🇺 Русский](#ru) · [🇬🇧 English](#en)
 
@@ -12,14 +12,14 @@
 
 <a id="ru-download"></a>
 
-### [Скачать OWHome 0.3.6](https://github.com/OWHome/app/releases/tag/v0.3.6)
+### [Скачать OWHome 0.3.7](https://github.com/OWHome/app/releases/tag/v0.3.7)
 
 | Платформа | Требования | Скачать | Проверить |
 | --- | --- | --- | --- |
-| Mac · Apple Silicon | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg.sig) |
-| Mac · Intel | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-x86_64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-x86_64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-x86_64.dmg.sig) |
-| Windows x64 | Windows 10 или 11, WebView2 | [EXE](https://github.com/OWHome/app/releases/download/v0.3.6/OWHome-0.3.6-windows-x64.exe) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.6/OWHome-0.3.6-windows-x64.exe.sha256) |
-| Linux x64 | Ubuntu 24.04 | [DEB](https://github.com/OWHome/app/releases/download/v0.3.6/owhome_0.3.6_amd64.deb) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.6/owhome_0.3.6_amd64.deb.sha256) |
+| Mac · Apple Silicon | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-arm64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-arm64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-arm64.dmg.sig) |
+| Mac · Intel | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-x86_64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-x86_64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-x86_64.dmg.sig) |
+| Windows x64 | Windows 10 или 11, WebView2 | [EXE](https://github.com/OWHome/app/releases/download/v0.3.7/OWHome-0.3.7-windows-x64.exe) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.7/OWHome-0.3.7-windows-x64.exe.sha256) |
+| Linux x64 | Ubuntu 24.04 | [DEB](https://github.com/OWHome/app/releases/download/v0.3.7/owhome_0.3.7_amd64.deb) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.7/owhome_0.3.7_amd64.deb.sha256) |
 
 На Mac открой меню Apple → «Об этом Mac». Для чипов Apple серии M выбери Apple Silicon. Для процессора Intel нужен образ x86-64. Обе сборки подписаны локально и не проходили нотариализацию Apple.
 
@@ -67,7 +67,7 @@ Windows и Linux доступны как предварительные верс
 - **Ubuntu.** Скачай DEB и его файл SHA-256 в одну папку. Выполни в ней команды ниже, затем открой OWHome из меню приложений или командой `owhome` без sudo.
 
 ```sh
-sha256sum -c owhome_0.3.6_amd64.deb.sha256 && sudo apt install ./owhome_0.3.6_amd64.deb
+sha256sum -c owhome_0.3.7_amd64.deb.sha256 && sudo apt install ./owhome_0.3.7_amd64.deb
 ```
 
 **Первое подключение**
@@ -145,7 +145,9 @@ pnpm dev
 4. Сначала правила применяются в оперативной памяти. После повторного входа по SSH проверяются LAN, WAN, локальный DNS и доступный до изменения шлюз. Пробные правила отменяются через 40 секунд без подтверждения. При неопределённом результате дождись этого срока и нажми **Проверить состояние**. Запись сама не повторяется.
 5. Для возврата используй **Восстановить предыдущие** или **Удалить правила с роутера**. На роутере сохраняется одна предыдущая версия собственных правил. Отключение и удаление расширения на компьютере оставляют правила в силе. При необходимости снова установи модуль и отдельно отмени изменения.
 
-В модуле 1.2.0 с обновлённым приложением в разделе **Базы фильтрации** можно независимо включить AdGuard Mobile Ads, AdGuard Russian и ShadowWhisperer Ads. При первой установке выбраны все три базы, при обновлении существующих правил включи нужные базы вручную. Роутер загружает их по HTTPS через curl или uclient-fetch и оставляет только доменные правила. Фильтр исключает повторы. Проверка выполняется каждые 24 часа, после ошибки повторяется через час. Для ручной проверки нажми **Обновить сейчас**. Чтобы остановить обновления, выключи **Проверять раз в сутки** и примени изменения.
+В OWHome 0.3.7 с модулем 1.2.0 в разделе **Базы фильтрации** можно независимо включить AdGuard Mobile Ads, AdGuard Russian и ShadowWhisperer Ads. При первой установке выбраны все три базы, при обновлении существующих правил включи нужные базы вручную. Роутер загружает их по HTTPS через curl или uclient-fetch и оставляет только доменные правила. Фильтр исключает повторы. Проверка выполняется каждые 24 часа, после ошибки повторяется через час. Для ручной проверки нажми **Обновить сейчас**. Чтобы остановить обновления, выключи **Проверять раз в сутки** и примени изменения.
+
+В зависимости от выбранных баз роутер обращается к `filters.adtidy.org` (AdGuard) и `raw.githubusercontent.com` (ShadowWhisperer). Серверы видят внешний IP-адрес и запрошенный файл. История посещений, DNS-запросы клиентов и личные правила им не передаются. [Подробнее о внешних обращениях](https://owhome.github.io/modules/adblock/#external).
 
 Перед загрузкой и применением проверяются доступная память, /tmp и overlay. Для защиты от некорректных загрузок один источник ограничен 4 МиБ, итоговый файл — 8 МиБ. Для локальных списков доступно 512 КиБ с учётом разделителей. На роутере сохраняется предыдущий набор правил целиком. В копию на компьютере входят локальные списки и выбор баз, при восстановлении выбранные базы загружаются заново. Если старая служба VPN не поддерживает большие списки, сначала примени её настройки в обновлённом приложении.
 
@@ -257,15 +259,15 @@ pnpm dev
 
 В релизе 0.3.6 сборки добавлялись поэтапно. Исходники для [Apple Silicon](https://github.com/OWHome/app/tree/v0.3.6), [Windows](https://github.com/OWHome/app/tree/d6f10b6bc276acdca635880d6461ca1d069eca06) и [Intel Mac и Linux](https://github.com/OWHome/app/tree/8005f327d17e5dd21b438e4de605657192bdf0f0) соответствуют разным коммитам.
 
-### Публикация сборки для Mac
+### Публикация сборок
 
 Скрипт загружает фиксированную версию Sparkle с проверкой SHA-256. Для отдельного тестового образа без подписи обновления используй `LOCAL_PREVIEW=1 pnpm dmg` или `LOCAL_PREVIEW=1 pnpm dmg:intel`.
 
-Чтобы выпустить версию, обнови `version` в `package.json`, отправь коммит в `main`, затем создай на этом коммите тег `vX.Y.Z` и отправь его в `origin`. [GitHub Actions](.github/workflows/macos-release.yml) сверяет тег с версией и историей `main`, собирает DMG для Apple Silicon и публикует его с подписью Sparkle и контрольной суммой SHA-256. Для подписи нужен секрет `SPARKLE_PRIVATE_KEY` окружения `macos-release`. Если подпись не проходит проверку, публикация останавливается.
+Чтобы выпустить версию, обнови `version` в `package.json`, отправь коммит в `main`, затем создай на этом коммите тег `vX.Y.Z` и отправь его в `origin`. [GitHub Actions](.github/workflows/macos-release.yml) сверяет тег с версией и историей `main`, проверяет сборки для обеих архитектур Mac, Windows и Linux и публикует все четыре файла с контрольными суммами SHA-256. Оба образа DMG получают подпись Sparkle. Для подписи нужен секрет `SPARKLE_PRIVATE_KEY` окружения `macos-release`. Если подпись не проходит проверку, публикация останавливается.
 
-Для проверки подписи и загрузки без публикации отправь тег `vX.Y.Z-check` с той же версией, что и в `package.json`. GitHub Actions создаст черновик с DMG, подписью и контрольной суммой. После проверки удали черновик и тестовый тег.
+Для проверки подписи и загрузки без публикации отправь тег `vX.Y.Z-check` с той же версией, что и в `package.json`. GitHub Actions создаст черновик со всеми четырьмя сборками, подписями Sparkle и контрольными суммами. После проверки удали черновик и тестовый тег.
 
-Для проверки без публикации выбери **Actions → macOS release → Run workflow** и укажи `arm64` или `x86_64`. Образ без подписи обновления хранится в артефактах семь дней. Локальные команды сборки DMG используют ключ Sparkle из Связки ключей, если он доступен. Для версии под Intel отдельно добавь в релиз DMG, его подпись `.sig` и контрольную сумму `.sha256`. Обновление на Mac требует образ и подпись для нужной архитектуры.
+Для проверки без публикации выбери **Actions → macOS release → Run workflow** и укажи `arm64` или `x86_64`. Образ без подписи обновления хранится в артефактах семь дней. Локальные команды сборки DMG используют ключ Sparkle из Связки ключей, если он доступен. Обновление на Mac требует образ и подпись для нужной архитектуры.
 
 <a id="ru-mvp"></a>
 
@@ -314,14 +316,14 @@ pnpm preview
 
 <a id="en-download"></a>
 
-### [Download OWHome 0.3.6](https://github.com/OWHome/app/releases/tag/v0.3.6)
+### [Download OWHome 0.3.7](https://github.com/OWHome/app/releases/tag/v0.3.7)
 
 | Platform | Requirements | Download | Verify |
 | --- | --- | --- | --- |
-| Mac · Apple Silicon | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-arm64.dmg.sig) |
-| Mac · Intel | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-x86_64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-x86_64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.6/OpenWrt-Home-0.3.6-x86_64.dmg.sig) |
-| Windows x64 | Windows 10 or 11, WebView2 | [EXE](https://github.com/OWHome/app/releases/download/v0.3.6/OWHome-0.3.6-windows-x64.exe) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.6/OWHome-0.3.6-windows-x64.exe.sha256) |
-| Linux x64 | Ubuntu 24.04 | [DEB](https://github.com/OWHome/app/releases/download/v0.3.6/owhome_0.3.6_amd64.deb) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.6/owhome_0.3.6_amd64.deb.sha256) |
+| Mac · Apple Silicon | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-arm64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-arm64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-arm64.dmg.sig) |
+| Mac · Intel | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-x86_64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-x86_64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-x86_64.dmg.sig) |
+| Windows x64 | Windows 10 or 11, WebView2 | [EXE](https://github.com/OWHome/app/releases/download/v0.3.7/OWHome-0.3.7-windows-x64.exe) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.7/OWHome-0.3.7-windows-x64.exe.sha256) |
+| Linux x64 | Ubuntu 24.04 | [DEB](https://github.com/OWHome/app/releases/download/v0.3.7/owhome_0.3.7_amd64.deb) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.7/owhome_0.3.7_amd64.deb.sha256) |
 
 On a Mac, open the Apple menu → About This Mac. For an Apple M-series chip, choose Apple Silicon. For an Intel processor, choose the x86-64 image. Both Mac builds are ad hoc signed and have not been notarized by Apple.
 
@@ -360,7 +362,7 @@ Choose the [build for your computer](#en-download). All builds include an SSH cl
 - **Ubuntu.** Save the DEB and its SHA-256 file in the same folder and run the commands below from that folder. Launch OWHome from the desktop menu or run `owhome` as your regular user.
 
 ```sh
-sha256sum -c owhome_0.3.6_amd64.deb.sha256 && sudo apt install ./owhome_0.3.6_amd64.deb
+sha256sum -c owhome_0.3.7_amd64.deb.sha256 && sudo apt install ./owhome_0.3.7_amd64.deb
 ```
 
 **First connection**
@@ -438,7 +440,9 @@ The dashboard displays the time collection finished. Collect a new snapshot to r
 4. The trial runs in RAM. A second SSH session checks LAN, WAN, local DNS and the gateway if it responded before the change. Unconfirmed trials revert after 40 seconds. On an uncertain result, wait for that interval and use **Проверить состояние**. No write retries occur automatically.
 5. Choose **Восстановить предыдущие** to restore the previous owned generation or **Удалить правила с роутера** to remove the filter entirely. Disabling or uninstalling the desktop extension leaves router settings intact. Reinstall it if needed to revert those settings.
 
-With the updated host and filter 1.2.0, **Базы фильтрации** offers separate AdGuard Mobile Ads, AdGuard Russian and ShadowWhisperer Ads switches. New installs select all three. Existing installations opt in. The router fetches HTTPS lists with curl or uclient-fetch, extracts DNS rules and removes duplicates. Checks run every 24 hours with an hourly retry after failures. Select **Обновить сейчас** for a manual refresh or disable **Проверять раз в сутки** and apply to stop the schedule.
+With OWHome 0.3.7 and filter 1.2.0, **Базы фильтрации** offers separate AdGuard Mobile Ads, AdGuard Russian and ShadowWhisperer Ads switches. New installs select all three. Existing installations opt in. The router fetches HTTPS lists with curl or uclient-fetch, extracts DNS rules and removes duplicates. Checks run every 24 hours with an hourly retry after failures. Select **Обновить сейчас** for a manual refresh or disable **Проверять раз в сутки** and apply to stop the schedule.
+
+Depending on your selection, the router contacts `filters.adtidy.org` (AdGuard) and `raw.githubusercontent.com` (ShadowWhisperer). The servers see the public IP address and requested file. Downloads do not send browsing history, client DNS queries or personal rules.
 
 RAM, tmpfs and overlay checks run before download and activation. Safety ceilings are 4 MiB per download, 8 MiB per generation and 512 KiB for local lists including separators. Router rollback preserves the full previous generation. Computer backups store local lists and source preferences and fetch the selected sources on recovery. Reapply settings on older VPN installations with the updated host before using large lists.
 
@@ -550,15 +554,15 @@ Use the Node.js and pnpm versions in [package.json](package.json) and the Go ver
 
 The 0.3.6 builds were added in stages. See the source revisions for [Apple Silicon](https://github.com/OWHome/app/tree/v0.3.6), [Windows](https://github.com/OWHome/app/tree/d6f10b6bc276acdca635880d6461ca1d069eca06) and [Intel Mac and Linux](https://github.com/OWHome/app/tree/8005f327d17e5dd21b438e4de605657192bdf0f0).
 
-### Publishing a Mac build
+### Publishing builds
 
 The build script downloads a pinned Sparkle release and verifies its SHA-256 digest. Use `LOCAL_PREVIEW=1 pnpm dmg` or `LOCAL_PREVIEW=1 pnpm dmg:intel` for a separate preview image without an update signature.
 
-To release, update `version` in `package.json`, push the commit to `main`, then tag that commit `vX.Y.Z` and push the tag to `origin`. [GitHub Actions](.github/workflows/macos-release.yml) checks the version and ancestry on `main`, builds the Apple Silicon DMG and publishes it with a Sparkle signature and SHA-256 checksum. Signing requires the `SPARKLE_PRIVATE_KEY` secret in the `macos-release` environment. A failed signature check stops publication.
+To release, update `version` in `package.json`, push the commit to `main`, then tag that commit `vX.Y.Z` and push the tag to `origin`. [GitHub Actions](.github/workflows/macos-release.yml) checks the version and ancestry on `main`, verifies the builds for both Mac architectures, Windows and Linux, and publishes all four packages with SHA-256 checksums. Both DMGs include Sparkle update signatures. Signing requires the `SPARKLE_PRIVATE_KEY` secret in the `macos-release` environment. A failed signature check stops publication.
 
-To test signing and uploads without publishing, push a `vX.Y.Z-check` tag matching the version in `package.json`. GitHub Actions creates a draft containing the DMG, signature and checksum. Remove the draft and test tag after verification.
+To test signing and uploads without publishing, push a `vX.Y.Z-check` tag matching the version in `package.json`. GitHub Actions creates a draft with all four packages, Sparkle signatures and checksums. Remove the draft and test tag after verification.
 
-To build without publishing, choose **Actions → macOS release → Run workflow** and select `arm64` or `x86_64`. The image is kept for seven days without an update signature. Local DMG builds use the Sparkle key from Keychain when available. For Intel builds, add the DMG and its matching `.sig` and `.sha256` files separately. Mac updates require an image and signature for the correct architecture.
+To build without publishing, choose **Actions → macOS release → Run workflow** and select `arm64` or `x86_64`. The image is kept for seven days without an update signature. Local DMG builds use the Sparkle key from Keychain when available. Mac updates require an image and signature for the correct architecture.
 
 <a id="en-mvp"></a>
 
