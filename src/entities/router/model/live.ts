@@ -1,5 +1,5 @@
 import { linkDetails } from './diagnostics.ts'
-import { readMeter } from './meter.ts'
+import { readMeter, wanCounters } from './meter.ts'
 import { decode } from './collector.ts'
 import type { Snapshot } from './schema.ts'
 
@@ -58,7 +58,8 @@ export function decodeLive(raw: string, at: number, includeHistory = true) {
       .filter((v) => /^[\w. @:+~/-]{1,120}$/.test(v))
   const first = (key: string) => values(key)[0] ?? null
   const kb = (key: string) => (/^\d{1,12}$/.test(first(key) ?? '') ? Number(first(key)) : null)
-  const meter = readMeter(rows, at)
+  const counters = wanCounters(rows)
+  const meter = readMeter(rows, at, counters)
   if (includeHistory && meter.report && snapshot.samples.length) {
     const firstAt = snapshot.samples[0].at
     snapshot.samples = [
@@ -68,6 +69,7 @@ export function decodeLive(raw: string, at: number, includeHistory = true) {
   }
   return {
     wifi: linkDetails(snapshot.radios, rows),
+    counters,
     meter,
     snapshot,
     devices: clients(rows),

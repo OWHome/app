@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { ArrowDownLeft, ArrowUpRight, ChartNoAxesCombined } from '@lucide/vue'
-import { time, type Sample } from '@/entities/router'
+import { time, type LiveData, type Sample } from '@/entities/router'
 
-const props = defineProps<{ samples: Sample[]; live: boolean }>()
+const props = defineProps<{ samples: Sample[]; live: boolean; counters?: LiveData['counters'] }>()
 const duration = ref(10)
 const cursor = ref<number | null>(null)
 const series = computed(() => {
@@ -53,7 +53,13 @@ watch(
 <template>
   <section class="panel flex min-w-0 flex-col">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <h2 class="headline">Скорость WAN</h2>
+      <div>
+        <h2 class="headline">Скорость WAN</h2>
+        <p v-if="counters?.port" class="sub">Счётчики порта {{ counters.port }}</p>
+        <p v-else-if="counters?.approximate" class="text-xs text-warning">
+          Системные счётчики могут занижать скорость
+        </p>
+      </div>
       <div v-if="live" class="segments" aria-label="Интервал графика">
         <button
           v-for="n in [10, 30, 60]"

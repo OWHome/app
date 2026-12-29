@@ -15,6 +15,29 @@ compatible() {
  done
  identify && network_up
 }
+installed() {
+ owned || return 1
+ installed_hash=$(hash_file "$root/boot") || return 1
+ case "$installed_hash" in
+  "$hardware_hash") :;;
+  "$standard_hash"|"$legacy_hash") our_table || vacant || return 1;;
+  *) return 1;;
+ esac
+}
+offer() {
+ suffix=
+ if [ "$action" != remove ] && { [ "$1" = off ] || [ "$action" = restart ]; }; then
+  if [ "${installed_hash:-}" = "$hardware_hash" ] || wan_accelerated; then
+   command -v ethtool >/dev/null || { echo ethtool; return; }
+   hardware_sample || { echo offload; return; }
+   suffix=" $port $profile"
+  elif [ "$1" = off ] && ! make_table -c; then
+   echo unsupportedMeter
+   return
+  fi
+ fi
+ printf '%s %s %s%s\n' "$1" "$lan" "$2" "$suffix"
+}
 assess() {
  if ! absent "$ctl" && ! private_dir "$ctl"; then echo conflict; return; fi
  for pending in /tmp/openwrt-home-*/pending; do
@@ -23,18 +46,14 @@ assess() {
  if ! absent "$build"; then echo conflict; return; fi
  if ! compatible; then echo unsupportedMeter; return; fi
  if ! absent "$root"; then
-  if ! owned || [ "$(hash_file "$root/boot")" != "$expected" ] || ! (our_table || vacant); then echo conflict; return; fi
-  printf 'on %s %s\n' "$lan" "$(hash_file "$root/id")"
+  if ! installed; then echo conflict; return; fi
+  offer on "$(hash_file "$root/id")"
   return
  fi
  if ! absent "$link" || ! vacant; then echo conflict; return; fi
+ if [ "$action" = verify ]; then echo removed; return; fi
  if [ "$(date +%s)" -lt 1700000000 ]; then echo clock; return; fi
- for key in flow_offloading_hw flow_offloading; do
-  case "$(uci -q get "firewall.@defaults[0].$key" || :)" in ''|0|off|false) :;; *) echo offload; return;; esac
- done
- if nft list ruleset | grep -Eq 'flowtable|flow (add|offload)'; then echo offload; return; fi
  if ! df -kP /overlay /tmp | awk '$NF=="/overlay" && $4>=512 {a=1} $NF=="/tmp" && $4>=2048 {b=1} END{exit !(a&&b)}' ||
     ! awk '/^MemAvailable:/{ok=$2>=16384} END{exit !ok}' /proc/meminfo; then echo space; return; fi
- if ! make_table -c; then echo unsupportedMeter; return; fi
- printf 'off %s none\n' "$lan"
+ offer off none
 }

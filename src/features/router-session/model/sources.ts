@@ -360,7 +360,8 @@ export function createSources(bridge?: Bridge, initiallyHidden = false) {
         now,
         !previous?.data.meter.report || now - previous.data.snapshot.at > 90000,
       )
-      if (command.op === 'refresh') data.snapshot = mergeSamples(previous?.data.snapshot, data.snapshot)
+      if (command.op === 'refresh' && previous?.data.counters.id === data.counters.id)
+        data.snapshot = mergeSamples(previous.data.snapshot, data.snapshot)
       register(response.extensions)
       source.value = { kind: 'live', data, scope }
       issue.value = ''

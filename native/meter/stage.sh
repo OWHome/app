@@ -11,6 +11,9 @@ sleep 1
 printf '%s\n' "$tx" >"$ctl/pending"
 if [ "$action" = install ]; then
  clear_data
- vacant && make_table && sample || exit 32
+ vacant || exit 32
+ if [ "$hardware" = 0 ]; then make_table || exit 32; fi
+ sample || exit 32
+ if [ "$hardware" = 1 ]; then [ "$before" = "off $lan none $port $profile" ] || exit 31; fi
 fi
 echo trial

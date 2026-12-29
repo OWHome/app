@@ -84,15 +84,33 @@ cpu() { awk '/^cpu /{for(i=2;i<=9;i++)t+=$i; printf "%.0f %.0f\n",t,$5+$6; exit}
 printf 'cpu\t%s\n' "$(cpu)"
 limit=15
 [ "${live:-0}" != 1 ] || limit=1
+# The app and snapshot CLI prepend the same wan.sh as the router worker.
+if [ -z "${use_hw:-}" ] && command -v wan_accelerated >/dev/null && wan_accelerated; then use_hw=1; fi
+source_id=system
+if [ "${use_hw:-0}" = 1 ]; then
+ if ! command -v ethtool >/dev/null; then source_id=missing
+ elif [ -n "$dev" ] && wan_probe "$wan" "$dev"; then source_id="hw:$port:$profile:$port_idx"
+ else source_id=unavailable
+ fi
+fi
+if [ "${live:-0}" = 1 ]; then printf 'wanSource\t%s\n' "$source_id"; fi
 i=0
 while :; do
  base=/sys/class/net/$dev/statistics
- if [ -n "$dev" ] && [ -r "$base/rx_bytes" ] && [ -r "$base/tx_bytes" ]; then
-  read -r t rest </proc/uptime
-  read -r rx <"$base/rx_bytes" && read -r tx <"$base/tx_bytes" || break
-  printf 'counter\t%s %s %s\n' "$t" "$rx" "$tx"
- elif [ "$i" -gt 0 ]; then break
+ if [ "${source_id#hw:}" != "$source_id" ]; then
+  # The probe is sample zero. Never switch sources halfway through a delta.
+  if [ "$i" -gt 0 ]; then
+   [ "$(cat "$net/ifindex" 2>/dev/null)" = "$port_idx" ] && wan_read "$profile" || break
+  fi
+ elif [ "$source_id" != system ] && [ "${live:-0}" != 1 ]; then
+  # The anonymous snapshot schema has no way to mark approximate rates.
+  break
+ elif [ -n "$dev" ] && [ -r "$base/rx_bytes" ] && [ -r "$base/tx_bytes" ]; then
+  read -r wan_rx <"$base/rx_bytes" && read -r wan_tx <"$base/tx_bytes" || break
+ else break
  fi
+ read -r t rest </proc/uptime
+ printf 'counter\t%s %s %s\n' "$t" "$wan_rx" "$wan_tx"
  [ "$i" -lt "$limit" ] || break
  i=$((i+1))
  sleep 1

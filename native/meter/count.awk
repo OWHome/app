@@ -3,6 +3,7 @@
 function address(a) {
   return length(a)==17 && a ~ /^[0-9a-f][02468ace]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]$/ && a!="00:00:00:00:00:00"
 }
+BEGIN { hardware=(idx~/^hw:/) }
 function invalid(){ bad=1; exit 1 }
 function remember(a) {
   if (a in seen) return 1
@@ -53,6 +54,11 @@ END{
   if (bad || !found) exit 1
   if(!last){start=now; a["WAN"]=rx["WAN"]; b["WAN"]=tx["WAN"]}
   for(k in seen) {
+    # Port counters can survive a soft reboot. Baseline both directions
+    # after a port, driver, worker mode or boot change, or a counter reset.
+    if(hardware && k=="WAN" && (restart || changed || rx[k]<a[k] || tx[k]<b[k])) {
+      a[k]=rx[k]; b[k]=tx[k]; partial=1
+    }
     if(k!="WAN" && !same && !(k in rx) && !(k in tx))continue
     if(!(k in rx))rx[k]=a[k]
     if(!(k in tx))tx[k]=b[k]

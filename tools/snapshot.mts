@@ -44,7 +44,13 @@ async function main() {
   if (!host || !/^(?:[a-zA-Z0-9_][\w.-]*@)?[a-zA-Z0-9][a-zA-Z0-9.-]*$/.test(host)) {
     throw new Error('Использование: pnpm snapshot root@openwrt.lan или pnpm snapshot ssh-alias')
   }
-  const script = await readFile(new URL('./collect.sh', import.meta.url), 'utf8')
+  const script = (
+    await Promise.all(
+      ['../native/meter/wan.sh', './collect.sh'].map((file) =>
+        readFile(new URL(file, import.meta.url), 'utf8'),
+      ),
+    )
+  ).join('\n')
   console.log('После входа через SSH сбор показателей займёт около 15 секунд.')
   const data = decode(await collect(host, script), Date.now())
   const dir = join(homedir(), 'OpenWrt-Home')

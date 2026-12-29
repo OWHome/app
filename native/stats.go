@@ -11,7 +11,7 @@ func meterOperation(r Request) Reply {
 		return res
 	}
 	defer client.Close()
-	raw, err := run(client, meter.Inspect())
+	raw, err := run(client, meter.Inspect(r.Meter.Action))
 	if err != nil {
 		return fail("unsupportedMeter")
 	}
@@ -43,15 +43,18 @@ func meterOperation(r Request) Reply {
 	if err != nil || result != "confirmed\n" {
 		return fail("uncertain")
 	}
-	raw, err = run(other, meter.Inspect())
+	raw, err = run(other, meter.Inspect("verify"))
 	if err != nil {
 		return fail("uncertain")
 	}
-	next := "remove"
 	if p.Action == "remove" {
-		next = "install"
+		// Removal can succeed on a router that no longer supports installation.
+		if raw != "removed\n" {
+			return fail("uncertain")
+		}
+		return Reply{MeterUpdated: true}
 	}
-	if _, err = meter.Prepare(raw, next); err != nil {
+	if _, err = meter.Prepare(raw, "remove"); err != nil {
 		return fail("uncertain")
 	}
 	return Reply{MeterUpdated: true}

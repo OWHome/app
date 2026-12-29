@@ -11,7 +11,7 @@ import (
 
 const sampleMAC = "02:00:00:00:01:02"
 
-func sample(t *testing.T, old, day, boot string, now, idx, rx, tx, down, up int) string {
+func sample(t *testing.T, old, day, boot string, now int, idx any, rx, tx, down, up int) string {
 	t.Helper()
 	file := filepath.Join(t.TempDir(), "prev")
 	if err := os.WriteFile(file, []byte(old), 0600); err != nil {
@@ -28,6 +28,26 @@ func sample(t *testing.T, old, day, boot string, now, idx, rx, tx, down, up int)
 		t.Fatalf("%s: %v", out, err)
 	}
 	return string(out)
+}
+func TestPortChangesAndRebootsOnlyRebaseline(t *testing.T) {
+	const port = "hw:wan:mt7530:4"
+	const day = "20270130"
+	sw := sample(t, "", day, "aaa", 100, 4, 100, 50, 20, 10)
+	sw = sample(t, sw, day, "aaa", 130, 4, 300, 150, 25, 16)
+	hw := sample(t, sw, day, "aaa", 160, port, 30000000000, 2400000000, -1, 0)
+	row(t, hw, "WAN", "200 100 200 100")
+	if !strings.HasSuffix(strings.Split(hw, "\n")[0], " 1") {
+		t.Fatal("source change not marked partial")
+	}
+	next := sample(t, hw, day, "aaa", 190, port, 30000000500, 2400000050, -1, 0)
+	row(t, next, "WAN", "700 150 700 150")
+	for _, changed := range []string{
+		sample(t, next, day, "aaa", 220, port, 20, 2400000100, -1, 0),
+		sample(t, next, day, "aaa", 220, "hw:wan:mac:4", 90000000000, 3000000000, -1, 0),
+		sample(t, next, day, "bbb", 220, port, 30000001000, 2400000100, -1, 0),
+	} {
+		row(t, changed, "WAN", "700 150 700 150")
+	}
 }
 func row(t *testing.T, out, key, expected string) {
 	t.Helper()

@@ -19,6 +19,7 @@ const message = ref('')
 const pending = ref(false)
 const report = computed(() => props.data.meter.report)
 const state = computed(() => props.data.meter.state)
+const counters = computed(() => props.data.counters)
 const rows = computed(() =>
   (report.value?.clients ?? []).map((d) => ({
     ...d,
@@ -42,7 +43,8 @@ const notice = {
 const errors: Record<string, string> = {
   unsupportedMeter:
     'Нужны OpenWrt 25.12.7, стандартный мост LAN, активный WAN, локальный DNS, nftables с netdev и права root.',
-  offload: 'Для точного подсчёта требуется отключённое ускорение потоков. Настройки роутера сохранены.',
+  ethtool: 'Для аппаратного учёта установи ethtool на роутере и обнови данные.',
+  offload: 'Не удалось прочитать аппаратные счётчики WAN. Проверь поддержку ethtool и выбор порта.',
   space: 'Нужно 512 КиБ в overlay, 2 МиБ в /tmp и 16 МиБ доступной ОЗУ.',
   clock: 'Сначала синхронизируй время роутера.',
   busy: 'Дождись завершения текущего действия.',
@@ -50,6 +52,17 @@ const errors: Record<string, string> = {
   pending: notice.pending,
   stale: 'Состояние службы изменилось. Обнови данные перед повтором.',
 }
+const description = computed(() => {
+  const { id, port, approximate } = counters.value
+  if (state.value === 'off' || state.value === 'inactive') {
+    if (approximate) return id === 'missing' ? errors.ethtool : errors.offload
+    if (port)
+      return state.value === 'off'
+        ? `Порт ${port} поддерживает учёт WAN за день и месяц без отключения ускорения. Разбивки по устройствам не будет.`
+        : `Перезапусти учёт, чтобы получать статистику с порта ${port} без разбивки по устройствам.`
+  }
+  return notice[state.value]
+})
 async function change(action: MeterAction) {
   if (pending.value || props.busy) return
   pending.value = true
@@ -68,16 +81,17 @@ async function change(action: MeterAction) {
 }
 </script>
 <template>
-  <DeviceTraffic v-if="report" :devices="rows">
+  <DeviceTraffic v-if="report" :devices="rows" :port="counters.port">
     <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-default pt-3">
       <div class="min-w-0 flex-1 basis-64">
         <p class="sub">
           С {{ new Date(report.started).toLocaleString('ru-RU') }}. Сутки и месяц по времени роутера.
-          Трафик устройств учитывает обмен с роутером, поэтому отличается от WAN.
+          <template v-if="!counters.port">
+            Трафик устройств учитывает обмен с роутером, поэтому отличается от WAN.
+          </template>
         </p>
         <p v-if="report.partial" class="mt-2 text-xs text-warning">
-          Есть пропуски в данных за месяц. Возможны перезапуск, сброс счётчика или превышение лимита
-          устройств.
+          Есть пропуски в данных за месяц. Возможны перезапуск, смена источника или сброс счётчика.
         </p>
       </div>
       <UButton
@@ -96,10 +110,10 @@ async function change(action: MeterAction) {
     <ChartNoAxesCombined class="text-brand" :size="24" />
     <div class="min-w-0 flex-1 basis-60">
       <h2 class="headline mb-1">Статистика трафика</h2>
-      <p class="sub">{{ notice[state] }}</p>
+      <p class="sub">{{ description }}</p>
     </div>
     <UButton
-      v-if="state === 'off'"
+      v-if="state === 'off' && !counters.approximate"
       color="primary"
       variant="soft"
       class="whitespace-nowrap"
@@ -108,7 +122,12 @@ async function change(action: MeterAction) {
       >Включить учёт</UButton
     >
     <template v-if="state === 'inactive'">
-      <UButton color="neutral" variant="soft" :disabled="busy || pending" @click="change('restart')"
+      <UButton
+        v-if="!counters.approximate"
+        color="neutral"
+        variant="soft"
+        :disabled="busy || pending"
+        @click="change('restart')"
         ><RefreshCw :size="15" />Перезапустить</UButton
       >
       <UButton color="error" variant="ghost" :disabled="busy || pending" @click="change('remove')"
@@ -116,7 +135,7 @@ async function change(action: MeterAction) {
       >
     </template>
     <UButton
-      v-if="state !== 'off'"
+      v-if="state !== 'off' || counters.approximate"
       color="neutral"
       variant="soft"
       :disabled="busy || pending"

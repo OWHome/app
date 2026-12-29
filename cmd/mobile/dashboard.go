@@ -277,6 +277,9 @@ func dashboardOffer(req *native.Request, r native.Reply) string {
 		return "Telegram · " + translateAction(r.TelegramPlan.Action) + "."
 	case r.MeterPlan != nil && req.Meter != nil:
 		req.Meter.Approval = r.MeterPlan.Token
+		if port := r.MeterPlan.Port; port != "" {
+			return "Аппаратный учёт WAN · " + port + ". Только общий трафик без разбивки по устройствам. Ускорение останется без изменений."
+		}
 		return "Учёт трафика · " + translateAction(r.MeterPlan.Action) + "."
 	case r.Approval != nil && req.Change != nil:
 		plan := r.Approval

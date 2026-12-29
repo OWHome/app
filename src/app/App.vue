@@ -632,7 +632,11 @@ onUnmounted(() => {
           · Диагностика <ChevronRight class="ml-auto" :size="16" />
         </button>
         <div class="grid min-w-0 gap-3.5 md:grid-cols-[minmax(0,1fr)_minmax(195px,26%)]">
-          <TrafficChart :samples="data.samples" :live="isDemo || !!live" />
+          <TrafficChart
+            :samples="data.samples"
+            :live="isDemo || !!live"
+            :counters="live?.data.counters"
+          />
           <button
             v-if="totals || live"
             class="panel flex min-w-0 flex-col gap-3 text-left transition hover:border-brand"
@@ -706,7 +710,7 @@ onUnmounted(() => {
             </div>
           </div>
         </div>
-        <TrafficChart :samples="data.samples" :live="isDemo || !!live" />
+        <TrafficChart :samples="data.samples" :live="isDemo || !!live" :counters="live?.data.counters" />
         <TrafficMeter
           :names="aliases(live.scope)"
           v-if="live"

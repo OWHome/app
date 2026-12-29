@@ -28,6 +28,9 @@ func review(r native.Request, result native.Reply, action string, preserve bool)
 		if p.Action != action {
 			break
 		}
+		if p.Port != "" {
+			return &r.Meter.Approval, p.Token, "Включить аппаратный учёт WAN на порту " + p.Port + "? Служба будет запускаться вместе с роутером и считать общий трафик без разбивки по устройствам. Ускорение останется без изменений." + trial
+		}
 		title := map[string]string{"install": "Включить учёт трафика WAN и устройств по MAC? Служба будет запускаться вместе с роутером.", "restart": "Перезапустить счётчики трафика?", "remove": "Удалить счётчики и всю накопленную статистику без возможности восстановления?"}[action]
 		return &r.Meter.Approval, p.Token, title + "\nИнтерфейс · " + p.LAN + trial
 	case result.SQMPlan != nil && r.SQM != nil:

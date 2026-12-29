@@ -17,6 +17,18 @@ export type Meter = {
 }
 
 const natural = (s: string) => /^\d{1,16}$/.test(s) && Number.isSafeInteger(Number(s))
+const hardware = /^hw:([A-Za-z0-9_][A-Za-z0-9_.-]{0,14}):(?:mac|mt7530|qca8k|mv88e6xxx|mtk):\d{1,10}$/
+
+export function wanCounters(rows: string[][]) {
+  const ids = rows.filter(([key]) => key === 'wanSource')
+  const id = ids.length === 0 ? 'system' : ids.length === 1 ? ids[0][1] : 'unavailable'
+  const port = hardware.exec(id)?.[1]
+  return {
+    id,
+    port,
+    approximate: !port && id !== 'system',
+  }
+}
 function trend(lines: string[], now: number, at: number): Sample[] {
   const history: Sample[] = []
   let last: number[] | undefined
@@ -44,7 +56,7 @@ function trend(lines: string[], now: number, at: number): Sample[] {
 }
 
 // A missing or corrupt optional meter never prevents reading the rest of the router.
-export function readMeter(rows: string[][], at: number): Meter {
+export function readMeter(rows: string[][], at: number, counters = wanCounters(rows)): Meter {
   const list = (name: string) => rows.filter(([key]) => key === name).map(([, value]) => value)
   const state = list('meter')
   const invalid: Meter = { state: 'inactive' }
@@ -60,6 +72,12 @@ export function readMeter(rows: string[][], at: number): Meter {
     default:
       return invalid
   }
+  const sources = list('meterSource')
+  if (
+    counters.approximate ||
+    (counters.port ? sources.length !== 1 || sources[0] !== counters.id : sources.length > 0)
+  )
+    return invalid
   const meta = list('period')
   if (meta.length !== 1) return invalid
   const fields = meta[0].split(' ')
@@ -92,6 +110,7 @@ export function readMeter(rows: string[][], at: number): Meter {
       totals.push({ period: 'Сегодня', down, up }, { period: 'За месяц', down: monthDown, up: monthUp })
       continue
     }
+    if (counters.port) return invalid
     if (!/^[a-f0-9][02468ace](?::[a-f0-9]{2}){5}$/.test(id) || id === '00:00:00:00:00:00') return invalid
     clients.push({ id, traffic: { Сегодня: [down, up], 'За месяц': [monthDown, monthUp] } })
   }

@@ -34,9 +34,38 @@ func TestPlansDoNotAcceptUnknownOwnersOrShellFields(t *testing.T) {
 	if !strings.Contains(stage, "setsid") || !strings.Contains(stage, "pending") || !strings.Contains(commit, "confirmed") {
 		t.Fatal("missing recovery")
 	}
-	for _, s := range []string{Inspect(), Snapshot(), stage, commit} {
+	for _, s := range []string{Inspect("install"), Snapshot(), stage, commit} {
 		cmd := exec.Command("sh", "-n")
 		cmd.Stdin = strings.NewReader(s)
+		if out, err := cmd.CombinedOutput(); err != nil {
+			t.Fatal(string(out))
+		}
+	}
+}
+
+func TestHardwareApprovalBindsPortAndPair(t *testing.T) {
+	plan, err := Prepare("off br-lan none wan mt7530\n", "install")
+	if err != nil || plan.Port != "wan" {
+		t.Fatal("no hardware plan", err)
+	}
+	for _, input := range []string{"wan mac", "eth1 mt7530"} {
+		other, err := Prepare("off br-lan none "+input+"\n", "install")
+		if err != nil || plan.Token == other.Token {
+			t.Fatal("approval reused across sources")
+		}
+	}
+	for _, input := range []string{"wan unknown", "br-lan mac", "-x mac", "wan;id mac", "wan mac\nother", "wan"} {
+		if _, err := Prepare("off br-lan none "+input+"\n", "install"); err == nil {
+			t.Fatal("accepted", input)
+		}
+	}
+	stage, confirm := plan.Scripts()
+	for _, script := range []string{stage, confirm} {
+		if !strings.Contains(script, "hardware=1\n") || !strings.Contains(script, "expected="+digest(hardwareBoot)) {
+			t.Fatal("wrong hardware worker")
+		}
+		cmd := exec.Command("sh", "-n")
+		cmd.Stdin = strings.NewReader(script)
 		if out, err := cmd.CombinedOutput(); err != nil {
 			t.Fatal(string(out))
 		}

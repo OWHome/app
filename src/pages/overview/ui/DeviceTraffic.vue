@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { ChevronDown, ChevronUp } from '@lucide/vue'
 import { periods, volume, type Period, modes, type Mode } from '@/entities/router'
 const props = defineProps<{
+  port?: string
   devices: { id?: string; name: string; mode?: Mode; traffic: Record<Period, number[]> }[]
 }>()
 const period = ref<Period>('Сегодня')
@@ -19,8 +20,8 @@ const rows = computed(() =>
 <template>
   <section class="panel">
     <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-      <h2 class="headline">Трафик устройств</h2>
-      <div class="segments">
+      <h2 class="headline">{{ port ? 'Аппаратный учёт WAN · ' + port : 'Трафик устройств' }}</h2>
+      <div v-if="!port" class="segments">
         <button
           v-for="p in periods"
           :key="p"
@@ -32,7 +33,10 @@ const rows = computed(() =>
         </button>
       </div>
     </div>
-    <p v-if="!rows.length" class="sub">Счётчики пока не зарегистрировали трафик устройств.</p>
+    <p v-if="port" class="sub">
+      В объём входят служебные данные порта. Разбивка по устройствам недоступна.
+    </p>
+    <p v-else-if="!rows.length" class="sub">Счётчики пока не зарегистрировали трафик устройств.</p>
     <div class="divide-y divide-default">
       <div
         v-for="d in rows.slice(0, all ? rows.length : 3)"
