@@ -1,0 +1,22 @@
+name: Tag OWHome 0.3.7
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/tag-037.yml]
+permissions:
+  contents: write
+  actions: write
+jobs:
+  tag:
+    if: github.event.before == '0bbdf7753215c9a5d9a49ba6e761fbae56a57eee' && github.event.head_commit.message == 'Tag and dispatch OWHome 0.3.7'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Tag verified main commit and dispatch release from tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --method POST repos/OWHome/app/git/refs -f ref=refs/tags/v0.3.7 -f sha=0bbdf7753215c9a5d9a49ba6e761fbae56a57eee
+          test "$(gh api repos/OWHome/app/git/ref/tags/v0.3.7 --jq .object.sha)" = '0bbdf7753215c9a5d9a49ba6e761fbae56a57eee'
+          gh workflow run macos-release.yml --repo OWHome/app --ref v0.3.7 -f publish_tag=true
