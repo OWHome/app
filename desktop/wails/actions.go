@@ -33,10 +33,9 @@ func (o *operation) change(c command, saved []byte, preserve bool) reply {
 	case "dns":
 		r.DNS = &dns.Request{Action: c.Action, Saved: saved}
 		switch c.Action {
-		case "status", "restore", "remove", "recover":
+		case "status", "restore", "remove", "recover", "refresh":
 		case "apply":
-			if c.Config == nil || len(c.Config.Personal) > 512 || len(c.Config.Feed) > 4096 ||
-				len(strings.Join(c.Config.Personal, ""))+len(strings.Join(c.Config.Feed, "")) > 98304 {
+			if c.Config == nil {
 				return fail("domain")
 			}
 			r.DNS.Config = *c.Config

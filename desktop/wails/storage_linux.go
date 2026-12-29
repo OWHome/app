@@ -74,7 +74,7 @@ func (b *Bridge) profileKey(create bool) ([]byte, error) {
 }
 
 func (v vault) crypt(data []byte, seal bool) ([]byte, error) {
-	if len(data) == 0 || len(data) > 160<<10 {
+	if len(data) == 0 || len(data) > 4<<20 {
 		return nil, os.ErrInvalid
 	}
 	key, err := v.bridge.profileKey(seal)

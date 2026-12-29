@@ -63,6 +63,20 @@ func dnsOperation(r Request) Reply {
 		return fail("denied")
 	}
 	output, err := run(client, trial)
+	if err == nil {
+		switch output {
+		case "space\n", "network\n", "invalid\n", "vpn\n":
+			return fail(output[:len(output)-1])
+		case "same\n":
+			raw, err = run(client, dns.Inspect())
+			if err == nil {
+				if updated, e := dns.Parse(raw); e == nil && p.Matches(updated) {
+					return Reply{DNS: &updated}
+				}
+			}
+			return fail("uncertain")
+		}
+	}
 	if err != nil || output != "trial\n" {
 		return fail("uncertain")
 	}

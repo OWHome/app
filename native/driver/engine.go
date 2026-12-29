@@ -43,6 +43,7 @@ func Reviewed(id string, data []byte) (Runtime, bool) {
 		return Runtime{}, false
 	}
 	r.Boot = strings.ReplaceAll(r.Boot, "OWH_BINARY_SHA", r.BinarySHA)
+	largeDNS(&r)
 	return r, true
 }
 

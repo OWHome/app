@@ -47,7 +47,7 @@ func (b *Bridge) load(name string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	if !fi.Mode().IsRegular() || fi.Size() > 160<<10 {
+	if !fi.Mode().IsRegular() || fi.Size() > 4<<20 {
 		return nil, os.ErrInvalid
 	}
 	return os.ReadFile(path)
@@ -80,7 +80,7 @@ func (v vault) read() ([]byte, error) {
 }
 
 func (v vault) save(data []byte) error {
-	if len(data) > 96<<10 {
+	if len(data) > 3<<20 {
 		return os.ErrInvalid
 	}
 	sealed, err := v.crypt(data, true)

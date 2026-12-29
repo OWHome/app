@@ -68,9 +68,10 @@ func execute(script string) (string, error) {
 	if e = cmd.Start(); e != nil {
 		return "", e
 	}
-	data, e := io.ReadAll(io.LimitReader(out, 262145))
+	limit := dns.OutputLimit(script)
+	data, e := io.ReadAll(io.LimitReader(out, int64(limit+1)))
 	out.Close()
-	if cmd.Wait() != nil || e != nil || len(data) > 262144 {
+	if cmd.Wait() != nil || e != nil || len(data) > limit {
 		return "", errors.New("state")
 	}
 	return string(data), nil

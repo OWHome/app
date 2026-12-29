@@ -137,13 +137,17 @@ pnpm dev
 
 ### Фильтр рекламы, копия и откат
 
-[Фильтр рекламы 1.1.3](https://github.com/OWHome/modules/releases/latest/download/home.adfilter.owh) можно установить поверх прежней версии. В каталоге OWHome 0.3.3 может отображаться старое название. Для обновления выбери новый файл без удаления модуля.
+[Фильтр рекламы](https://github.com/OWHome/modules/releases/latest/download/home.adfilter.owh) можно установить поверх прежней версии. В каталоге OWHome 0.3.3 может отображаться старое название. Для обновления выбери новый файл без удаления модуля.
 
 1. Сначала [сохрани резервную копию OpenWrt](https://openwrt.org/docs/guide-user/troubleshooting/backup_restore). В приложении выбери **Расширения → Выбрать архивы** и открой `home.adfilter.owh`. После подтверждения прав модуль устанавливается на компьютере. На этом шаге DNS не меняется.
 2. Открой **Фильтры**. Выбери небольшую базу из пакета «Фильтр рекламы» или замени её локальным текстовым файлом с одним доменом в строке. Добавь свои блокировки. Отключение автофильтра оставляет личные правила активными. Клиенты с собственным DNS могут обойти фильтрацию.
 3. Нажми **Проверить план**. Перед кнопкой «Настроить» проверь адрес, число правил и запас памяти. На время перезапуска dnsmasq возможна пауза DNS и DHCP во всей сети. Приложение не заменяет конфигурацию провайдера.
 4. Сначала правила применяются в оперативной памяти. После повторного входа по SSH проверяются LAN, WAN, локальный DNS и доступный до изменения шлюз. Пробные правила отменяются через 40 секунд без подтверждения. При неопределённом результате дождись этого срока и нажми **Проверить состояние**. Запись сама не повторяется.
 5. Для возврата используй **Восстановить предыдущие** или **Удалить правила с роутера**. На роутере сохраняется одна предыдущая версия собственных правил. Отключение и удаление расширения на компьютере оставляют правила в силе. При необходимости снова установи модуль и отдельно отмени изменения.
+
+В модуле 1.2.0 с обновлённым приложением в разделе **Базы фильтрации** можно независимо включить AdGuard Mobile Ads, AdGuard Russian и ShadowWhisperer Ads. При первой установке выбраны все три базы, при обновлении существующих правил включи нужные базы вручную. Роутер загружает их по HTTPS через curl или uclient-fetch и оставляет только доменные правила. Фильтр исключает повторы. Проверка выполняется каждые 24 часа, после ошибки повторяется через час. Для ручной проверки нажми **Обновить сейчас**. Чтобы остановить обновления, выключи **Проверять раз в сутки** и примени изменения.
+
+Перед загрузкой и применением проверяются доступная память, /tmp и overlay. Для защиты от некорректных загрузок один источник ограничен 4 МиБ, итоговый файл — 8 МиБ. Для локальных списков доступно 512 КиБ с учётом разделителей. На роутере сохраняется предыдущий набор правил целиком. В копию на компьютере входят локальные списки и выбор баз, при восстановлении выбранные базы загружаются заново. Если старая служба VPN не поддерживает большие списки, сначала примени её настройки в обновлённом приложении.
 
 Нужны root, постоянный overlay, стандартные LAN и WAN, один штатный dnsmasq с конфигурацией по умолчанию и средства отложенного отката. При стороннем фильтре или изменённых файлах применение блокируется.
 
@@ -426,13 +430,17 @@ The dashboard displays the time collection finished. Collect a new snapshot to r
 
 ### Ad filtering, backup and rollback
 
-[Фильтр рекламы 1.1.3](https://github.com/OWHome/modules/releases/latest/download/home.adfilter.owh) can be installed over the previous version. The 0.3.3 catalog may show the former name. Select the new file without removing the installed module.
+[Фильтр рекламы](https://github.com/OWHome/modules/releases/latest/download/home.adfilter.owh) can be installed over the previous version. The 0.3.3 catalog may show the former name. Select the new file without removing the installed module.
 
 1. [Back up OpenWrt](https://openwrt.org/docs/guide-user/troubleshooting/backup_restore) first. Choose **Расширения → Выбрать архивы** and select `home.adfilter.owh`. Approving permissions installs the extension on your computer without changing DNS on the router.
 2. Open **Фильтры**. Choose the list from the ad filter package or import a local text file with one domain per line. Personal rules remain active when the automatic filter is off. Clients using another DNS resolver may bypass the filter.
 3. Select **Проверить план**. Check the target, rule count and free space before confirming. Restarting dnsmasq can briefly interrupt DNS and DHCP across the LAN. ISP configuration is preserved.
 4. The trial runs in RAM. A second SSH session checks LAN, WAN, local DNS and the gateway if it responded before the change. Unconfirmed trials revert after 40 seconds. On an uncertain result, wait for that interval and use **Проверить состояние**. No write retries occur automatically.
 5. Choose **Восстановить предыдущие** to restore the previous owned generation or **Удалить правила с роутера** to remove the filter entirely. Disabling or uninstalling the desktop extension leaves router settings intact. Reinstall it if needed to revert those settings.
+
+With the updated host and filter 1.2.0, **Базы фильтрации** offers separate AdGuard Mobile Ads, AdGuard Russian and ShadowWhisperer Ads switches. New installs select all three. Existing installations opt in. The router fetches HTTPS lists with curl or uclient-fetch, extracts DNS rules and removes duplicates. Checks run every 24 hours with an hourly retry after failures. Select **Обновить сейчас** for a manual refresh or disable **Проверять раз в сутки** and apply to stop the schedule.
+
+RAM, tmpfs and overlay checks run before download and activation. Safety ceilings are 4 MiB per download, 8 MiB per generation and 512 KiB for local lists including separators. Router rollback preserves the full previous generation. Computer backups store local lists and source preferences and fetch the selected sources on recovery. Reapply settings on older VPN installations with the updated host before using large lists.
 
 Requires root, a persistent overlay, default LAN and WAN interfaces, one stock dnsmasq with its default configuration and the rollback utilities. Existing third-party DNS filters or modified files can prevent installation.
 

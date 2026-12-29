@@ -82,7 +82,10 @@ func Parse(raw string, d dns.Status, codec driver.Codec) (Status, error) {
 		if err != nil {
 			return reject()
 		}
-		s.dnsHash = p.Hash
+		s.dnsHash = d.Generation()
+		if s.dnsHash == "" {
+			s.dnsHash = p.Hash
+		}
 		s.dns = p.Config
 	}
 	s.LAN = fields["lan"]

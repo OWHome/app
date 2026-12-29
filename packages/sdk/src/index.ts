@@ -154,14 +154,22 @@ export function lifecycle(before: Installed[], after: Installed[]): PluginEvent[
 // rechecks the signed identity and validates every field before planning.
 export const dnsConfig = z.strictObject({
   auto: z.boolean(),
-  personal: z.array(z.string().max(253)).max(512),
-  feed: z.array(z.string().max(253)).max(4096),
+  personal: z.array(z.string().max(253)),
+  feed: z.array(z.string().max(253)),
+  sources: z
+    .strictObject({
+      mobile: z.boolean(),
+      russian: z.boolean(),
+      shadow: z.boolean(),
+      daily: z.boolean(),
+    })
+    .optional(),
 })
 export type DNSConfig = z.infer<typeof dnsConfig>
 export type DNSIntent =
-  { action: 'status' | 'remove' | 'restore' } | { action: 'apply'; config: DNSConfig }
+  { action: 'status' | 'remove' | 'restore' | 'refresh' } | { action: 'apply'; config: DNSConfig }
 export interface DNSHost {
-  (intent: DNSIntent): Promise<{ error?: string; dns?: unknown }>
+  (intent: DNSIntent): Promise<{ error?: string; dns?: unknown; supportsSources?: boolean }>
 }
 
 export const clientMode = z.enum(['direct', 'service', 'guard', 'strict'])

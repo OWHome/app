@@ -1,15 +1,34 @@
-locked
+prepare_trial() {
 for pending in /tmp/openwrt-home-*/pending; do absent "$pending" || exit 36; done
 assess
 [ "$reason" = ok ] && [ "$cfg" = "$instance" ] || exit 36
 [ "$(hash_file "$root/current")" = "$before" ] || exit 36
 [ "$(hash_file "$root/previous")" = "$previous" ] || exit 36
 [ "$(df -kP /overlay | awk 'NR==2 && $NF=="/overlay"{print $4}')" -ge "$required" ] || exit 37
-rm -f "$ctl/candidate" "$ctl/armed" "$ctl/ping" "$ctl/result"
-# OWH_GENERATED_FILES
+rm -f "$ctl/fetched" "$ctl/candidate" "$ctl/armed" "$ctl/ping" "$ctl/result"
+}
+start_trial() {
 [ "$(hash_file "$ctl/watch")" = "$boot_hash" ] || exit 36
 [ "$(hash_file "$ctl/candidate")" = "$after" ] || exit 36
-if [ "$after" != none ]; then dnsmasq --test -C "$ctl/candidate" >/dev/null 2>&1 || exit 38; fi
+if [ "$after" != none ]; then
+ if [ "$mode" = restore ]; then
+  cp "$root/previous" "$ctl/candidate"
+  [ "$(hash_file "$ctl/candidate")" = "$previous" ] || exit 36
+ else
+  build_sources
+ fi
+ after=$(hash_file "$ctl/candidate")
+ if [ "$after" = "$before" ]; then
+  record_check ok
+  clear_trial
+  echo same
+  exit 0
+ fi
+ check_candidate
+fi
+# Recheck competing operations after the downloads and before arming.
+for pending in /tmp/openwrt-home-*/pending; do absent "$pending" || exit 36; done
+printf '%s\n' "$after" >"$ctl/staged"
 if verify_gateway; then touch "$ctl/ping"; fi
 # Detached before the first change to the live resolver. No inherited SSH fds.
 setsid sh "$ctl/watch" watch "$tx" </dev/null >/dev/null 2>&1 9>&- &
@@ -22,3 +41,4 @@ if ! dnsmasq --test -C "$main" >/dev/null 2>&1 || ! restart_dns; then
  exit 38
 fi
 echo trial
+}

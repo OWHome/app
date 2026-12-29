@@ -111,11 +111,15 @@ struct Vault {
       sharedInfo: peer.x963Representation, outputByteCount: 32)
   }
 
+  private var recoveryLimit: Int {
+    (purpose == .dns || purpose == .previousDNS) ? 3 * 1024 * 1024 : 96 * 1024
+  }
+
   private func decode(_ url: URL) throws -> Data {
     try check(directory, type: .typeDirectory, mode: 0o700)
     try check(url, type: .typeRegular, mode: 0o600)
     guard let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize,
-      (1...(purpose == .login ? 16384 : 160 * 1024)).contains(size)
+      (1...(purpose == .login ? 16384 : 2 * recoveryLimit)).contains(size)
     else { throw Failure.invalid }
     let record = try JSONDecoder().decode(Record.self, from: Data(contentsOf: url))
     guard record.version == 1 else { throw Failure.invalid }
@@ -130,7 +134,7 @@ struct Vault {
 
   func save(_ clear: Data) throws {
     guard SecureEnclave.isAvailable else { throw Failure.unavailable }
-    guard (1...(purpose == .login ? 512 : 96 * 1024)).contains(clear.count) else {
+    guard (1...(purpose == .login ? 512 : recoveryLimit)).contains(clear.count) else {
       throw Failure.invalid
     }
     let enclave = try SecureEnclave.P256.KeyAgreement.PrivateKey()

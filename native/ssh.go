@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"golang.org/x/crypto/ssh"
+	"openwrt.home/native/dns"
 	"openwrt.home/tools"
 )
 
@@ -79,7 +80,7 @@ func (r Request) connect() (routerSession, Reply) {
 	if r.Op == "diagnose" {
 		timeout = 30 * time.Second
 	}
-	if r.Op == "service" || r.Op == "sqm" || r.Op == "telegram" || r.Op == "mobile" {
+	if r.Op == "dns" || r.Op == "service" || r.Op == "sqm" || r.Op == "telegram" || r.Op == "mobile" {
 		timeout = 120 * time.Second
 	}
 	conn.SetDeadline(time.Now().Add(timeout))
@@ -128,10 +129,17 @@ func (r Request) connect() (routerSession, Reply) {
 	return sshSession{ssh.NewClient(c, chans, requests)}, Reply{}
 }
 
-type boundedOutput struct{ bytes.Buffer }
+type boundedOutput struct {
+	bytes.Buffer
+	limit int
+}
+
+func outputFor(script string) boundedOutput {
+	return boundedOutput{limit: dns.OutputLimit(script)}
+}
 
 func (out *boundedOutput) Write(p []byte) (int, error) {
-	if out.Len()+len(p) > 262144 {
+	if out.Len()+len(p) > max(out.limit, 262144) {
 		return 0, errors.New("response too large")
 	}
 	return out.Buffer.Write(p)
@@ -143,12 +151,12 @@ func (client sshSession) exec(script string, input io.Reader) (string, error) {
 		return "", err
 	}
 	defer session.Close()
+	out := outputFor(script)
 	if input == nil {
 		input = strings.NewReader(script)
 		script = "sh -s"
 	}
 	session.Stdin = input
-	var out boundedOutput
 	session.Stdout = &out
 	if err = session.Run(script); err != nil {
 		return "", err

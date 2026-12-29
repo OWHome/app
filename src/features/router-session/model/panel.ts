@@ -13,7 +13,7 @@ import type { useService } from './useService.ts'
 const mac = z.string().regex(/^(?:[a-f0-9]{2}:){5}[a-f0-9]{2}$/)
 const status = z.strictObject({ action: z.literal('status') })
 const dns = z.union([
-  z.strictObject({ action: z.enum(['status', 'remove', 'restore']) }),
+  z.strictObject({ action: z.enum(['status', 'remove', 'restore', 'refresh']) }),
   z.strictObject({ action: z.literal('apply'), config: dnsConfig }),
 ])
 const serviceIntent = z.union([
@@ -65,7 +65,7 @@ export function panelAdapter(
           if (caller?.contributes.includes('menu.routes')) return sources.service(predict.parse(intent))
           switch (id) {
             case 'home.adblock':
-              return sources.dns(dns.parse(intent))
+              return { ...(await sources.dns(dns.parse(intent))), supportsSources: true }
             case 'home.sqm':
               return sources.sqm(sqm.parse(intent))
             case 'home.telegram':

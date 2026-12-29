@@ -1,13 +1,14 @@
 # A second independently authenticated SSH connection runs this step.
-locked
+confirm_trial() {
 [ "$(cat "$ctl/pending" 2>/dev/null || :)" = "$tx" ] || exit 36
+after=$(cat "$ctl/staged")
 identify && [ "$cfg" = "$instance" ] || exit 36
 [ "$(hash_file "$live")" = "$after" ] && [ "$(hash_file "$ctl/candidate")" = "$after" ] || exit 36
 [ "$(hash_file "$root/current")" = "$before" ] && [ "$(hash_file "$root/previous")" = "$previous" ] || exit 36
 if [ "$before" = none ]; then
  absent "$root" && absent "$link" || exit 36
 else
- owned && [ "$(hash_file "$root/boot")" = "$boot_hash" ] || exit 36
+ owned && known_boot || exit 36
 fi
 # Check the resolver of each managed generation before committing a DNS change.
 services_synced() {
@@ -53,6 +54,12 @@ else
   mv "$temp" "$root"
   ln -s "$root/boot" "$link" || { rm -f "$root/boot" "$root/current" "$root/owner"; rmdir "$root"; exit 36; }
  else
+  if [ "$(hash_file "$root/boot")" != "$boot_hash" ]; then
+   [ "$(hash_file "$ctl/watch")" = "$boot_hash" ] || exit 36
+   cp "$ctl/watch" "$root/.next"
+   chmod 700 "$root/.next"
+   mv -f "$root/.next" "$root/boot"
+  fi
   cp "$ctl/candidate" "$root/.next"
   cp "$root/current" "$root/.backup"
   [ "$(hash_file "$root/.next")" = "$after" ] && [ "$(hash_file "$root/.backup")" = "$before" ] || exit 36
@@ -63,6 +70,11 @@ else
 fi
 # Commit only after the new contents, renames and boot link are durable.
 sync
+if [ "$after" != none ]; then
+ if [ "$mode" != apply ] || regular "$ctl/fetched" || ! regular "$ctl/check" || [ "$before" = none ]; then record_check ok; fi
+ if [ "$mode" != daily ]; then start_scheduler; fi
+fi
 clear_trial
 printf '%s\n' committed >"$ctl/result"
 echo confirmed
+}

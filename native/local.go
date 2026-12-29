@@ -88,7 +88,7 @@ func (s localSession) exec(script string, input io.Reader) (string, error) {
 	cmd.WaitDelay = 2 * time.Second
 	cmd.Env = []string{"PATH=/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL=C"}
 	cmd.Stdin = input
-	var out boundedOutput
+	out := outputFor(script)
 	cmd.Stdout = &out
 	if err := cmd.Run(); err != nil {
 		return "", err

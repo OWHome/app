@@ -71,7 +71,7 @@ type Reply struct {
 func fail(code string) Reply { return Reply{Error: code} }
 
 func process(r io.Reader) Reply {
-	const limit = 1 << 20
+	const limit = 5 << 20
 	input, err := io.ReadAll(io.LimitReader(r, limit+1))
 	if err != nil || len(input) > limit {
 		return fail("invalid")
@@ -81,6 +81,9 @@ func process(r io.Reader) Reply {
 	decoder.DisallowUnknownFields()
 	var req Request
 	if decoder.Decode(&req) != nil || decoder.Decode(new(any)) != io.EOF {
+		return fail("invalid")
+	}
+	if len(input) > 1<<20 && (req.Op != "dns" || req.DNS == nil || req.DNS.Action != "recover") {
 		return fail("invalid")
 	}
 	return handle(req)

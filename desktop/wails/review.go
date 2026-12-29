@@ -21,8 +21,8 @@ func review(r native.Request, result native.Reply, action string, preserve bool)
 		if p.Action != action {
 			break
 		}
-		title := map[string]string{"apply": "Применить фильтр DNS?", "remove": "Удалить правила DNS и их копию с роутера?", "restore": "Восстановить предыдущие правила DNS?", "recover": "Восстановить DNS из копии на компьютере?"}[action]
-		return &r.DNS.Approval, p.Token, fmt.Sprintf("%s\nПравил · %d. Требуется %d КиБ. Перезапуск dnsmasq затронет всю сеть.", title, p.Count, p.Space) + backup + trial
+		title := map[string]string{"refresh": "Обновить базы DNS?", "apply": "Применить фильтр DNS?", "remove": "Удалить правила DNS и их копию с роутера?", "restore": "Восстановить предыдущие правила DNS?", "recover": "Восстановить DNS из копии на компьютере?"}[action]
+		return &r.DNS.Approval, p.Token, fmt.Sprintf("%s\nЛокальных правил · %d. %s Требуется %d КиБ. Перезапуск dnsmasq затронет всю сеть.", title, p.Count, p.Details, p.Space) + backup + trial
 	case result.MeterPlan != nil && r.Meter != nil:
 		p := result.MeterPlan
 		if p.Action != action {

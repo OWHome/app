@@ -16,9 +16,10 @@ import (
 	"openwrt.home/native/dns"
 	"openwrt.home/native/service"
 	"openwrt.home/plugins"
+	"openwrt.home/policy"
 )
 
-const maxBackup = 96 << 10
+const maxBackup = policy.MaxDNSConfig
 const stateMarker = "OpenWrt Home phone state v1\n"
 
 type backupCommand struct {

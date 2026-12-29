@@ -21,6 +21,13 @@ compatible() {
  [ "$(ubus call service list '{"name":"dnsmasq"}' | jsonfilter -e '@.dnsmasq.instances.*.running')" = true ] || return 1
  healthy
 }
+known_boot() {
+ # Exact SHA-256 of the 0.3.6 boot script. Upgrade only on confirmed apply.
+ case "$(hash_file "$root/boot")" in
+  "$boot_hash"|7665db6fe733a544bced8d589432cdd2c15b3ed871dd93024cf10fe2307049f6) return 0;;
+  *) return 1;;
+ esac
+}
 foreign() {
  # Treat variants of third-party filtering, resolver and route managers as
  # potential owners as well. Never start, stop or source their init scripts.
@@ -35,7 +42,7 @@ foreign() {
  if absent "$root"; then
   absent "$link" && absent "$live" || return 0
  else
-  owned && [ "$(hash_file "$root/boot")" = "$boot_hash" ] || return 0
+  owned && known_boot || return 0
   regular "$root/current" && [ "$(hash_file "$live")" = "$(hash_file "$root/current")" ] || return 0
   if ! absent "$root/previous"; then regular "$root/previous" || return 0; fi
   [ -z "$(ls -A "$root" | grep -Ev '^(owner|boot|current|previous)$' || :)" ] || return 0
@@ -61,6 +68,7 @@ report() {
  if private_dir "$ctl" && regular "$ctl/result"; then printf 'result\t%s\n' "$(cat "$ctl/result")"; fi
  if [ "$reason" = ok ]; then
   printf 'id\t%s\n' "$cfg"
+  if regular "$ctl/check"; then awk 'NF==2{print "checked\t"$1"\nissue\t"$2}' "$ctl/check"; fi
   if regular "$root/previous"; then printf 'previous\t%s\n' "$(hash_file "$root/previous")"; fi
   if regular "$root/current"; then printf 'current\t%s\n' "$(hash_file "$root/current")"; cat "$root/current"; fi
  fi

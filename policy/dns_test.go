@@ -2,6 +2,7 @@ package policy
 
 import (
 	"errors"
+	"fmt"
 	"reflect"
 	"strings"
 	"testing"
@@ -65,5 +66,20 @@ func TestDNSPlanGates(t *testing.T) {
 	test.Pending = true
 	if !errors.Is(test.Check(32768), ErrPending) {
 		t.Fatal("uncertain previous write")
+	}
+}
+
+func TestDNSLargeLocalLists(t *testing.T) {
+	c := DNS{Auto: true}
+	for i := 0; i < 6000; i++ {
+		c.Feed = append(c.Feed, fmt.Sprintf("ads%d.example.net", i))
+	}
+	c.Personal = append(c.Personal, c.Feed[:600]...)
+	p, e := CompileDNS(c)
+	if e != nil || p.Count != 6000 || len(p.Text) <= 96<<10 {
+		t.Fatal(e, p.Count)
+	}
+	if _, e = ReadDNS(p.Text); e != nil {
+		t.Fatal(e)
 	}
 }

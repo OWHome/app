@@ -19,7 +19,31 @@ var (
 	ErrUnsupported = errors.New("unsupportedDNS")
 )
 
+// These bounds protect the desktop/phone transport. Router capacity is checked
+// separately against the generated file, /tmp, overlay and MemAvailable.
+const MaxDNSInput = 512 << 10
+const MaxDNSConfig = 3 << 20
+
+type Sources struct {
+	Mobile  bool `json:"mobile"`
+	Russian bool `json:"russian"`
+	Shadow  bool `json:"shadow"`
+	Daily   bool `json:"daily"`
+}
+
+func (s *Sources) Enabled() bool { return s != nil && (s.Mobile || s.Russian || s.Shadow) }
+func (s Sources) Flags() string {
+	flags := []byte("0000")
+	for i, on := range []bool{s.Mobile, s.Russian, s.Shadow, s.Daily} {
+		if on {
+			flags[i] = '1'
+		}
+	}
+	return string(flags)
+}
+
 type DNS struct {
+	Sources  *Sources `json:"sources,omitempty"`
 	Auto     bool     `json:"auto"`
 	Personal []string `json:"personal"`
 	Feed     []string `json:"feed"`
@@ -78,13 +102,22 @@ func domains(input []string, limit int) ([]string, error) {
 
 func CompileDNS(c DNS) (Plan, error) {
 	var err error
-	c.Personal, err = domains(c.Personal, 512)
+	c.Personal, err = domains(c.Personal, MaxDNSInput/6)
 	if err != nil {
 		return Plan{}, err
 	}
-	c.Feed, err = domains(c.Feed, 4096)
+	c.Feed, err = domains(c.Feed, MaxDNSInput/6)
 	if err != nil {
 		return Plan{}, err
+	}
+	size := 0
+	for _, list := range [][]string{c.Personal, c.Feed} {
+		for _, name := range list {
+			size += len(name) + 3
+		}
+	}
+	if size > MaxDNSInput {
+		return Plan{}, ErrDomain
 	}
 	active := slices.Clone(c.Personal)
 	if c.Auto {
@@ -94,6 +127,9 @@ func CompileDNS(c DNS) (Plan, error) {
 	active = slices.Compact(active)
 	var out strings.Builder
 	fmt.Fprintf(&out, "# OpenWrt Home DNS v1\n# automatic %t\n", c.Auto)
+	if c.Sources != nil {
+		fmt.Fprintf(&out, "# sources %s\n", c.Sources.Flags())
+	}
 	for _, domain := range c.Personal {
 		fmt.Fprintf(&out, "# personal %s\n", domain)
 	}
@@ -106,7 +142,7 @@ func CompileDNS(c DNS) (Plan, error) {
 	for _, domain := range active {
 		fmt.Fprintf(&out, "local=/%s/\n", domain)
 	}
-	if out.Len() > 96*1024 {
+	if out.Len() > MaxDNSConfig {
 		return Plan{}, ErrDomain
 	}
 	text := out.String()
@@ -117,6 +153,9 @@ func Digest(text string) string { return fmt.Sprintf("%x", sha256.Sum256([]byte(
 func ReadDNS(text string) (Plan, error) {
 	c := DNS{}
 	for _, line := range strings.Split(text, "\n") {
+		if flags, ok := strings.CutPrefix(line, "# sources "); ok && len(flags) == 4 {
+			c.Sources = &Sources{Mobile: flags[0] == '1', Russian: flags[1] == '1', Shadow: flags[2] == '1', Daily: flags[3] == '1'}
+		}
 		if line == "# automatic true" {
 			c.Auto = true
 		}

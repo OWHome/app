@@ -15,7 +15,21 @@ import (
 )
 
 //go:embed boot.sh
-var boot string
+var template string
+
+//go:embed sources.sh
+var sources string
+
+//go:embed adguard.awk
+var parser string
+
+// The same audited transaction is used by SSH and the detached daily task.
+var boot = strings.NewReplacer(
+	"# OWH_INSPECT", inspect,
+	"# OWH_SOURCES", strings.Replace(sources, "# OWH_PARSER", parser, 1),
+	"# OWH_STAGE", stage,
+	"# OWH_CONFIRM", confirm,
+).Replace(template)
 
 //go:embed inspect.sh
 var inspect string
@@ -37,6 +51,10 @@ type Request struct {
 	Approval string     `json:"approval,omitempty"`
 }
 type Status struct {
+	Lists                       []List `json:"lists,omitempty"`
+	Checked                     int64  `json:"checked,omitempty"`
+	Issue                       string `json:"issue,omitempty"`
+	base                        string
 	Installed                   bool       `json:"installed"`
 	Backup                      bool       `json:"backup"`
 	Reason                      string     `json:"reason,omitempty"`
@@ -50,6 +68,7 @@ type Status struct {
 	instance, current, previous string
 }
 type Proposal struct {
+	Details             string `json:"details"`
 	Action              string `json:"action"`
 	Count               int    `json:"count"`
 	Space               int    `json:"space"`
@@ -57,10 +76,18 @@ type Proposal struct {
 	text, after, header string
 }
 
-func preamble() string { return boot + "\nboot_hash=" + policy.Digest(boot) + "\n" + inspect + "\n" }
+func preamble() string { return boot + "\nboot_hash=" + policy.Digest(boot) + "\n" }
 func Inspect() string  { return preamble() + "report\n" }
 func Backup() string {
 	return boot + "\nowned && regular \"$root/previous\" || exit 36\ncat \"$root/previous\"\n"
+}
+
+// Keep larger responses restricted to the two read-only generation exports.
+func OutputLimit(script string) int {
+	if script == Inspect() || script == Backup() {
+		return 9 << 20
+	}
+	return 256 << 10
 }
 func Parse(raw string) (Status, error) {
 	reject := func() (Status, error) { return Status{}, policy.ErrConflict }
@@ -109,13 +136,23 @@ func Parse(raw string) (Status, error) {
 		s.Backup = true
 	}
 	if found {
-		p, err := policy.ReadDNS("# OpenWrt Home DNS v1\n" + body)
-		if err != nil || p.Hash != fields["current"] {
+		text := "# OpenWrt Home DNS v1\n" + body
+		p, lists, count, err := snapshot(text)
+		if err != nil || policy.Digest(text) != fields["current"] {
 			return reject()
 		}
 		s.Config = p.Config
-		s.Count = p.Count
-		s.current = p.Hash
+		s.Count = count
+		s.Lists = lists
+		s.base = p.Hash
+		s.current = fields["current"]
+		if len(lists) > 0 {
+			s.Checked, _ = strconv.ParseInt(fields["checked"], 10, 64)
+			switch fields["issue"] {
+			case "space", "network", "invalid", "verify", "vpn":
+				s.Issue = fields["issue"]
+			}
+		}
 		s.Installed = true
 	} else if fields["current"] != "" || s.Backup {
 		return reject()
@@ -133,11 +170,19 @@ func (s Status) Prepare(r Request, backup func() (string, error)) (Proposal, err
 	var err error
 	switch r.Action {
 	case "recover":
-		if len(r.Saved) > 96*1024 {
+		if len(r.Saved) > policy.MaxDNSConfig {
 			return p, policy.ErrConflict
 		}
 		next, err = policy.ReadDNS(string(r.Saved))
+	case "refresh":
+		if len(enabled(s.Config)) == 0 {
+			return p, policy.ErrUnsupported
+		}
+		next, err = policy.CompileDNS(s.Config)
 	case "apply":
+		if r.Config.Sources == nil && s.Config.Sources != nil {
+			r.Config.Sources = s.Config.Sources
+		}
 		next, err = policy.CompileDNS(r.Config)
 	case "restore":
 		if !s.Backup || backup == nil {
@@ -148,7 +193,7 @@ func (s Status) Prepare(r Request, backup func() (string, error)) (Proposal, err
 		if err != nil || policy.Digest(text) != s.previous {
 			return p, policy.ErrConflict
 		}
-		next, err = policy.ReadDNS(text)
+		next, _, _, err = snapshot(text)
 	case "remove":
 		next.Hash = "none"
 	default:
@@ -157,17 +202,31 @@ func (s Status) Prepare(r Request, backup func() (string, error)) (Proposal, err
 	if err != nil {
 		return p, err
 	}
-	if next.Hash == s.current {
+	if (next.Hash == s.current || next.Hash == s.base) && r.Action != "refresh" && r.Action != "restore" {
 		return p, ErrUnchanged
 	}
 	if err = s.preflight.Check(len(next.Text)); err != nil {
 		return p, err
 	}
-	p.Space = 512 + (len(next.Text)+1023)/1024*3
+	p.Space, err = s.capacity(next)
+	if err != nil {
+		return p, err
+	}
+	if ids := enabled(next.Config); len(ids) > 0 {
+		names := map[string]string{"mobile": "AdGuard Mobile", "russian": "AdGuard Russian", "shadow": "ShadowWhisperer Ads"}
+		for i, id := range ids {
+			ids[i] = names[id]
+		}
+		p.Details = "Базы на роутере · " + strings.Join(ids, ", ") + "."
+		if next.Config.Sources.Daily {
+			p.Details += " Обновлять раз в сутки."
+		}
+	}
 	p.Count = next.Count
 	p.text = next.Text
 	p.after = next.Hash
 	p.header = fmt.Sprintf("instance=%s\nbefore=%s\nprevious=%s\nafter=%s\nrequired=%d\n", s.instance, s.current, s.previous, next.Hash, p.Space)
+	p.header += "mode=" + r.Action + "\n"
 	p.Token = policy.Digest(r.Action + "\n" + p.header + policy.Digest(boot))
 	return p, nil
 }
@@ -179,10 +238,12 @@ func (p Proposal) Scripts() (string, string) {
 	if p.after != "none" {
 		files += "cat >\"$ctl/candidate\" <<'OWH_DNS_END'\n" + p.text + "OWH_DNS_END\n"
 	}
-	return header + strings.Replace(stage, "# OWH_GENERATED_FILES", files, 1), header + confirm
+	return header + "locked\nprepare_trial\n" + files + "start_trial\n", header + "locked\nconfirm_trial\n"
 }
 
-func (p Proposal) Matches(s Status) bool { return s.Reason == "" && s.current == p.after }
+func (p Proposal) Matches(s Status) bool {
+	return s.Reason == "" && (s.base == p.after || s.current == p.after)
+}
 
 func (s Status) Export() ([]byte, error) {
 	if !s.Installed || s.Reason != "" {

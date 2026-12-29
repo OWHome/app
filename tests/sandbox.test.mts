@@ -46,7 +46,21 @@ test('a panel cannot borrow another installed module or supply hidden intent fie
     {} as ReturnType<typeof useService>,
   )('home.adblock')
   const call = (intent: unknown, method = 'host') => panel.dispatch({ method, id: 1, intent })
-  assert.deepEqual(await call({ action: 'status' }), { ok: true })
+  assert.deepEqual(await call({ action: 'status' }), { ok: true, supportsSources: true })
+  await call({ action: 'refresh' })
+  const config = {
+    auto: true,
+    personal: [],
+    feed: [],
+    sources: { mobile: true, russian: false, shadow: true, daily: true },
+  }
+  await call({ action: 'apply', config })
+  await assert.rejects(
+    call({
+      action: 'apply',
+      config: { ...config, sources: { ...config.sources, url: 'https://example.com' } },
+    }),
+  )
   await assert.rejects(call({ action: 'status', approval: 'forged' }))
   await assert.rejects(call({ action: 'start' }, 'request'))
   s.extensions.value.installed[0].active = false

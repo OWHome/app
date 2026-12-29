@@ -52,11 +52,12 @@ restart_dns() {
  /etc/init.d/dnsmasq restart </dev/null >/dev/null 2>&1 9>&-
 }
 clear_trial() {
- rm -f "$ctl/pending" "$ctl/candidate" "$ctl/armed" "$ctl/staged" "$ctl/ping" "$ctl/watch"
+ rm -f "$ctl/fetched" "$ctl/pending" "$ctl/candidate" "$ctl/armed" "$ctl/staged" "$ctl/ping" "$ctl/watch"
 }
 # Only named files owned by this version are removed. A foreign file is never swept.
 uninstall() {
  owned || return 1
+ rm -f "$ctl/check"
  rm -f "$link" "$root/current" "$root/previous" "$root/boot" "$root/owner" "$root/.next" "$root/.backup"
  rmdir "$root"
 }
@@ -71,6 +72,10 @@ rollback() {
  if owned && absent "$root/current"; then uninstall; fi
  printf '%s\n' reverted >"$ctl/result"
 }
+# OWH_INSPECT
+# OWH_SOURCES
+# OWH_STAGE
+# OWH_CONFIRM
 case "${1:-}" in
  boot|start)
   owned && identify || exit 1
@@ -80,7 +85,19 @@ case "${1:-}" in
   if absent "$dir"; then mkdir -m 755 "$dir"; fi
   dnsmasq --test -C "$root/current" >/dev/null 2>&1
   place "$root/current"
+  start_scheduler
   exit 0;;
+ schedule)
+  private_dir "$ctl" || exit 1
+  exec 8>"$ctl/scheduler.lock"
+  flock -n 8 || exit 0
+  generation=$(hash_file "$root/boot")
+  while owned && regular "$root/current" && scheduled && [ "$(hash_file "$root/boot")" = "$generation" ]; do
+   if due; then sh "$root/boot" daily 8>&- || record_check verify; fi
+   sleep 300
+  done
+  exit 0;;
+ daily) daily; exit 0;;
  watch)
   private_dir "$ctl" || exit 1
   printf '%s\n' "$2" >"$ctl/armed"

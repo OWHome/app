@@ -129,7 +129,7 @@ func (c dashboardCommand) request() (native.Request, string, error) {
 		return r, "status", nil
 	case "dns":
 		t := c.DNS
-		if t != nil && t.Approval == "" && len(t.Saved) == 0 && slices.Contains([]string{"status", "apply", "restore", "remove"}, t.Action) {
+		if t != nil && t.Approval == "" && len(t.Saved) == 0 && slices.Contains([]string{"status", "apply", "restore", "remove", "refresh"}, t.Action) {
 			r.DNS = t
 			return r, t.Action, nil
 		}
@@ -218,7 +218,7 @@ func dashboardOffer(req *native.Request, r native.Reply) string {
 	switch {
 	case r.Plan != nil && req.DNS != nil:
 		req.DNS.Approval = r.Plan.Token
-		return "Правила DNS · " + translateAction(r.Plan.Action) + ". Записей после изменения · " + strconv.Itoa(r.Plan.Count) + "."
+		return "Правила DNS · " + translateAction(r.Plan.Action) + ". Локальных правил · " + strconv.Itoa(r.Plan.Count) + ". " + r.Plan.Details
 	case r.ServicePlan != nil && req.Service != nil:
 		p := r.ServicePlan
 		var extra []string
@@ -298,6 +298,8 @@ func dashboardOffer(req *native.Request, r native.Reply) string {
 
 func translateAction(action string) string {
 	switch action {
+	case "refresh":
+		return "обновить базы"
 	case "apply", "routes":
 		return "применить изменения"
 	case "restore", "recover":

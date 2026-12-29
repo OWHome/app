@@ -23,6 +23,7 @@ private struct DNSCommand: Encodable {
   struct Config: Encodable {
     let auto: Bool
     let personal, feed: [String]
+    let sources: [String: Bool]?
   }
   let action: String
   var config: Config?
@@ -32,6 +33,7 @@ private struct DNSCommand: Encodable {
 private struct DNSPlan: Decodable {
   let token, action: String
   let count, space: Int
+  let details: String
 }
 
 private struct MeterCommand: Encodable {
@@ -585,7 +587,7 @@ final class RouterBridge: NSObject, WKScriptMessageHandlerWithReply {
     -> [String: Any]
   {
     guard let action = body["action"] as? String,
-      ["status", "apply", "restore", "remove"].contains(action)
+      ["status", "apply", "restore", "remove", "refresh"].contains(action)
         || (action == "recover" && saved != nil)
     else { return ["error": "denied"] }
     var request = session
@@ -594,10 +596,11 @@ final class RouterBridge: NSObject, WKScriptMessageHandlerWithReply {
     if action == "apply" {
       guard let fields = body["config"] as? [String: Any], let auto = fields["auto"] as? Bool,
         let personal = fields["personal"] as? [String], let feed = fields["feed"] as? [String],
-        personal.count <= 512, feed.count <= 4096,
-        (personal + feed).reduce(0, { $0 + $1.utf8.count }) <= 98304
+        (personal + feed).reduce(0, { $0 + $1.utf8.count + 3 }) <= 512 * 1024,
+        fields["sources"] == nil || fields["sources"] is [String: Bool]
       else { return ["error": "domain"] }
-      request.dns?.config = DNSCommand.Config(auto: auto, personal: personal, feed: feed)
+      request.dns?.config = DNSCommand.Config(
+        auto: auto, personal: personal, feed: feed, sources: fields["sources"] as? [String: Bool])
     }
     var response = await RouterHelper.call(request)
     if let plan = response.plan {
@@ -612,7 +615,7 @@ final class RouterBridge: NSObject, WKScriptMessageHandlerWithReply {
       var operation =
         action == "remove"
         ? "Будут удалены правила, копия и автозапуск OWHome."
-        : "Правил · \(plan.count). Нужно не менее \(plan.space) КиБ свободного места с запасом. Сохраним предыдущее состояние."
+        : "Локальных правил · \(plan.count). \(plan.details) Нужно не менее \(plan.space) КиБ свободного места с запасом. Сохраним предыдущее состояние."
       if action == "recover" { alert.messageText = "Вернуть правила DNS с этого Mac?" }
       if response.secureCopy != nil && !preserveSource {
         operation +=
