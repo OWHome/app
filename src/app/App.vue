@@ -474,6 +474,7 @@ onUnmounted(() => {
     v-else-if="current.kind !== 'welcome'"
     :key="current.kind + String(hidden)"
     class="mx-auto max-w-[1580px] lg:grid lg:grid-cols-[208px_minmax(0,1fr)]"
+    :class="{ 'md:max-lg:flex md:max-lg:min-h-dvh md:max-lg:flex-col': tab === 'Обзор' }"
   >
     <header
       class="sticky top-0 z-20 border-b border-default bg-default/95 backdrop-blur-xl lg:z-auto lg:h-dvh lg:overflow-auto lg:border-r lg:border-b-0"
@@ -542,6 +543,7 @@ onUnmounted(() => {
 
     <main
       class="mx-auto w-full min-w-0 max-w-[1240px] px-4 pt-6 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-6 lg:pt-5 lg:pb-5"
+      :class="{ 'md:flex md:flex-1 md:flex-col': tab === 'Обзор' }"
     >
       <div class="mb-4 flex flex-wrap items-center gap-3">
         <h1 class="mr-auto min-w-0 text-[25px] tracking-[-0.035em] wrap-anywhere">
@@ -603,7 +605,7 @@ onUnmounted(() => {
       <p v-if="extensionIssue" role="alert" class="mb-4 rounded-xl bg-warning/10 p-4 text-sm">
         {{ extensionIssue }}
       </p>
-      <div v-if="tab === 'Обзор'" class="grid min-w-0 grid-cols-1 gap-3.5">
+      <div v-if="tab === 'Обзор'" class="flex min-w-0 flex-1 flex-col gap-3.5">
         <OverviewHeader
           :data="data"
           :source="current.kind"
@@ -631,55 +633,57 @@ onUnmounted(() => {
           }}
           · Диагностика <ChevronRight class="ml-auto" :size="16" />
         </button>
-        <div class="grid min-w-0 gap-3.5 md:grid-cols-[minmax(0,1fr)_minmax(195px,26%)]">
+        <div class="grid min-w-0 flex-1 gap-3.5 md:grid-cols-[minmax(0,1fr)_minmax(250px,26%)]">
           <TrafficChart
             :samples="data.samples"
             :live="isDemo || !!live"
             :counters="live?.data.counters"
           />
-          <button
-            v-if="totals || live"
-            class="panel flex min-w-0 flex-col gap-3 text-left transition hover:border-brand"
-            @click="navigate('Трафик')"
-          >
-            <span
-              class="headline flex w-full items-center justify-between font-extrabold text-highlighted"
-              >Трафик <ChevronRight class="text-muted" :size="16"
-            /></span>
-            <span
-              v-if="totals"
-              class="grid w-full flex-1 grid-cols-2 divide-x divide-default md:grid-cols-1 md:divide-x-0 md:divide-y"
+          <div class="grid min-w-0 gap-3.5 sm:max-md:grid-cols-2">
+            <button
+              v-if="totals || live"
+              class="panel flex min-w-0 flex-col gap-3 text-left sm:max-md:col-span-2 transition hover:border-brand"
+              @click="navigate('Трафик')"
             >
               <span
-                v-for="row in totals"
-                :key="row.period"
-                class="flex flex-col justify-center gap-1 even:pl-3 md:even:pl-0"
+                class="headline flex w-full items-center justify-between font-extrabold text-highlighted"
+                >Трафик <ChevronRight class="text-muted" :size="16"
+              /></span>
+              <span
+                v-if="totals"
+                class="grid w-full flex-1 grid-cols-2 divide-x divide-default md:grid-cols-1 md:divide-x-0 md:divide-y"
               >
-                <span class="sub">{{ row.period }}</span>
-                <strong class="text-xl tracking-tight text-highlighted tabular-nums xl:text-2xl">{{
-                  volume(row.down + row.up)
-                }}</strong>
+                <span
+                  v-for="row in totals"
+                  :key="row.period"
+                  class="flex flex-col justify-center gap-1 even:pl-3 md:odd:pb-3 md:even:pt-3 md:even:pl-0"
+                >
+                  <span class="sub">{{ row.period }}</span>
+                  <strong class="text-xl tracking-tight text-highlighted tabular-nums xl:text-2xl">{{
+                    volume(row.down + row.up)
+                  }}</strong>
+                </span>
               </span>
-            </span>
-            <span v-else class="sub">{{
-              live?.data.meter.state === 'off'
-                ? 'Настрой учёт за день и месяц на роутере.'
-                : 'Сводка недоступна. Проверь счётчики.'
-            }}</span>
-          </button>
-          <div v-else class="panel space-y-4">
-            <h2 class="headline">Ресурсы</h2>
-            <Resources :data="data" />
+              <span v-else class="sub">{{
+                live?.data.meter.state === 'off'
+                  ? 'Настрой учёт за день и месяц на роутере.'
+                  : 'Сводка недоступна. Проверь счётчики.'
+              }}</span>
+            </button>
+            <div v-else class="panel space-y-4 sm:max-md:col-span-2">
+              <h2 class="headline">Ресурсы</h2>
+              <Resources :data="data" />
+            </div>
+            <NetworkPulse
+              :data="data"
+              :offline="!!issue"
+              :demo="isDemo"
+              :snapshot="current.kind === 'snapshot'"
+              :latency="latency"
+              @open="navigate"
+            />
           </div>
         </div>
-        <NetworkPulse
-          :data="data"
-          :offline="!!issue"
-          :demo="isDemo"
-          :snapshot="current.kind === 'snapshot'"
-          :latency="latency"
-          @open="navigate"
-        />
         <MetricCards v-if="live && extensions" :view="extensions" :data="data" />
       </div>
       <div v-else-if="tab === 'Устройства'" class="grid gap-3.5">
