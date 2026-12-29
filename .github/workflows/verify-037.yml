@@ -1,0 +1,97 @@
+name: Verify and sign previously built OWHome 0.3.7 packages
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/verify-037.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dispatch:
+    if: github.event_name == 'push' && github.event.before == '03be01fe409af8e34ba814f32898cb2689fd0c6f' && github.event.head_commit.message == 'Check and sign OWHome 0.3.7 artifacts'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Run verification from the release check tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST repos/OWHome/app/git/refs -f ref=refs/tags/v0.3.7-check -f sha="$GITHUB_SHA"
+          gh workflow run verify-037.yml --repo OWHome/app --ref v0.3.7-check
+  verify:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/tags/v0.3.7-check'
+    runs-on: macos-26
+    environment: macos-release
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    env:
+      VERSION: 0.3.7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/tags/v0.3.7
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check release tag, version, ancestry and build provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "0bbdf7753215c9a5d9a49ba6e761fbae56a57eee"
+          test "$(node -p 'require("./package.json").version')" = "$VERSION"
+          git merge-base --is-ancestor HEAD origin/main
+          test "$(git diff --name-only 82d5cd4b10ab815ff41a2d3d7b7a2516c6464765 HEAD)" = .github/workflows/macos-release.yml
+          test "$(gh api repos/OWHome/app/actions/runs/52442376871 --jq .head_sha)" = 82d5cd4b10ab815ff41a2d3d7b7a2516c6464765
+          test "$(gh api repos/OWHome/app/actions/runs/52442376871/jobs --jq '[.jobs[]|select(.conclusion=="success")]|length')" = 4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52442376871
+          artifact-ids: '18111537495,18111303096,18111333909,18111234707'
+          path: release
+          merge-multiple: true
+      - name: Verify the four packages and prepare Sparkle
+        shell: bash
+        run: |
+          cd release
+          for package in "OpenWrt-Home-$VERSION-arm64.dmg" "OpenWrt-Home-$VERSION-x86_64.dmg" "OWHome-$VERSION-windows-x64.exe" "owhome_${VERSION}_amd64.deb"; do
+            test -s "$package"
+            shasum -a 256 -c "$package.sha256"
+          done
+          for image in *.dmg; do hdiutil verify -quiet "$image"; done
+          cd ..
+          bash desktop/macos/sparkle.sh "$RUNNER_TEMP/sparkle"
+      - name: Sign both Mac updates
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        shell: bash
+        run: |
+          : "${SPARKLE_PRIVATE_KEY:?Missing macos-release signing key}"
+          for image in release/*.dmg; do
+            printf '%s\n' "$SPARKLE_PRIVATE_KEY" |
+              "$RUNNER_TEMP/sparkle/bin/sign_update" --ed-key-file - -p "$image" > "$image.sig"
+          done
+      - name: Verify both update signatures
+        run: |
+          for image in release/*.dmg; do
+            swift desktop/macos/verify.swift desktop/macos/update-public-key.txt "$image"
+          done
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          tag=v0.3.7
+          test "$(gh api repos/OWHome/app/git/ref/tags/v0.3.7 --jq .object.sha)" = "$(git rev-parse HEAD)"
+          options=(--verify-tag --notes-file "docs/releases/$tag.md")
+          assets=()
+          for image in "release/OpenWrt-Home-$VERSION-arm64.dmg" "release/OpenWrt-Home-$VERSION-x86_64.dmg"; do
+            assets+=("$image" "$image.sig" "$image.sha256")
+          done
+          for package in "release/OWHome-$VERSION-windows-x64.exe" "release/owhome_${VERSION}_amd64.deb"; do
+            assets+=("$package" "$package.sha256")
+          done
+          gh release create "$tag" "${options[@]}" --title "OWHome ${tag#v}" "${assets[@]}"
