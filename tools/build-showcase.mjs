@@ -9,7 +9,7 @@ await build({
   mode: 'showcase',
   base: '/preview/',
   build: {
-    outDir: 'site/public/preview',
+    outDir: 'dist/preview',
     emptyOutDir: true,
     rolldownOptions: { input: root + 'tools/showcase.html' },
   },
