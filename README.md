@@ -1,6 +1,6 @@
 # OWHome
 
-[Скачать 0.3.8](#ru-download) · [Downloads](#en-download) · [Сборка из исходников](#ru-build) · [Расширения](https://github.com/OWHome/modules) · [Совместимость](#ru-support)
+[Скачать 0.3.9](#ru-download) · [Downloads](#en-download) · [Сборка из исходников](#ru-build) · [Расширения](https://github.com/OWHome/modules) · [Совместимость](#ru-support)
 
 [🇷🇺 Русский](#ru) · [🇬🇧 English](#en)
 
@@ -12,16 +12,16 @@
 
 <a id="ru-download"></a>
 
-### [Скачать OWHome 0.3.8](https://github.com/OWHome/app/releases/tag/v0.3.8)
+### [Скачать OWHome 0.3.9](https://github.com/OWHome/app/releases/tag/v0.3.9)
 
-[Что нового в 0.3.8 и как проверить аппаратный учёт WAN](docs/releases/v0.3.8.md)
+[Что нового в 0.3.9](docs/releases/v0.3.9.md) · [Как проверить аппаратный учёт WAN](docs/releases/v0.3.8.md)
 
 | Платформа | Требования | Скачать | Проверить |
 | --- | --- | --- | --- |
-| Mac · Apple Silicon | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-arm64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-arm64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-arm64.dmg.sig) |
-| Mac · Intel | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-x86_64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-x86_64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-x86_64.dmg.sig) |
-| Windows x64 | Windows 10 или 11, WebView2 | [EXE](https://github.com/OWHome/app/releases/download/v0.3.8/OWHome-0.3.8-windows-x64.exe) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.8/OWHome-0.3.8-windows-x64.exe.sha256) |
-| Linux x64 | Ubuntu 24.04 | [DEB](https://github.com/OWHome/app/releases/download/v0.3.8/owhome_0.3.8_amd64.deb) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.8/owhome_0.3.8_amd64.deb.sha256) |
+| Mac · Apple Silicon | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.9/OpenWrt-Home-0.3.9-arm64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.9/OpenWrt-Home-0.3.9-arm64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.9/OpenWrt-Home-0.3.9-arm64.dmg.sig) |
+| Mac · Intel | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.9/OpenWrt-Home-0.3.9-x86_64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.9/OpenWrt-Home-0.3.9-x86_64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.9/OpenWrt-Home-0.3.9-x86_64.dmg.sig) |
+| Windows x64 | Windows 10 или 11, WebView2 | [EXE](https://github.com/OWHome/app/releases/download/v0.3.9/OWHome-0.3.9-windows-x64.exe) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.9/OWHome-0.3.9-windows-x64.exe.sha256) |
+| Linux x64 | Ubuntu 24.04 | [DEB](https://github.com/OWHome/app/releases/download/v0.3.9/owhome_0.3.9_amd64.deb) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.9/owhome_0.3.9_amd64.deb.sha256) |
 
 На Mac открой меню Apple → «Об этом Mac». Для чипов Apple серии M выбери Apple Silicon. Для процессора Intel нужен образ x86-64. Обе сборки подписаны локально и не проходили нотариализацию Apple.
 
@@ -69,7 +69,7 @@ Windows и Linux доступны как предварительные верс
 - **Ubuntu.** Скачай DEB и его файл SHA-256 в одну папку. Выполни в ней команды ниже, затем открой OWHome из меню приложений или командой `owhome` без sudo.
 
 ```sh
-sha256sum -c owhome_0.3.8_amd64.deb.sha256 && sudo apt install ./owhome_0.3.8_amd64.deb
+sha256sum -c owhome_0.3.9_amd64.deb.sha256 && sudo apt install ./owhome_0.3.9_amd64.deb
 ```
 
 **Первое подключение**
@@ -323,16 +323,16 @@ pnpm preview
 
 <a id="en-download"></a>
 
-### [Download OWHome 0.3.8](https://github.com/OWHome/app/releases/tag/v0.3.8)
+### [Download OWHome 0.3.9](https://github.com/OWHome/app/releases/tag/v0.3.9)
 
-[Hardware WAN accounting in 0.3.8 and how to check your counters](docs/releases/v0.3.8.md) (in Russian)
+[What's new in 0.3.9](docs/releases/v0.3.9.md) · [How to check hardware WAN counters](docs/releases/v0.3.8.md) (both in Russian)
 
 | Platform | Requirements | Download | Verify |
 | --- | --- | --- | --- |
-| Mac · Apple Silicon | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-arm64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-arm64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-arm64.dmg.sig) |
-| Mac · Intel | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-x86_64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-x86_64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-x86_64.dmg.sig) |
-| Windows x64 | Windows 10 or 11, WebView2 | [EXE](https://github.com/OWHome/app/releases/download/v0.3.8/OWHome-0.3.8-windows-x64.exe) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.8/OWHome-0.3.8-windows-x64.exe.sha256) |
-| Linux x64 | Ubuntu 24.04 | [DEB](https://github.com/OWHome/app/releases/download/v0.3.8/owhome_0.3.8_amd64.deb) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.8/owhome_0.3.8_amd64.deb.sha256) |
+| Mac · Apple Silicon | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.9/OpenWrt-Home-0.3.9-arm64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.9/OpenWrt-Home-0.3.9-arm64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.9/OpenWrt-Home-0.3.9-arm64.dmg.sig) |
+| Mac · Intel | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.9/OpenWrt-Home-0.3.9-x86_64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.9/OpenWrt-Home-0.3.9-x86_64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.9/OpenWrt-Home-0.3.9-x86_64.dmg.sig) |
+| Windows x64 | Windows 10 or 11, WebView2 | [EXE](https://github.com/OWHome/app/releases/download/v0.3.9/OWHome-0.3.9-windows-x64.exe) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.9/OWHome-0.3.9-windows-x64.exe.sha256) |
+| Linux x64 | Ubuntu 24.04 | [DEB](https://github.com/OWHome/app/releases/download/v0.3.9/owhome_0.3.9_amd64.deb) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.9/owhome_0.3.9_amd64.deb.sha256) |
 
 On a Mac, open the Apple menu → About This Mac. For an Apple M-series chip, choose Apple Silicon. For an Intel processor, choose the x86-64 image. Both Mac builds are ad hoc signed and have not been notarized by Apple.
 
@@ -371,7 +371,7 @@ Choose the [build for your computer](#en-download). All builds include an SSH cl
 - **Ubuntu.** Save the DEB and its SHA-256 file in the same folder and run the commands below from that folder. Launch OWHome from the desktop menu or run `owhome` as your regular user.
 
 ```sh
-sha256sum -c owhome_0.3.8_amd64.deb.sha256 && sudo apt install ./owhome_0.3.8_amd64.deb
+sha256sum -c owhome_0.3.9_amd64.deb.sha256 && sudo apt install ./owhome_0.3.9_amd64.deb
 ```
 
 **First connection**
