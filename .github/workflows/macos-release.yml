@@ -3,10 +3,12 @@ name: macOS release
 on:
   push:
     tags: ['v*.*.*']
-    branches: [main]
-    paths: [docs/releases/v0.3.7.md]
   workflow_dispatch:
     inputs:
+      publish_tag:
+        description: Publish all platforms from a version tag
+        type: boolean
+        default: false
       architecture:
         description: Mac architecture for the test build
         type: choice
@@ -22,14 +24,12 @@ concurrency:
 
 jobs:
   build:
-    if: >-
-      github.event_name == 'workflow_dispatch' || (!github.event.deleted &&
-      (github.ref_type == 'tag' || github.event.head_commit.message == 'Release OWHome v0.3.7 on current macOS runners'))
+    if: github.event_name == 'workflow_dispatch' || !github.event.deleted
     name: Build and verify DMG
     strategy:
       fail-fast: false
       matrix:
-        architecture: ${{ fromJSON(github.event_name == 'push' && '["arm64","x86_64"]' || format('["{0}"]', inputs.architecture)) }}
+        architecture: ${{ fromJSON((github.event_name == 'push' || inputs.publish_tag) && '["arm64","x86_64"]' || format('["{0}"]', inputs.architecture)) }}
     runs-on: macos-latest
     env:
       MAC_ARCH: ${{ matrix.architecture }}
@@ -55,9 +55,9 @@ jobs:
         run: |
           version=$(node -p 'require("./package.json").version')
           [[ "$version" =~ ^[0-9]{1,6}\.[0-9]{1,6}\.[0-9]{1,6}$ ]]
-          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push || "${{ inputs.publish_tag }}" == true ]]; then
+            [[ "$GITHUB_REF_TYPE" == tag ]]
             case "$GITHUB_REF_NAME" in
-              main) [[ "$version" == 0.3.7 ]] ;;
               "v$version"|"v$version-check") ;;
               *) echo "Tag does not match package.json" >&2; exit 1 ;;
             esac
@@ -91,22 +91,16 @@ jobs:
           retention-days: 7
 
   windows:
-    if: >-
-      github.event_name == 'push' && !github.event.deleted &&
-      (github.ref_type == 'tag' || github.event.head_commit.message == 'Release OWHome v0.3.7 on current macOS runners')
+    if: github.ref_type == 'tag' && (inputs.publish_tag || (github.event_name == 'push' && !github.event.deleted))
     uses: ./.github/workflows/windows.yml
 
   linux:
-    if: >-
-      github.event_name == 'push' && !github.event.deleted &&
-      (github.ref_type == 'tag' || github.event.head_commit.message == 'Release OWHome v0.3.7 on current macOS runners')
+    if: github.ref_type == 'tag' && (inputs.publish_tag || (github.event_name == 'push' && !github.event.deleted))
     uses: ./.github/workflows/linux.yml
 
   release:
     name: Sign and publish all platforms
-    if: >-
-      github.event_name == 'push' && !github.event.deleted &&
-      (github.ref_type == 'tag' || github.event.head_commit.message == 'Release OWHome v0.3.7 on current macOS runners')
+    if: github.ref_type == 'tag' && (inputs.publish_tag || (github.event_name == 'push' && !github.event.deleted))
     needs: [build, windows, linux]
     runs-on: macos-latest
     timeout-minutes: 10
@@ -156,10 +150,10 @@ jobs:
         run: |
           tag="$GITHUB_REF_NAME"
           options=(--verify-tag --generate-notes)
-          if [[ "$GITHUB_REF_TYPE" == branch ]]; then
-            tag="v$VERSION"
-            options=(--target "$GITHUB_SHA" --notes-file "docs/releases/$tag.md")
-          elif [[ "$tag" == *-check ]]; then
+          if [[ -f "docs/releases/$tag.md" ]]; then
+            options=(--verify-tag --notes-file "docs/releases/$tag.md")
+          fi
+          if [[ "$tag" == *-check ]]; then
             options=(--verify-tag --draft --notes "Automated signing and upload check")
           fi
           assets=()
