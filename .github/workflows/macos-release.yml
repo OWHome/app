@@ -4,7 +4,7 @@ on:
   push:
     tags: ['v*.*.*']
     branches: [main]
-    paths: [package.json]
+    paths: [docs/releases/v0.3.7.md]
   workflow_dispatch:
     inputs:
       architecture:
@@ -24,13 +24,13 @@ jobs:
   build:
     if: >-
       github.event_name == 'workflow_dispatch' || (!github.event.deleted &&
-      (github.ref_type == 'tag' || github.event.head_commit.message == 'Release OWHome v0.3.7'))
+      (github.ref_type == 'tag' || github.event.head_commit.message == 'Release OWHome v0.3.7 on current macOS runners'))
     name: Build and verify DMG
     strategy:
       fail-fast: false
       matrix:
         architecture: ${{ fromJSON(github.event_name == 'push' && '["arm64","x86_64"]' || format('["{0}"]', inputs.architecture)) }}
-    runs-on: macos-15
+    runs-on: macos-latest
     env:
       MAC_ARCH: ${{ matrix.architecture }}
     timeout-minutes: 20
@@ -93,22 +93,22 @@ jobs:
   windows:
     if: >-
       github.event_name == 'push' && !github.event.deleted &&
-      (github.ref_type == 'tag' || github.event.head_commit.message == 'Release OWHome v0.3.7')
+      (github.ref_type == 'tag' || github.event.head_commit.message == 'Release OWHome v0.3.7 on current macOS runners')
     uses: ./.github/workflows/windows.yml
 
   linux:
     if: >-
       github.event_name == 'push' && !github.event.deleted &&
-      (github.ref_type == 'tag' || github.event.head_commit.message == 'Release OWHome v0.3.7')
+      (github.ref_type == 'tag' || github.event.head_commit.message == 'Release OWHome v0.3.7 on current macOS runners')
     uses: ./.github/workflows/linux.yml
 
   release:
     name: Sign and publish all platforms
     if: >-
       github.event_name == 'push' && !github.event.deleted &&
-      (github.ref_type == 'tag' || github.event.head_commit.message == 'Release OWHome v0.3.7')
+      (github.ref_type == 'tag' || github.event.head_commit.message == 'Release OWHome v0.3.7 on current macOS runners')
     needs: [build, windows, linux]
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 10
     environment: macos-release
     permissions:
