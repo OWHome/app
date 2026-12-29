@@ -1,6 +1,6 @@
 # OWHome
 
-[Скачать 0.3.7](#ru-download) · [Downloads](#en-download) · [Сборка из исходников](#ru-build) · [Расширения](https://github.com/OWHome/modules) · [Совместимость](#ru-support)
+[Скачать 0.3.8](#ru-download) · [Downloads](#en-download) · [Сборка из исходников](#ru-build) · [Расширения](https://github.com/OWHome/modules) · [Совместимость](#ru-support)
 
 [🇷🇺 Русский](#ru) · [🇬🇧 English](#en)
 
@@ -12,14 +12,16 @@
 
 <a id="ru-download"></a>
 
-### [Скачать OWHome 0.3.7](https://github.com/OWHome/app/releases/tag/v0.3.7)
+### [Скачать OWHome 0.3.8](https://github.com/OWHome/app/releases/tag/v0.3.8)
+
+[Что нового в 0.3.8 и как проверить аппаратный учёт WAN](docs/releases/v0.3.8.md)
 
 | Платформа | Требования | Скачать | Проверить |
 | --- | --- | --- | --- |
-| Mac · Apple Silicon | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-arm64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-arm64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-arm64.dmg.sig) |
-| Mac · Intel | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-x86_64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-x86_64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-x86_64.dmg.sig) |
-| Windows x64 | Windows 10 или 11, WebView2 | [EXE](https://github.com/OWHome/app/releases/download/v0.3.7/OWHome-0.3.7-windows-x64.exe) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.7/OWHome-0.3.7-windows-x64.exe.sha256) |
-| Linux x64 | Ubuntu 24.04 | [DEB](https://github.com/OWHome/app/releases/download/v0.3.7/owhome_0.3.7_amd64.deb) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.7/owhome_0.3.7_amd64.deb.sha256) |
+| Mac · Apple Silicon | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-arm64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-arm64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-arm64.dmg.sig) |
+| Mac · Intel | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-x86_64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-x86_64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-x86_64.dmg.sig) |
+| Windows x64 | Windows 10 или 11, WebView2 | [EXE](https://github.com/OWHome/app/releases/download/v0.3.8/OWHome-0.3.8-windows-x64.exe) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.8/OWHome-0.3.8-windows-x64.exe.sha256) |
+| Linux x64 | Ubuntu 24.04 | [DEB](https://github.com/OWHome/app/releases/download/v0.3.8/owhome_0.3.8_amd64.deb) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.8/owhome_0.3.8_amd64.deb.sha256) |
 
 На Mac открой меню Apple → «Об этом Mac». Для чипов Apple серии M выбери Apple Silicon. Для процессора Intel нужен образ x86-64. Обе сборки подписаны локально и не проходили нотариализацию Apple.
 
@@ -67,7 +69,7 @@ Windows и Linux доступны как предварительные верс
 - **Ubuntu.** Скачай DEB и его файл SHA-256 в одну папку. Выполни в ней команды ниже, затем открой OWHome из меню приложений или командой `owhome` без sudo.
 
 ```sh
-sha256sum -c owhome_0.3.7_amd64.deb.sha256 && sudo apt install ./owhome_0.3.7_amd64.deb
+sha256sum -c owhome_0.3.8_amd64.deb.sha256 && sudo apt install ./owhome_0.3.8_amd64.deb
 ```
 
 **Первое подключение**
@@ -150,7 +152,7 @@ pnpm dev
 4. Сначала правила применяются в оперативной памяти. После повторного входа по SSH проверяются LAN, WAN, локальный DNS и доступный до изменения шлюз. Пробные правила отменяются через 40 секунд без подтверждения. При неопределённом результате дождись этого срока и нажми **Проверить состояние**. Запись сама не повторяется.
 5. Для возврата используй **Восстановить предыдущие** или **Удалить правила с роутера**. На роутере сохраняется одна предыдущая версия собственных правил. Отключение и удаление расширения на компьютере оставляют правила в силе. При необходимости снова установи модуль и отдельно отмени изменения.
 
-В OWHome 0.3.7 с модулем 1.2.0 в разделе **Базы фильтрации** можно независимо включить AdGuard Mobile Ads, AdGuard Russian и ShadowWhisperer Ads. При первой установке выбраны все три базы, при обновлении существующих правил включи нужные базы вручную. Роутер загружает их по HTTPS через curl или uclient-fetch и оставляет только доменные правила. Фильтр исключает повторы. Проверка выполняется каждые 24 часа, после ошибки повторяется через час. Для ручной проверки нажми **Обновить сейчас**. Чтобы остановить обновления, выключи **Проверять раз в сутки** и примени изменения.
+В OWHome 0.3.7 и новее с модулем 1.2.0 в разделе **Базы фильтрации** можно независимо включить AdGuard Mobile Ads, AdGuard Russian и ShadowWhisperer Ads. При первой установке выбраны все три базы, при обновлении существующих правил включи нужные базы вручную. Роутер загружает их по HTTPS через curl или uclient-fetch и оставляет только доменные правила. Фильтр исключает повторы. Проверка выполняется каждые 24 часа, после ошибки повторяется через час. Для ручной проверки нажми **Обновить сейчас**. Чтобы остановить обновления, выключи **Проверять раз в сутки** и примени изменения.
 
 В зависимости от выбранных баз роутер обращается к `filters.adtidy.org` (AdGuard) и `raw.githubusercontent.com` (ShadowWhisperer). Серверы видят внешний IP-адрес и запрошенный файл. История посещений, DNS-запросы клиентов и личные правила им не передаются. [Подробнее о внешних обращениях](https://owhome.github.io/modules/adblock/#external).
 
@@ -321,14 +323,16 @@ pnpm preview
 
 <a id="en-download"></a>
 
-### [Download OWHome 0.3.7](https://github.com/OWHome/app/releases/tag/v0.3.7)
+### [Download OWHome 0.3.8](https://github.com/OWHome/app/releases/tag/v0.3.8)
+
+[Hardware WAN accounting in 0.3.8 and how to check your counters](docs/releases/v0.3.8.md) (in Russian)
 
 | Platform | Requirements | Download | Verify |
 | --- | --- | --- | --- |
-| Mac · Apple Silicon | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-arm64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-arm64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-arm64.dmg.sig) |
-| Mac · Intel | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-x86_64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-x86_64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.7/OpenWrt-Home-0.3.7-x86_64.dmg.sig) |
-| Windows x64 | Windows 10 or 11, WebView2 | [EXE](https://github.com/OWHome/app/releases/download/v0.3.7/OWHome-0.3.7-windows-x64.exe) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.7/OWHome-0.3.7-windows-x64.exe.sha256) |
-| Linux x64 | Ubuntu 24.04 | [DEB](https://github.com/OWHome/app/releases/download/v0.3.7/owhome_0.3.7_amd64.deb) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.7/owhome_0.3.7_amd64.deb.sha256) |
+| Mac · Apple Silicon | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-arm64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-arm64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-arm64.dmg.sig) |
+| Mac · Intel | macOS 14+ | [DMG](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-x86_64.dmg) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-x86_64.dmg.sha256) · [Sparkle](https://github.com/OWHome/app/releases/download/v0.3.8/OpenWrt-Home-0.3.8-x86_64.dmg.sig) |
+| Windows x64 | Windows 10 or 11, WebView2 | [EXE](https://github.com/OWHome/app/releases/download/v0.3.8/OWHome-0.3.8-windows-x64.exe) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.8/OWHome-0.3.8-windows-x64.exe.sha256) |
+| Linux x64 | Ubuntu 24.04 | [DEB](https://github.com/OWHome/app/releases/download/v0.3.8/owhome_0.3.8_amd64.deb) | [SHA-256](https://github.com/OWHome/app/releases/download/v0.3.8/owhome_0.3.8_amd64.deb.sha256) |
 
 On a Mac, open the Apple menu → About This Mac. For an Apple M-series chip, choose Apple Silicon. For an Intel processor, choose the x86-64 image. Both Mac builds are ad hoc signed and have not been notarized by Apple.
 
@@ -367,7 +371,7 @@ Choose the [build for your computer](#en-download). All builds include an SSH cl
 - **Ubuntu.** Save the DEB and its SHA-256 file in the same folder and run the commands below from that folder. Launch OWHome from the desktop menu or run `owhome` as your regular user.
 
 ```sh
-sha256sum -c owhome_0.3.7_amd64.deb.sha256 && sudo apt install ./owhome_0.3.7_amd64.deb
+sha256sum -c owhome_0.3.8_amd64.deb.sha256 && sudo apt install ./owhome_0.3.8_amd64.deb
 ```
 
 **First connection**
@@ -450,7 +454,7 @@ The dashboard displays the time collection finished. Collect a new snapshot to r
 4. The trial runs in RAM. A second SSH session checks LAN, WAN, local DNS and the gateway if it responded before the change. Unconfirmed trials revert after 40 seconds. On an uncertain result, wait for that interval and use **Проверить состояние**. No write retries occur automatically.
 5. Choose **Восстановить предыдущие** to restore the previous owned generation or **Удалить правила с роутера** to remove the filter entirely. Disabling or uninstalling the desktop extension leaves router settings intact. Reinstall it if needed to revert those settings.
 
-With OWHome 0.3.7 and filter 1.2.0, **Базы фильтрации** offers separate AdGuard Mobile Ads, AdGuard Russian and ShadowWhisperer Ads switches. New installs select all three. Existing installations opt in. The router fetches HTTPS lists with curl or uclient-fetch, extracts DNS rules and removes duplicates. Checks run every 24 hours with an hourly retry after failures. Select **Обновить сейчас** for a manual refresh or disable **Проверять раз в сутки** and apply to stop the schedule.
+With OWHome 0.3.7 or later and filter 1.2.0, **Базы фильтрации** offers separate AdGuard Mobile Ads, AdGuard Russian and ShadowWhisperer Ads switches. New installs select all three. Existing installations opt in. The router fetches HTTPS lists with curl or uclient-fetch, extracts DNS rules and removes duplicates. Checks run every 24 hours with an hourly retry after failures. Select **Обновить сейчас** for a manual refresh or disable **Проверять раз в сутки** and apply to stop the schedule.
 
 Depending on your selection, the router contacts `filters.adtidy.org` (AdGuard) and `raw.githubusercontent.com` (ShadowWhisperer). The servers see the public IP address and requested file. Downloads do not send browsing history, client DNS queries or personal rules.
 
