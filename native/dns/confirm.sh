@@ -60,12 +60,15 @@ else
    chmod 700 "$root/.next"
    mv -f "$root/.next" "$root/boot"
   fi
-  cp "$ctl/candidate" "$root/.next"
-  cp "$root/current" "$root/.backup"
-  [ "$(hash_file "$root/.next")" = "$after" ] && [ "$(hash_file "$root/.backup")" = "$before" ] || exit 36
-  sync
-  mv -f "$root/.backup" "$root/previous"
-  mv -f "$root/.next" "$root/current"
+  # A script-only upgrade must not replace the previous rules with a duplicate.
+  if [ "$after" != "$before" ]; then
+   cp "$ctl/candidate" "$root/.next"
+   cp "$root/current" "$root/.backup"
+   [ "$(hash_file "$root/.next")" = "$after" ] && [ "$(hash_file "$root/.backup")" = "$before" ] || exit 36
+   sync
+   mv -f "$root/.backup" "$root/previous"
+   mv -f "$root/.next" "$root/current"
+  fi
  fi
 fi
 # Commit only after the new contents, renames and boot link are durable.

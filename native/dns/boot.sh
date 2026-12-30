@@ -89,9 +89,10 @@ case "${1:-}" in
   exit 0;;
  schedule)
   private_dir "$ctl" || exit 1
-  exec 8>"$ctl/scheduler.lock"
-  flock -n 8 || exit 0
+  # A sleeping scheduler from an older boot script still holds its own lock.
   generation=$(hash_file "$root/boot")
+  exec 8>"$ctl/scheduler.$generation.lock"
+  flock -n 8 || exit 0
   while owned && regular "$root/current" && scheduled && [ "$(hash_file "$root/boot")" = "$generation" ]; do
    if due; then sh "$root/boot" daily 8>&- || record_check verify; fi
    sleep 300

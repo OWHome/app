@@ -22,9 +22,10 @@ compatible() {
  healthy
 }
 known_boot() {
- # Exact SHA-256 of the 0.3.6 boot script. Upgrade only on confirmed apply.
+ # Exact SHA-256 of the 0.3.6 and 0.3.7–0.3.10 boot scripts.
  case "$(hash_file "$root/boot")" in
   "$boot_hash"|7665db6fe733a544bced8d589432cdd2c15b3ed871dd93024cf10fe2307049f6) return 0;;
+  0cc3b2f7d2f8d75471ad61c15ee78f9ae42dc2002c14aff6971966a2f7136fce) return 0;;
   *) return 1;;
  esac
 }

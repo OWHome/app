@@ -11,14 +11,11 @@ start_trial() {
 [ "$(hash_file "$ctl/watch")" = "$boot_hash" ] || exit 36
 [ "$(hash_file "$ctl/candidate")" = "$after" ] || exit 36
 if [ "$after" != none ]; then
- if [ "$mode" = restore ]; then
-  cp "$root/previous" "$ctl/candidate"
-  [ "$(hash_file "$ctl/candidate")" = "$previous" ] || exit 36
- else
-  build_sources
- fi
+ # Restore starts from the validated local part and rebuilds subscriptions offline.
+ build_sources
+ if [ "$mode" = restore ]; then [ "$(hash_file "$root/previous")" = "$previous" ] || exit 36; fi
  after=$(hash_file "$ctl/candidate")
- if [ "$after" = "$before" ]; then
+ if [ "$after" = "$before" ] && [ "$(hash_file "$root/boot")" = "$boot_hash" ]; then
   record_check ok
   clear_trial
   echo same

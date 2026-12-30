@@ -36,14 +36,16 @@ source_list() {
  plain=$5
  : >"$work/old"
  : >"$work/meta"
- if regular "$root/current"; then
+ cache="$root/current"
+ if [ "$mode" = restore ]; then cache="$root/previous"; fi
+ if regular "$cache"; then
   awk -v id="$name" -v meta="$work/meta" '
    /^# list / {take=($3==id); if(take) print $4 >meta; next}
    take && /^local=\// {print substr($0,8,length($0)-8)}
    take && /^# also / {print $3}
-  ' "$root/current" >"$work/old"
+  ' "$cache" >"$work/old"
  fi
- if [ "$mode" = apply ] && [ -s "$work/old" ]; then
+ if [ "$mode" = restore ] || { [ "$mode" = apply ] && [ -s "$work/old" ]; }; then
   cp "$work/old" "$work/list"
  else
   resources 24576 6144 512 || reject_source space
@@ -59,11 +61,18 @@ source_list() {
     END{for(i in old)diff++;exit !(n && diff<=n*0.25)}' "$work/old" "$work/list" || reject_source invalid
   fi
  fi
- n=$(awk 'END{print NR}' "$work/list")
+ # Apply to subscriptions only, including cached and restored generations.
+ # Match whole labels so unrelated names and explicit local rules survive.
+ awk '
+  /(^|[.])push[.]apple[.]com$/ {next}
+  /(^|[.])courier-(sandbox-)?push-apple[.]com[.]akadns[.]net$/ {next}
+  {print}
+ ' "$work/list" >"$work/filtered"
+ n=$(awk 'END{print NR}' "$work/filtered")
  [ "$n" -ge "$minimum" ] || reject_source invalid
  grep -Eq '^[0-9]+([.][0-9]+)+$' "$work/meta" || reject_source invalid
  printf '# list %s %s %s\n' "$name" "$(cat "$work/meta")" "$n" >>"$work/selected"
- cat "$work/list" >>"$work/selected"
+ cat "$work/filtered" >>"$work/selected"
 }
 build_sources() {
  flags=$(source_flags "$ctl/candidate")

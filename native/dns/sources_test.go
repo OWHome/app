@@ -55,6 +55,7 @@ download() {
 		var b strings.Builder
 		fmt.Fprintf(&b, "! Title: AdGuard %s filter\n! Version: 2.0.1\n", list.title)
 		b.WriteString("||same.example.org^\n||safe.example.org^\n@@||child.safe.example.org^\n||ads.local^\n||unsupported.example.org^$third-party\n")
+		b.WriteString("||push.apple.com^\n||1.courier-push-apple.com.akadns.net^\n")
 		for i := 1; i < list.n; i++ {
 			fmt.Fprintf(&b, "||%s%d.example.net^\n", list.id, i)
 		}
@@ -62,14 +63,24 @@ download() {
 	}
 	var b strings.Builder
 	b.WriteString("# File: Ads\n# Domains: 31,892\n# Updated: 12/23/2026\n")
-	for i := 0; i < 31892; i++ {
+	b.WriteString("push.apple.com\n1-courier.push.apple.com\ncourier-push-apple.com.akadns.net\ncourier-sandbox-push-apple.com.akadns.net\n")
+	b.WriteString("doubleclick.net\nnotpush.apple.com\n")
+	for i := 0; i < 31886; i++ {
 		fmt.Fprintf(&b, "s%d.example.net\n", i)
 	}
 	write("shadow", b.String())
 	raw := run("mode=apply; build_sources; cat candidate")
 	p, lists, count, err := snapshot(raw)
-	if err != nil || p.Hash != local.Hash || len(lists) != 3 || lists[2].Version != "2026.12.23" || count != 33309 || strings.Contains(raw, "safe.example.org") || strings.Contains(raw, "ads.local") {
+	if err != nil || p.Hash != local.Hash || len(lists) != 3 || lists[2].Version != "2026.12.23" || count != 33305 || strings.Contains(raw, "safe.example.org") || strings.Contains(raw, "ads.local") {
 		t.Fatalf("merge failed %v %v %d %q", err, lists, count, raw[:min(500, len(raw))])
+	}
+	for _, name := range []string{"doubleclick.net", "notpush.apple.com"} {
+		if !strings.Contains(raw, "local=/"+name+"/\n") {
+			t.Fatal("lost unrelated domain", name)
+		}
+	}
+	if strings.Contains(raw, "/push.apple.com/") || strings.Contains(raw, ".push.apple.com/") || strings.Contains(raw, "push-apple.com.akadns.net") {
+		t.Fatal("subscription blocks Apple Push")
 	}
 	if _, _, _, err = snapshot(raw + "server=/foreign/\n"); err == nil {
 		t.Fatal("foreign rule")
@@ -100,9 +111,36 @@ download() {
 		t.Fatal("low RAM", err)
 	}
 	write("current", raw)
-	write("candidate", local.Text)
-	if got := run("mode=daily; build_sources; cat candidate"); got != raw {
-		t.Fatal("daily drift")
+	for _, mode := range []string{"daily", "refresh", "recover"} {
+		write("candidate", local.Text)
+		if got := run("mode=" + mode + "; build_sources; cat candidate"); got != raw {
+			t.Fatal(mode, "drift")
+		}
+	}
+	// A pre-upgrade cache may contain blocked suffixes and individual hosts.
+	legacy := strings.Replace(raw, "# list shadow 2026.12.23 31888\n", "# list shadow 2026.12.23 31890\nlocal=/1-courier.push.apple.com/\nlocal=/1.courier-sandbox-push-apple.com.akadns.net/\n", 1)
+	if _, _, _, err := snapshot(legacy); err != nil || legacy == raw {
+		t.Fatal("invalid legacy fixture", err)
+	}
+	for mode, source := range map[string]string{"apply": "current", "restore": "previous"} {
+		write("current", "")
+		write("previous", "")
+		write(source, legacy)
+		write("candidate", local.Text)
+		if got := run("mode=" + mode + "; download(){ exit 9; }; build_sources; cat candidate"); got != raw {
+			t.Fatal(mode, "failed to clean cached rules")
+		}
+	}
+	write("current", raw)
+	personal := c
+	personal.Personal = []string{"push.apple.com"}
+	explicit, err := policy.CompileDNS(personal)
+	if err != nil {
+		t.Fatal(err)
+	}
+	write("candidate", explicit.Text)
+	if got := run("mode=apply; build_sources; cat candidate"); !strings.Contains(got, "local=/push.apple.com/\n") {
+		t.Fatal("lost personal block")
 	}
 	c.Sources.Shadow = false
 	small, _ := policy.CompileDNS(c)
@@ -135,5 +173,41 @@ download() {
 	write("current", strings.Replace(local.Text, "# sources 1111", "# sources 1110", 1))
 	if run("if scheduled; then exit 8; fi; echo off") != "off\n" {
 		t.Fatal("daily disabled")
+	}
+}
+
+func TestSubscriptionScriptUpgrade(t *testing.T) {
+	// With unchanged rules, a confirmed refresh must still replace an old
+	// scheduler. Stop at candidate validation, before touching any resolver.
+	cmd := exec.Command("sh", "-s")
+	cmd.Dir = t.TempDir()
+	cmd.Stdin = strings.NewReader(boot + `
+root=$PWD
+ctl=$PWD
+boot_hash=new
+before=rules
+after=rules
+mode=refresh
+installed=0cc3b2f7d2f8d75471ad61c15ee78f9ae42dc2002c14aff6971966a2f7136fce
+hash_file() {
+ case "$1" in
+  */boot) echo "$installed";;
+  */watch) echo "$boot_hash";;
+  */candidate) echo rules;;
+  *) exit 1;;
+ esac
+}
+build_sources() { :; }
+check_candidate() { echo upgrade; exit 0; }
+known_boot
+(start_trial)
+installed=unknown
+if known_boot; then exit 1; fi
+installed=new
+known_boot
+start_trial
+`)
+	if out, err := cmd.CombinedOutput(); err != nil || string(out) != "upgrade\nsame\n" {
+		t.Fatalf("boot migration: %v %s", err, out)
 	}
 }
