@@ -113,8 +113,9 @@ func (e *Engine) transform(ctx context.Context, p Profile, extra []string) (Prof
 	}
 	// Keep destination, TLS verification, tags and resolver under host control.
 	// Never merge arbitrary objects from the codec into the network policy.
-	opts := map[string]any{"type": kind, "server": p.Server, "server_port": p.Port,
-		"tls": map[string]any{"enabled": true, "server_name": p.SNI}}
+	tls := map[string]any{"enabled": true, "server_name": p.SNI}
+	opts := map[string]any{"type": kind, "server": p.Server, "server_port": p.Port, "tls": tls}
+	var client clientTLS
 	used := map[string]bool{}
 	credential := false
 	for i := 7; i < len(values); i += 2 {
@@ -132,6 +133,12 @@ func (e *Engine) transform(ctx context.Context, p Profile, extra []string) (Prof
 			opts[k] = v
 		case "flow", "method", "username", "packet_encoding", "congestion_control":
 			opts[k] = v
+		case "tls.utls.fingerprint":
+			client.fingerprint = v
+		case "tls.reality.public_key":
+			client.publicKey = v
+		case "tls.reality.short_id":
+			client.shortID = v
 		case "obfs.type", "obfs.password":
 			if k == "obfs.password" && v != p.Obfs || k == "obfs.type" && !token.MatchString(v) {
 				return bad()
@@ -145,6 +152,9 @@ func (e *Engine) transform(ctx context.Context, p Profile, extra []string) (Prof
 		}
 	}
 	if !credential || used["obfs.type"] != used["obfs.password"] || used["obfs.type"] != (p.Obfs != "") {
+		return bad()
+	}
+	if client != (clientTLS{}) && (!used["uuid"] || p.Obfs != "" || !client.apply(tls, p, label)) {
 		return bad()
 	}
 	return p, Compiled{Label: label, Outbound: opts}, nil
@@ -209,7 +219,7 @@ func (e *Engine) parse(ctx context.Context, s string) (Profile, bool) {
 	}
 	args := []string{"action", "parse", "scheme", u.Scheme}
 	for k, values := range q {
-		if len(values) != 1 || values[0] == "" || !safeText(k, 64) {
+		if len(values) != 1 || !safeText(k, 64) || (values[0] == "" && k != "sid" && k != "flow") {
 			return p, false
 		}
 		args = append(args, "q."+k, values[0])
